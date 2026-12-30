@@ -1,0 +1,233 @@
+schema: case-test/v0.1
+case:
+  id: official.dh-01
+  version: 0.1.0
+scenario:
+  id: orlov_forensics_auxiliary
+  perspective: detective
+  description: "Orlov auxiliary evidence: all five auxiliary documents are hidden at start and become obtainable through Mira only after the Orlov absence conversation is offered and used; they do not by themselves support any act deduction, and conclude_orlov remains a theft accusation that does not close the unresolved theft case."
+  steps:
+    - expect:
+        state:
+          status: active
+          evidence:
+            orlev_access_log: hidden
+            orlev_radio_log: hidden
+            orlev_token_radio_issue_log: hidden
+            edward_inspection_notice: hidden
+            orlev_duty_journal_audit: hidden
+          affordances:
+            request_orlov_access_log: hidden
+            request_orlov_radio_log: hidden
+            request_orlov_token_issue: hidden
+            request_edward_inspection_notice: hidden
+            request_orlov_journal_audit: hidden
+            deduce_orlev_k14_act: hidden
+            deduce_orlev_b17_act: hidden
+            deduce_orlev_culprit: hidden
+          deductions:
+            orlev_k14_act: unknown
+            orlev_b17_act: unknown
+            orlev_culprit: unknown
+    - detective.act:
+        action: request
+        from: mira
+        topic: e7-archive
+      expect:
+        result:
+          status: accepted
+    - detective.observe: e7_archive_request
+      expect:
+        result:
+          status: accepted
+    - detective.act:
+        action: search
+        query: Авада Кедавра
+      expect:
+        result:
+          status: accepted
+    - detective.observe: oscar_killed_protocol
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            oscar_killed_protocol: observed
+          affordances:
+            request_orlov_access_log: hidden
+            request_orlov_radio_log: hidden
+            request_orlov_token_issue: hidden
+            request_edward_inspection_notice: hidden
+            request_orlov_journal_audit: hidden
+    - detective.act:
+        action: request
+        from: mira
+        topic: mira-oscar-radio
+      expect:
+        result:
+          status: accepted
+    - detective.observe: oscar_radio_log
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            oscar_radio_log: observed
+          affordances:
+            ask_orlov_absence: offered
+            request_orlov_access_log: hidden
+    - detective.act:
+        action: request
+        actor: orlov
+        topic: absence
+      expect:
+        result:
+          status: accepted
+        state:
+          affordances:
+            request_orlov_access_log: offered
+            request_orlov_radio_log: offered
+            request_orlov_token_issue: offered
+            request_edward_inspection_notice: offered
+            request_orlov_journal_audit: offered
+            deduce_orlev_k14_act: hidden
+            deduce_orlev_b17_act: hidden
+            deduce_orlev_culprit: hidden
+    - detective.act:
+        action: request
+        from: mira
+        topic: orlov-access-log
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            orlev_access_log: available
+    - detective.act:
+        action: request
+        from: mira
+        topic: orlov-radio-log
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            orlev_radio_log: available
+    - detective.act:
+        action: request
+        from: mira
+        topic: orlov-token-issue
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            orlev_token_radio_issue_log: available
+    - detective.act:
+        action: request
+        from: mira
+        topic: edward-inspection-notice
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            edward_inspection_notice: available
+    - detective.act:
+        action: request
+        from: mira
+        topic: orlov-journal-audit
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            orlev_duty_journal_audit: available
+    - detective.observe: orlev_access_log
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            orlev_access_log: observed
+          observations:
+            orlev_access_log.k14_entry: "23:42-23:51"
+            orlev_access_log.b17_entry: "23:54-23:57"
+            orlev_access_log.no_other: true
+            orlev_access_log.k14_pass: "23:42-23:51"
+            orlev_access_log.b17_pass: "23:54-23:57"
+    - detective.observe: orlev_radio_log
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            orlev_radio_log: observed
+          observations:
+            orlev_radio_log.call_registered: "23:41"
+            orlev_radio_log.call_2341: "23:41"
+            orlev_radio_log.repeater_range: K-14 / B-17
+            orlev_radio_log.repeater_k14: "23:44-23:51"
+            orlev_radio_log.repeater_b17: "23:54-23:57"
+    - detective.observe: orlev_token_radio_issue_log
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            orlev_token_radio_issue_log: observed
+          observations:
+            orlev_token_radio_issue_log.token: assigned-orlov
+            orlev_token_radio_issue_log.radio: assigned-orlov
+            orlev_token_radio_issue_log.token_number: assigned-orlov
+            orlev_token_radio_issue_log.radio_number: assigned-orlov
+            orlev_token_radio_issue_log.no_loss_transfer: true
+    - detective.observe: edward_inspection_notice
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            edward_inspection_notice: observed
+          observations:
+            edward_inspection_notice.notification: true
+            edward_inspection_notice.read: true
+            edward_inspection_notice.read_in_session: orlov
+            edward_inspection_notice.date: 5 Nov 23:28-23:30
+            edward_inspection_notice.when: "23:28-23:30"
+    - detective.observe: orlev_duty_journal_audit
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            orlev_duty_journal_audit: observed
+          observations:
+            orlev_duty_journal_audit.report_date: 4 Nov
+            orlev_duty_journal_audit.report: rapport 4 nov
+            orlev_duty_journal_audit.metadata_modified: "23:59-00:16"
+            orlev_duty_journal_audit.modifications: metadata 23:59-00:16
+            orlev_duty_journal_audit.edited_backwards: true
+          affordances:
+            deduce_orlev_k14_act: hidden
+            deduce_orlev_b17_act: hidden
+            deduce_orlev_culprit: hidden
+          deductions:
+            orlev_k14_act: unknown
+            orlev_b17_act: unknown
+            orlev_culprit: unknown
+          outcome: null
+          assessment: null
+    - detective.conclude: orlov
+      expect:
+        result:
+          status: accepted
+        state:
+          final_conclusion: orlov
+          status: active
+          outcome: null
+          assessment: null
+          deductions:
+            orlev_k14_act: unknown
+            orlev_b17_act: unknown
+            orlev_culprit: unknown

@@ -1,0 +1,108 @@
+schema: case-test/v0.1
+
+case:
+  id: official.dh-01
+  version: 0.1.0
+
+scenario:
+  id: early_conclusion_guard
+  perspective: detective
+  description: Premature conclusions are rejected before their gameplay grounds exist; each new ground opens only its own conclusion affordance.
+  steps:
+    - expect:
+        state:
+          status: active
+          affordances:
+            conclude_lucius: hidden
+            conclude_thomas: hidden
+            conclude_edward: hidden
+            conclude_vera: hidden
+            conclude_mira: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+    - detective.observe: edward_diary
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, from: mira, topic: e7-archive}
+      expect: {result: {status: accepted}}
+    - detective.observe: e7_archive_request
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, from: mira, topic: access-log}
+      expect: {result: {status: accepted}}
+    - detective.observe: access_log
+      expect: {result: {status: accepted}}
+    - detective.observe: thomas_profile
+      expect: {result: {status: accepted}}
+    - detective.act: {action: search, query: "E-07 отражение"}
+      expect: {result: {status: accepted}}
+    - detective.observe: e7_observation
+      expect:
+        result: {status: accepted}
+        state:
+          affordances:
+            conclude_lucius: hidden
+            conclude_thomas: hidden
+            conclude_edward: hidden
+            conclude_vera: hidden
+            conclude_mira: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+          final_conclusion: null
+          outcome: null
+    - detective.conclude: lucius
+      expect: {result: {status: denied, code: affordance-unavailable}}
+    - detective.conclude: thomas
+      expect: {result: {status: denied, code: affordance-unavailable}}
+    - detective.conclude: edward
+      expect: {result: {status: denied, code: affordance-unavailable}}
+    - detective.conclude: vera
+      expect: {result: {status: denied, code: affordance-unavailable}}
+    - detective.conclude: mira
+      expect: {result: {status: denied, code: affordance-unavailable}}
+    - detective.conclude: orlov
+      expect: {result: {status: denied, code: affordance-unavailable}}
+    - detective.conclude: nina
+      expect: {result: {status: denied, code: affordance-unavailable}}
+    - detective.deduce: thomas_pass_m017
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {thomas_pass_m017: supported}
+          affordances:
+            conclude_thomas: offered
+            conclude_lucius: hidden
+            conclude_edward: hidden
+            conclude_vera: hidden
+            conclude_mira: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+          final_conclusion: null
+          outcome: null
+    - detective.conclude: lucius
+      expect: {result: {status: denied, code: affordance-unavailable}}
+    - detective.act: {action: request, actor: vera, topic: e7-issue}
+      expect: {result: {status: accepted}}
+    - detective.observe: e7_issue_protocol
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {e7_issue_protocol: observed}
+          affordances:
+            conclude_vera: offered
+            conclude_lucius: hidden
+            conclude_edward: hidden
+            conclude_mira: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+    - detective.act: {action: request, from: mira, topic: mira-handover}
+      expect:
+        result: {status: accepted}
+        state:
+          affordances:
+            conclude_mira: offered
+            conclude_lucius: hidden
+            conclude_edward: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+          status: active
+          final_conclusion: null
+          outcome: null

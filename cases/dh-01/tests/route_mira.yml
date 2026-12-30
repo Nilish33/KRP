@@ -1,0 +1,236 @@
+schema: case-test/v0.1
+
+case:
+  id: official.dh-01
+  version: 0.1.0
+
+scenario:
+  id: route_mira
+  perspective: detective
+  description: Play through Mira as the main channel for materials, open the Mira and Lucius conclusions only after their grounds, and verify the case remains open after both submissions.
+  steps:
+    - detective.observe: edward_diary
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, from: mira, topic: mira-handover}
+      expect: {result: {status: denied, code: affordance-unavailable}}
+    - detective.act: {action: request, from: mira, topic: e7-archive}
+      expect: {result: {status: accepted}}
+    - detective.observe: e7_archive_request
+      expect:
+        result: {status: accepted}
+        state: {affordances: {ask_mira_handover: offered, request_e7_issue: offered}}
+    - detective.act: {action: request, from: mira, topic: mira-handover}
+      expect:
+        result: {status: accepted}
+        state:
+          affordances:
+            ask_mira_tip: offered
+            conclude_mira: offered
+            conclude_lucius: hidden
+            conclude_thomas: hidden
+            conclude_edward: hidden
+            conclude_vera: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+          status: active
+          final_conclusion: null
+          outcome: null
+    - detective.conclude: mira
+      expect:
+        result: {status: accepted}
+        state: {final_conclusion: mira, status: active, outcome: null}
+    - detective.act: {action: request, from: mira, topic: mira-tip}
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, from: mira, topic: mira-e7-issue}
+      expect: {result: {status: accepted}, state: {evidence: {e7_issue_protocol: available}}}
+    - detective.observe: e7_archive
+      expect:
+        result: {status: accepted}
+        state: {observations: {e7_archive.function: reflection, e7_archive.returned_at: "09:15"}}
+    - detective.act: {action: request, from: mira, topic: e7-anchor}
+      expect: {result: {status: accepted}, state: {evidence: {e7_anchor_card: available}}}
+    - detective.act: {action: search, query: "E-07 отражение"}
+      expect: {result: {status: accepted}, state: {evidence: {e7_observation: available}}}
+    - detective.observe: e7_issue_protocol
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {e7_issue_protocol: observed}
+          affordances: {conclude_vera: offered, conclude_lucius: hidden, conclude_orlov: hidden}
+    - detective.observe: e7_anchor_card
+      expect: {result: {status: accepted}}
+    - detective.observe: e7_observation
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {e7_observation: observed}
+          affordances:
+            request_nina_analysis: offered
+            request_edward_notes: offered
+            conclude_nina: hidden
+    - detective.act: {action: request, from: mira, topic: mira-e7-analysis}
+      expect: {result: {status: accepted}, state: {evidence: {nina_analysis: available}}}
+    - detective.act: {action: request, from: mira, topic: edward-notes}
+      expect: {result: {status: accepted}, state: {evidence: {edward_work_notes: available}}}
+    - detective.observe: nina_analysis
+      expect:
+        result: {status: accepted}
+        state: {observations: {nina_analysis.conclusion: reflection-not-lucius}}
+    - detective.observe: edward_work_notes
+      expect: {result: {status: accepted}}
+    - detective.act: {action: search, query: "Азкабан"}
+      expect: {result: {status: accepted}, state: {evidence: {azkaban_record: available}}}
+    - detective.observe: azkaban_record
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {azkaban_record: observed}
+          affordances: {request_lucius_file: offered}
+    - detective.act: {action: request, from: mira, topic: mira-lucius-file}
+      expect: {result: {status: accepted}, state: {evidence: {lucius_service_file: available}}}
+    - detective.observe: lucius_service_file
+      expect:
+        result: {status: accepted}
+        state:
+          observations:
+            lucius_service_file.terminal_session: lucius-1942-2045
+            lucius_service_file.career_context: passed-over-restricted
+            lucius_service_file.terminal_match: true
+          affordances:
+            request_rubezh_memo: offered
+            request_mira_draft_letter: offered
+    - detective.act: {action: request, from: mira, topic: mira-rubezh-memo}
+      expect: {result: {status: accepted}, state: {evidence: {rubezh_memo: available}}}
+    - detective.observe: rubezh_memo
+      expect:
+        result: {status: accepted}
+        state: {observations: {rubezh_memo.preparation: b17-transfer-proposal}}
+    - detective.act: {action: request, from: mira, topic: mira-draft-letter}
+      expect: {result: {status: accepted}, state: {evidence: {lucius_draft_letter: available}}}
+    - detective.observe: lucius_draft_letter
+      expect:
+        result: {status: accepted}
+        state:
+          observations:
+            lucius_draft_letter.motive: restore-standing-and-power
+            lucius_draft_letter.mirror_plan: true
+    - detective.deduce: lucius_motive
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {lucius_motive: supported, deaths_unresolved: unknown}
+          affordances:
+            conclude_lucius: offered
+            conclude_orlov: hidden
+            conclude_nina: hidden
+    - detective.conclude: lucius
+      expect:
+        result: {status: accepted}
+        state:
+          final_conclusion: lucius
+          status: active
+          outcome: null
+    - detective.act: {action: search, query: "транспорт M-12"}
+      expect: {result: {status: accepted}, state: {evidence: {m12_transport: available}}}
+    - detective.observe: m12_transport
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {m12_transport: observed}
+          affordances: {request_transport_order: offered, request_b17_seal: offered}
+    - detective.act: {action: request, from: mira, topic: mira-transport-order}
+      expect: {result: {status: accepted}, state: {evidence: {transport_order: available}}}
+    - detective.act: {action: request, from: mira, topic: mira-b17-seal}
+      expect: {result: {status: accepted}, state: {evidence: {b17_seal_log: available}}}
+    - detective.observe: transport_order
+      expect:
+        result: {status: accepted}
+        state: {observations: {transport_order.order_source: rub-archive-02}}
+    - detective.observe: b17_seal_log
+      expect:
+        result: {status: accepted}
+        state:
+          observations:
+            b17_seal_log.found_state: m12-open-empty
+            b17_seal_log.seal_opened_at: "20:31"
+          affordances: {request_service_gate: offered}
+    - detective.act: {action: request, from: mira, topic: mira-service-gate}
+      expect: {result: {status: accepted}, state: {evidence: {service_gate_log: available}}}
+    - detective.observe: service_gate_log
+      expect:
+        result: {status: accepted}
+        state:
+          observations:
+            service_gate_log.exit_event: 20:38-rubezh-case
+            service_gate_log.camera_gap: "20:15-21:05"
+          affordances: {ask_nina_corridor: offered}
+    - detective.act: {action: request, from: mira, topic: access-log}
+      expect: {result: {status: accepted}, state: {evidence: {access_log: available}}}
+    - detective.observe: access_log
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {access_log: observed, thomas_profile: available}
+          observations: {access_log.pass: M-017, access_log.at: "19:10"}
+          affordances: {request_mira_thomas_shift: offered, request_mira_thomas_report: offered}
+    - detective.act: {action: request, from: mira, topic: mira-guard-shift}
+      expect: {result: {status: accepted}, state: {evidence: {thomas_shift_log: available}}}
+    - detective.act: {action: request, from: mira, topic: mira-thomas-report}
+      expect: {result: {status: accepted}, state: {evidence: {thomas_lost_pass_report: available}}}
+    - detective.observe: thomas_shift_log
+      expect:
+        result: {status: accepted}
+        state: {observations: {thomas_shift_log.absence: "18:50-19:35", thomas_shift_log.canteen: "18:55-19:25"}}
+    - detective.observe: thomas_lost_pass_report
+      expect:
+        result: {status: accepted}
+        state: {observations: {thomas_lost_pass_report.alibi: canteen-1902, thomas_lost_pass_report.admitted_loss: true}}
+    - detective.act: {action: search, query: "Авада Кедавра"}
+      expect: {result: {status: accepted}}
+    - detective.observe: edward_killed_protocol
+      expect: {result: {status: accepted}, state: {observations: {edward_killed_protocol.cause: ava-da-kedavra}}}
+    - detective.observe: oscar_killed_protocol
+      expect:
+        result: {status: accepted}
+        state:
+          observations: {oscar_killed_protocol.cause: ava-da-kedavra}
+          affordances: {request_oscar_radio: offered}
+    - detective.act: {action: request, from: mira, topic: mira-oscar-radio}
+      expect: {result: {status: accepted}, state: {evidence: {oscar_radio_log: available}}}
+    - detective.observe: oscar_radio_log
+      expect:
+        result: {status: accepted}
+        state:
+          observations:
+            oscar_radio_log.call_unanswered: "23:41"
+            oscar_radio_log.final_entry: 23:47-enters-b17
+          affordances: {request_death_scene: offered}
+    - detective.act: {action: request, from: mira, topic: mira-death-scene}
+      expect: {result: {status: accepted}, state: {evidence: {death_scene_protocol: available}}}
+    - detective.observe: death_scene_protocol
+      expect:
+        result: {status: accepted}
+        state:
+          observations:
+            death_scene_protocol.killer_established: false
+            death_scene_protocol.edward_scene: 23:50-ava-da-kedavra
+            death_scene_protocol.oscar_scene: 23:55-ava-da-kedavra
+    - expect:
+        state:
+          status: active
+          evidence:
+            nina_analysis: observed
+            edward_work_notes: observed
+            lucius_draft_letter: observed
+            rubezh_memo: observed
+            service_gate_log: observed
+            death_scene_protocol: observed
+          deductions:
+            lucius_motive: supported
+            edward_died: unknown
+            oscar_died: unknown
+            deaths_unresolved: unknown
+            bw1_stolen: unknown
+          final_conclusion: lucius
+          outcome: null
+          assessment: null

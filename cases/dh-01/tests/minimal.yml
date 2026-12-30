@@ -1,0 +1,37 @@
+schema: case-test/v0.1
+case:
+  id: official.dh-01
+  version: 0.1.0
+scenario:
+  id: minimal
+  perspective: detective
+  description: "Minimal real scenario: the case starts active with only the diary available and three core affordances offered; observing the diary reveals its content and nothing else."
+  steps:
+    - expect:
+        state:
+          status: active
+          evidence:
+            edward_diary: available
+            e7_archive_request: hidden
+          affordances:
+            request_e7_archive: offered
+            request_access_log: offered
+            search_e7_observation: offered
+            conclude_lucius: hidden
+            conclude_thomas: hidden
+            conclude_edward: hidden
+            conclude_vera: hidden
+            conclude_mira: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+          outcome: null
+    - detective.observe: edward_diary
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            edward_diary: observed
+          observations:
+            edward_diary.owner: edward
+            edward_diary.postscript: ВЫ МЕНЯ НЕ НАЙДЁТЕ.

@@ -1,0 +1,108 @@
+schema: case-test/v0.1
+
+case:
+  id: official.dh-01
+  version: 0.1.0
+
+scenario:
+  id: route_vera
+  perspective: detective
+  description: Investigate through the PALEMEST archivist Vera, open the Vera conclusion only after her unsigned E-07 issue is observed, and verify the conclusion keeps the case open.
+  steps:
+    - expect:
+        state:
+          status: active
+          affordances:
+            conclude_vera: hidden
+            conclude_lucius: hidden
+            conclude_thomas: hidden
+            conclude_edward: hidden
+            conclude_mira: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+    - detective.observe: edward_diary
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, from: mira, topic: e7-archive}
+      expect: {result: {status: accepted}}
+    - detective.observe: e7_archive_request
+      expect:
+        result: {status: accepted}
+        state: {affordances: {ask_vera_issue: offered, present_e7_request_vera: offered}}
+    - detective.act: {action: request, actor: vera, topic: e7-issue}
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {e7_issue_protocol: available}
+          affordances:
+            conclude_vera: hidden
+            ask_vera_pressure: offered
+            ask_vera_other_visitors: offered
+    - detective.act: {action: request, actor: vera, topic: pressure}
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, actor: vera, topic: visitors}
+      expect: {result: {status: accepted}}
+    - detective.observe: e7_issue_protocol
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {e7_issue_protocol: observed}
+          observations:
+            e7_issue_protocol.issued_by: vera
+            e7_issue_protocol.issued_to: lucius
+            e7_issue_protocol.second_signature: false
+            e7_issue_protocol.returned_at: "09:15"
+          affordances:
+            conclude_vera: offered
+            conclude_lucius: hidden
+            conclude_thomas: hidden
+            conclude_edward: hidden
+            conclude_mira: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+          status: active
+          final_conclusion: null
+          outcome: null
+    - detective.act: {action: request, actor: vera, topic: anchor-check}
+      expect: {result: {status: accepted}, state: {evidence: {e7_anchor_card: available}}}
+    - detective.observe: e7_anchor_card
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {e7_anchor_card: observed}
+          observations:
+            e7_anchor_card.method: delayed-anchor-reflection
+            e7_anchor_card.window_limit: 35
+            e7_anchor_card.anchor: cufflink-m-lucius
+            e7_anchor_card.defects: mirror-ring-repeat
+    - detective.observe: e7_archive
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {e7_archive: observed, e7_archive_request: observed}
+          observations: {e7_archive.returned_at: "09:15"}
+          affordances: {ask_vera_return: offered}
+    - detective.act: {action: request, actor: vera, topic: return}
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, actor: vera, topic: anchor-who}
+      expect: {result: {status: accepted}}
+    - detective.conclude: vera
+      expect:
+        result: {status: accepted}
+        state:
+          final_conclusion: vera
+          status: active
+          outcome: null
+          assessment: null
+          deductions:
+            e7_false_alibi: unknown
+            e7_method: unknown
+            lucius_motive: unknown
+            deaths_unresolved: unknown
+          evidence:
+            e7_issue_protocol: observed
+            e7_anchor_card: observed
+            e7_archive: observed
+          affordances:
+            request_e7_archive: hidden
+            request_access_log: offered
+            search_e7_observation: offered

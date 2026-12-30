@@ -1,0 +1,1207 @@
+/*
+ * DH-01 authored views: case card, diary, timeline, notes, theories, authored
+ * web pages, document archive, entity registry and dispatch dossier.
+ * Uses the KRP «Архивный бланк» tokens declared in krp-tokens.css.
+ */
+
+/* Shared link chips rendered as buttons inside body copy. */
+.casebook-app button.detective-chip,
+.finder-app button.detective-chip,
+.safari-app button.detective-chip,
+.case-board-app button.detective-chip,
+.evidence-questions button.detective-chip {
+  cursor: pointer;
+}
+
+.casebook-app button.detective-chip:disabled,
+.finder-app button.detective-chip:disabled,
+.safari-app button.detective-chip:disabled,
+.case-board-app button.detective-chip:disabled,
+.evidence-questions button.detective-chip:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* ==========================================================================
+   Casebook — case card / organization
+   ========================================================================== */
+
+.casebook-app .casebook-dossier {
+  display: grid;
+  gap: 22px;
+  margin-top: 26px;
+  font-family: var(--krp-font-ui);
+}
+
+.casebook-dossier__header {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--krp-line);
+}
+
+.casebook-dossier__number {
+  margin: 0;
+  color: var(--krp-warning-ink);
+  font-family: var(--krp-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.casebook-dossier__header h3 {
+  margin: 0;
+  color: var(--krp-ink);
+  font-family: var(--krp-font-display);
+  font-size: clamp(1.6rem, 3.6cqi, 2.3rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.casebook-dossier__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  margin-top: 4px;
+  padding: 4px 9px;
+  border: 1px solid var(--krp-warning-border);
+  border-radius: var(--krp-radius-xs);
+  background: var(--krp-warning-tint);
+}
+
+.casebook-dossier__status small {
+  color: var(--krp-ink-muted);
+  font-family: var(--krp-font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.casebook-dossier__status strong {
+  color: var(--krp-warning-ink);
+  font-family: var(--krp-font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.casebook-dossier__summary {
+  margin: 0;
+  color: var(--krp-ink);
+  font-family: var(--krp-font-display);
+  font-size: 1.02rem;
+  line-height: 1.62;
+}
+
+.casebook-dossier__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.casebook-dossier__facts > div {
+  padding: 11px 13px;
+  border: 1px solid var(--krp-line);
+  border-left: 3px solid var(--krp-brass);
+  border-radius: var(--krp-radius-xs);
+  background: var(--krp-paper-raised);
+}
+
+.casebook-dossier__facts dt {
+  color: var(--krp-ink-muted);
+  font-family: var(--krp-font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.casebook-dossier__facts dd {
+  margin: 5px 0 0;
+  color: var(--krp-ink);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.casebook-app .casebook-dossier section {
+  padding-top: 18px;
+  border-top: 1px solid var(--krp-line);
+}
+
+.casebook-dossier h4 {
+  margin: 0 0 10px;
+  color: var(--krp-ink-secondary);
+  font-family: var(--krp-font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.casebook-dossier__organization > p {
+  margin: 0 0 12px;
+  color: var(--krp-ink-secondary);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.casebook-dossier__divisions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.casebook-dossier__divisions li {
+  padding: 11px 12px;
+  border: 1px solid var(--krp-line);
+  border-radius: var(--krp-radius-xs);
+  background: var(--krp-paper-raised);
+}
+
+.casebook-dossier__divisions strong {
+  display: block;
+  color: var(--krp-brand);
+  font-family: var(--krp-font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+}
+
+.casebook-dossier__divisions span {
+  display: block;
+  margin-top: 5px;
+  color: var(--krp-ink-secondary);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.casebook-dossier__documents ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.casebook-dossier__documents li {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  color: var(--krp-ink-secondary);
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+
+.casebook-dossier__documents li > .detective-chip {
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+}
+
+.casebook-dossier__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.casebook-dossier__questions ol {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: case-question;
+}
+
+.casebook-dossier__questions li {
+  position: relative;
+  padding: 10px 12px 10px 40px;
+  border: 1px solid var(--krp-line);
+  border-radius: var(--krp-radius-xs);
+  background: var(--krp-paper);
+  color: var(--krp-ink);
+  font-size: 0.8rem;
+  line-height: 1.48;
+  counter-increment: case-question;
+}
+
+.casebook-dossier__questions li::before {
+  position: absolute;
+  top: 10px;
+  left: 13px;
+  color: var(--krp-brass);
+  font-family: var(--krp-font-mono);
+  font-size: 0.62rem;
+  content: '0' counter(case-question);
+}
+
+.casebook-link-chip img {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 auto;
+  opacity: 0.55;
+}
+
+/* ==========================================================================
+   Casebook — diary
+   ========================================================================== */
+
+.casebook-app .casebook-diary {
+  display: grid;
+  gap: 16px;
+  margin-top: 26px;
+  font-family: var(--krp-font-ui);
+}
+
+.casebook-diary__header {
+  display: grid;
+  gap: 4px;
+}
+
+.casebook-diary__header p {
+  margin: 0;
+  color: var(--krp-warning-ink);
+  font-family: var(--krp-font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.casebook-diary__header h3 {
+  margin: 0;
+  color: var(--krp-ink);
+  font-family: var(--krp-font-display);
+  font-size: clamp(1.5rem, 3.2cqi, 2.05rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.casebook-diary__header small {
+  color: var(--krp-ink-muted);
+  font-family: var(--krp-font-mono);
+  font-size: 0.56rem;
+}
+
+.casebook-diary__days,
+.finder-diary__days {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.casebook-diary__days button,
+.finder-diary__days button {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+  padding: 8px 6px;
+  border: 1px solid var(--krp-line);
+  border-radius: var(--krp-radius-xs);
+  background: var(--krp-paper-raised);
+  color: var(--krp-ink-secondary);
+  cursor: pointer;
+  text-align: center;
+}
+
+.casebook-diary__days button strong,
+.finder-diary__days button strong {
+  overflow: hidden;
+  font-family: var(--krp-font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.casebook-diary__days button small,
+.finder-diary__days button small {
+  overflow: hidden;
+  color: var(--krp-ink-muted);
+  font-family: var(--krp-font-mono);
+  font-size: 0.54rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.casebook-diary__days button:hover,
+.finder-diary__days button:hover {
+  border-color: var(--krp-brass);
+}
+
+.casebook-diary__days button.is-active,
+.finder-diary__days button.is-active {
+  border-color: var(--krp-brand);
+  background: var(--krp-brand);
+  color: var(--krp-on-brand);
+  box-shadow: var(--krp-shadow-xs);
+}
+
+.casebook-diary__days button.is-active small,
+.finder-diary__days button.is-active small {
+  color: var(--krp-on-brand-muted);
+}
+
+.casebook-diary__text,
+.finder-diary__text {
+  padding: 24px 26px;
+  border: 1px solid var(--krp-line-strong);
+  border-radius: var(--krp-radius-xs);
+  background:
+    linear-gradient(90deg, transparent 49.7%, rgba(30, 39, 36, 0.035) 50%, transparent 50.3%),
+    var(--krp-paper-raised);
+  box-shadow: var(--krp-shadow-sm);
+  color: var(--krp-ink);
+  font-family: var(--krp-font-display);
+}
+
+.casebook-diary__text p,
+.finder-diary__text p {
+  margin: 0 0 0.85em;
+  font-size: 1.06rem;
+  line-height: 1.68;
+}
+
+.casebook-diary__text p:last-child,
+.finder-diary__text p:last-child {
+  margin-bottom: 0;
+}
+
+.casebook-diary__text .casebook-diary__day-line,
+.finder-diary__text .finder-diary__day-line {
+  margin-bottom: 16px;
+  color: var(--krp-warning-ink);
+  font-family: var(--krp-font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.casebook-diary__missing,
+.finder-diary__missing {
+  padding: 20px 22px;
+  border: 1px dashed var(--krp-line-strong);
+  border-radius: var(--krp-radius-xs);
+  background: var(--krp-surface-secondary);
+  color: var(--krp-ink-secondary);
+}
+
+.casebook-diary__missing strong,
+.finder-diary__missing strong {
+  display: block;
+  color: var(--krp-ink);
+  font-family: var(--krp-font-display);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.casebook-diary__missing p,
+.finder-diary__missing p {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.casebook-diary__postscript,
+.finder-diary__postscript {
+  margin: 0;
+  padding: 14px 18px;
+  border: 1px solid var(--krp-signal-border);
+  border-left: 4px solid var(--krp-signal);
+  border-radius: var(--krp-radius-xs);
+  background: var(--krp-signal-tint);
+}
+
+.casebook-diary__postscript small,
+.finder-diary__postscript small {
+  display: block;
+  color: var(--krp-signal);
+  font-family: var(--krp-font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.casebook-diary__postscript p,
+.finder-diary__postscript p {
+  margin: 6px 0 0;
+  color: var(--krp-ink);
+  font-family: var(--krp-font-mono);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.casebook-diary__postscript span,
+.finder-diary__postscript span {
+  display: block;
+  margin-top: 6px;
+  color: var(--krp-ink-muted);
+  font-family: var(--krp-font-ui);
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   Casebook — timeline, notes, theories
+   ========================================================================== */
+
+.casebook-timeline {
+  display: grid;
+  gap: 0;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.casebook-timeline li {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 14px;
+}
+
+.casebook-timeline time {
+  padding-top: 15px;
+  color: var(--krp-warning-ink);
+  font-family: var(--krp-font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.casebook-timeline li > div {
+  padding: 13px 0 15px 16px;
+  border-left: 2px solid var(--krp-brass);
+}
+
+.casebook-timeline li:last-child > div {
+  padding-bottom: 4px;
+}
+
+.casebook-timeline h4 {
+  margin: 0;
+  color: var(--krp-ink);
+  font-family: var(--krp-font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.casebook-timeline p {
+  margin: 5px 0 0;
+  color: var(--krp-ink-secondary);
+  font-family: var(--krp-font-ui);
+  font-size: 0.8rem;
+  line-height: 1.52;
+}
+
+.casebook-timeline__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.casebook-authored-notes {
+  display: grid;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.casebook-authored-notes article {
+  padding: 16px 18px;
+  border: 1px solid var(--krp-line);
+  border-left: 3px solid var(--krp-brand);
+  border-radius: var(--krp-radius-xs);
+  background: var(--krp-paper-raised);
+  box-shadow: var(--krp-shadow-xs);
+}
+
+.casebook-authored-notes header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.casebook-authored-notes h4 {
+  margin: 0;
+  color: var(--krp-ink);
+  font-family: var(--krp-font-display);
+  font-size: 1.04rem;
+  font-weight: 600;
+}
+
+.casebook-authored-notes time {
+  color: var(--krp-ink-muted);
+  font-family: var(--krp-font-mono);
+  font-size: 0.56rem;
+  white-space: nowrap;
+}
+
+.casebook-authored-notes p {
+  margin: 8px 0 0;
+  color: var(--krp-ink-secondary);
+  font-size: 0.8rem;
+  line-height: 1.56;
+}
+
+.casebook-authored-notes footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 11px;
+}
+
+.casebook-theories {
+  display: grid;
+  gap: 10px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.casebook-theories li {
+  padding: 13px 16px;
+  border: 1px solid var(--krp-line);
+  border-left: 4px solid var(--krp-warning);
+  border-radius: var(--krp-radius-xs);
+  background: var(--krp-paper-raised);
+}
+
+.casebook-theories li[data-status="supported"] {
+  border-left-color: var(--krp-confirm);
+  background: var(--krp-confirm-tint);
+}
+
+.casebook-theories li[data-status="refuted"] {
+  border-left-color: var(--krp-signal);
+  background: var(--krp-signal-tint);
+}
+
+.casebook-theories__status {
+  color: var(--krp-warning-ink);
+  font-family: var(--krp-font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.casebook-theories li[data-status="supported"] .casebook-theories__status {
+  color: var(--krp-confirm-ink);
+}
+
+.casebook-theories li[data-status="refuted"] .casebook-theories__status {
+  color: var(--krp-signal);
+}
+
+.casebook-theories h4 {
+  margin: 5px 0 0;
+  color: var(--krp-ink);
+  font-family: var(--krp-font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.casebook-theories p {
+  margin: 5px 0 0;
+  color: var(--krp-ink-secondary);
+  font-size: 0.8rem;
+  line-height: 1.52;
+}
+
+.casebook-hints {
+  display: grid;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.casebook-hints__intro {
+  margin: 0;
+  color: var(--krp-ink-secondary);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.casebook-hints__stages {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.casebook-hints__stage {
+  padding: 14px 16px 16px;
+  border: 1px solid var(--krp-line);
+  border-left: 3px solid var(--krp-brass);
+  border-radius: var(--krp-radius-xs);
+  background: var(--krp-paper-raised);
+  box-shadow: var(--krp-shadow-xs);
+}
+
+.casebook-hints__stage > header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.casebook-hints__stage > header > span {
+  color: var(--krp-brass);
+  font-family: var(--krp-font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+}
+
+.casebook-hints__stage h4 {
+  margin: 0;
+  color: var(--krp-ink);
+  font-family: var(--krp-font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.28;
+}
+
+.casebook-hints__levels {
+  display: grid;
+  gap: 7px;
+}
+
+.casebook-hints__level {
+  border: 1px solid var(--krp-line);
+  border-radius: var(--krp-radius-xs);
+  background: var(--krp-paper);
+}
+
+.casebook-hints__level summary {
+  padding: 8px 11px;
+  color: var(--krp-ink-secondary);
+  font-family: var(--krp-font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+
+.casebook-hints__level summary::-webkit-details-marker {
+  display: none;
+}
+
+.casebook-hints__level summary::before {
+  display: inline-block;
+  width: 1em;
+  color: var(--krp-brass);
+  content: '▸';
+}
+
+.casebook-hints__level[open] summary::before {
+  content: '▾';
+}
+
+.casebook-hints__level summary:focus-visible {
+  outline: 2px solid var(--krp-brand);
+  outline-offset: 2px;
+}
+
+.casebook-hints__level p {
+  margin: 0;
+  padding: 2px 12px 12px;
+  color: var(--krp-ink);
+  font-size: 0.8rem;
+  line-height: 1.56;
+}
+
+/* ==========================================================================
+   Files — authored documents and diary inspector
+   ========================================================================== */
+
+.finder-inspector__body,
+.finder-inspector__diary,
+.finder-inspector__links {
+  padding-top: 16px;
+  border-top: 1px solid var(--krp-line);
+}
+
+.finder-inspector__body > div {
+  margin-top: 10px;
+}
+
+.finder-inspector__body p {
+  margin: 0 0 0.8em;
+  color: var(--krp-ink);
+  font-family: var(--krp-font-display);
+  font-size: 0.88rem;
+  line-height: 1.62;
+  white-space: pre-line;
+}
+
+.finder-inspector__body p:last-child {
+  margin-bottom: 0;
+}
+
+.finder-inspector__diary > h4 {
+  margin-bottom: 10px;
+}
+
+.finder-diary__days {
+  margin-bottom: 10px;
+}
+
+.finder-diary__days button {
+  padding: 6px 4px;
+}
+
+.finder-diary__text {
+  padding: 15px 16px;
+}
+
+.finder-diary__text p {
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+
+.finder-diary__text .finder-diary__day-line {
+  margin-bottom: 10px;
+  font-size: 0.58rem;
+}
+
+.finder-diary__missing {
+  padding: 14px 15px;
+}
+
+.finder-diary__missing strong {
+  font-size: 0.88rem;
+}
+
+.finder-diary__missing p {
+  font-size: 0.72rem;
+}
+
+.finder-diary__postscript {
+  margin-top: 10px;
+  padding: 11px 13px;
+}
+
+.finder-diary__postscript p {
+  font-size: 0.78rem;
+}
+
+.finder-inspector__links > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.finder-inspector__links .detective-chip {
+  max-width: 100%;
+  text-align: left;
+  white-space: normal;
+}
+
+/* ==========================================================================
+   Evidence rail — registry entities
+   ========================================================================== */
+
+.evidence-rail--entities li {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--krp-line);
+}
+
+.evidence-rail--entities li:last-child {
+  border-bottom: 0;
+}
+
+.evidence-entity {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 9px;
+  align-items: start;
+}
+
+.evidence-entity__copy {
+  min-width: 0;
+}
+
+.evidence-entity__copy strong {
+  display: block;
+  color: var(--krp-ink);
+  font-family: var(--krp-font-ui);
+  font-size: 0.76rem;
+  line-height: 1.25;
+}
+
+.evidence-entity__copy em {
+  display: block;
+  margin-top: 3px;
+  color: var(--krp-warning-ink);
+  font-family: var(--krp-font-mono);
+  font-size: 0.52rem;
+  font-style: normal;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.evidence-entity__copy p {
+  margin: 6px 0 0;
+  color: var(--krp-ink-secondary);
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+.evidence-entity__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.evidence-entity__links .detective-chip {
+  min-height: 24px;
+  padding: 3px 7px;
+  font-size: 10.5px;
+  text-align: left;
+  white-space: normal;
+}
+
+/* ==========================================================================
+   Web — authored pages and cross-links
+   ========================================================================== */
+
+.safari-app .safari-article__links {
+  max-width: 65ch;
+  margin: 30px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--krp-line);
+}
+
+.safari-article__links h2 {
+  margin: 0 0 10px;
+  color: var(--krp-ink-secondary);
+  font-family: var(--krp-font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.safari-article__links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.safari-app .safari-favorites--pages {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.safari-app .safari-favorites--pages li {
+  display: block;
+  padding: 0;
+  text-align: left;
+}
+
+.safari-authored-page {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 4px 11px;
+  padding: 11px 13px;
+  border: 1px solid var(--krp-line);
+  border-radius: 10px;
+  background: var(--krp-paper-raised);
+  box-shadow: var(--krp-shadow-xs);
+  cursor: pointer;
+  text-align: left;
+}
+
+.safari-authored-page:not(:disabled):hover {
+  border-color: var(--krp-brass);
+  background: var(--krp-paper);
+}
+
+.safari-authored-page > span:first-child {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  grid-row: span 2;
+  place-items: center;
+  border-radius: 8px;
+  background: linear-gradient(160deg, var(--krp-brand-hover), var(--krp-brand-deep));
+}
+
+.safari-authored-page > span:first-child .safari-icon {
+  width: 17px;
+  height: 17px;
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}
+
+.safari-authored-page strong {
+  overflow: hidden;
+  color: var(--krp-ink);
+  font-family: var(--krp-font-ui);
+  font-size: 0.76rem;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.safari-authored-page small {
+  overflow: hidden;
+  color: var(--krp-ink-muted);
+  font-family: var(--krp-font-mono);
+  font-size: 0.56rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Case Dispatch — orders, notices, department messages
+   ========================================================================== */
+
+.case-dispatch__dossier {
+  display: grid;
+  width: min(760px, 100%);
+  gap: 14px;
+  margin: 0 auto 28px;
+  font-family: var(--krp-font-ui);
+}
+
+.case-dispatch__dossier > section {
+  padding: 18px 22px 20px;
+  border: 1px solid var(--krp-line-strong);
+  border-radius: var(--krp-radius-card);
+  background: var(--krp-paper-raised);
+  box-shadow: var(--krp-shadow-sm);
+}
+
+.case-dispatch__dossier > section > header {
+  margin-bottom: 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--krp-line);
+}
+
+.case-dispatch__dossier > section > header small {
+  color: var(--krp-brass);
+  font-family: var(--krp-font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+}
+
+.case-dispatch__dossier > section > header h4 {
+  margin: 3px 0 0;
+  color: var(--krp-ink);
+  font-family: var(--krp-font-display);
+  font-size: 1.16rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.case-dispatch__orders ol,
+.case-dispatch__notices ul,
+.case-dispatch__messages ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-dispatch__orders li {
+  padding: 11px 13px;
+  border: 1px solid var(--krp-line);
+  border-left: 3px solid var(--krp-brand);
+  border-radius: var(--krp-radius-xs);
+  background: var(--krp-paper);
+}
+
+.case-dispatch__orders li[data-status="ОЖИДАЕТ ПРОВЕРКИ"],
+.case-dispatch__orders li[data-status="ЗАБЛОКИРОВАНО"] {
+  border-left-color: var(--krp-warning);
+}
+
+.case-dispatch__orders li[data-status="ОДОБРЕНО"] {
+  border-left-color: var(--krp-confirm);
+}
+
+.case-dispatch__order-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.case-dispatch__order-head strong {
+  color: var(--krp-ink);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.case-dispatch__order-status {
+  padding: 2px 7px;
+  border: 1px solid var(--krp-warning-border);
+  border-radius: var(--krp-radius-pill);
+  background: var(--krp-warning-tint);
+  color: var(--krp-warning-ink);
+  font-family: var(--krp-font-mono);
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.case-dispatch__orders dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 7px 0 0;
+}
+
+.case-dispatch__orders dt {
+  color: var(--krp-ink-muted);
+  font-family: var(--krp-font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.case-dispatch__orders dd {
+  margin: 0;
+  color: var(--krp-ink-secondary);
+  font-size: 0.7rem;
+}
+
+.case-dispatch__orders p {
+  margin: 8px 0 0;
+  color: var(--krp-ink);
+  font-size: 0.76rem;
+  line-height: 1.52;
+}
+
+.case-dispatch__orders li > small {
+  display: block;
+  margin-top: 7px;
+  color: var(--krp-ink-muted);
+  font-family: var(--krp-font-mono);
+  font-size: 0.56rem;
+  line-height: 1.45;
+}
+
+.case-dispatch__notices li {
+  padding: 10px 0 0;
+  border-top: 1px solid var(--krp-line);
+}
+
+.case-dispatch__notices li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.case-dispatch__notices li > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.case-dispatch__notices strong {
+  color: var(--krp-ink);
+  font-size: 0.78rem;
+}
+
+.case-dispatch__notices span,
+.case-dispatch__messages span {
+  color: var(--krp-warning-ink);
+  font-family: var(--krp-font-mono);
+  font-size: 0.53rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.case-dispatch__notices p {
+  margin: 5px 0 0;
+  color: var(--krp-ink-secondary);
+  font-size: 0.76rem;
+  line-height: 1.52;
+}
+
+.case-dispatch__messages li {
+  padding-left: 12px;
+  border-left: 2px solid var(--krp-brass);
+}
+
+.case-dispatch__messages li > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.case-dispatch__messages strong {
+  color: var(--krp-ink);
+  font-size: 0.78rem;
+}
+
+.case-dispatch__messages time {
+  margin-left: auto;
+  color: var(--krp-ink-muted);
+  font-family: var(--krp-font-mono);
+  font-size: 0.54rem;
+  white-space: nowrap;
+}
+
+.case-dispatch__messages p {
+  margin: 6px 0 0;
+  color: var(--krp-ink-secondary);
+  font-family: var(--krp-font-display);
+  font-size: 0.84rem;
+  line-height: 1.56;
+}
+
+@media (max-width: 700px) {
+  .casebook-dossier__header h3 {
+    font-size: 1.5rem;
+  }
+
+  .casebook-diary__text,
+  .finder-diary__text {
+    padding: 16px;
+  }
+
+  .case-dispatch__dossier > section {
+    padding: 15px 15px 17px;
+  }
+}
+
+@media (forced-colors: active) {
+  .casebook-diary__days button.is-active,
+  .finder-diary__days button.is-active,
+  .casebook-dossier__facts > div,
+  .casebook-dossier__divisions li,
+  .case-dispatch__dossier > section {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+}

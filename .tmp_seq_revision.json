@@ -1,0 +1,301 @@
+[
+  {
+    "op": "observe",
+    "id": "edward_diary"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "e7-archive"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "e7_archive_request"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "actor": "vera",
+      "topic": "e7-issue"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "e7_archive"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "e7-anchor"
+    }
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "search",
+      "query": "E-07 отражение"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "e7_observation"
+  },
+  {
+    "op": "observe",
+    "id": "e7_issue_protocol"
+  },
+  {
+    "op": "observe",
+    "id": "e7_anchor_card"
+  },
+  {
+    "op": "deduce",
+    "id": "e7_false_alibi"
+  },
+  {
+    "op": "deduce",
+    "id": "e7_method"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "access-log"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "access_log"
+  },
+  {
+    "op": "observe",
+    "id": "thomas_profile"
+  },
+  {
+    "op": "deduce",
+    "id": "thomas_pass_m017"
+  },
+  {
+    "op": "conclude",
+    "target": "thomas"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "mira-guard-shift"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "thomas_shift_log"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "mira-thomas-report"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "thomas_lost_pass_report"
+  },
+  {
+    "op": "deduce",
+    "id": "thomas_cleared"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "search",
+      "query": "Бузинная палочка"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "bw1_card"
+  },
+  {
+    "op": "deduce",
+    "id": "bw1_stolen"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "search",
+      "query": "транспорт M-12"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "m12_transport"
+  },
+  {
+    "op": "deduce",
+    "id": "location_b17"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "mira-transport-order"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "transport_order"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "mira-b17-seal"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "b17_seal_log"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "mira-service-gate"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "service_gate_log"
+  },
+  {
+    "op": "deduce",
+    "id": "bw1_left_krp"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "search",
+      "query": "Азкабан"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "azkaban_record"
+  },
+  {
+    "op": "deduce",
+    "id": "lucius_backstory"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "mira-lucius-file"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "lucius_service_file"
+  },
+  {
+    "op": "deduce",
+    "id": "m12_moved_by_rubezh"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "mira-rubezh-memo"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "rubezh_memo"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "mira-draft-letter"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "lucius_draft_letter"
+  },
+  {
+    "op": "deduce",
+    "id": "lucius_motive"
+  },
+  {
+    "op": "conclude",
+    "target": "lucius"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "search",
+      "query": "Авада Кедавра"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "edward_killed_protocol"
+  },
+  {
+    "op": "observe",
+    "id": "oscar_killed_protocol"
+  },
+  {
+    "op": "deduce",
+    "id": "edward_died"
+  },
+  {
+    "op": "deduce",
+    "id": "oscar_died"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "mira-oscar-radio"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "oscar_radio_log"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "mira-death-scene"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "death_scene_protocol"
+  },
+  {
+    "op": "deduce",
+    "id": "deaths_unresolved"
+  }
+]

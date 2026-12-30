@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>КРП · Архивный бланк — визуальный прототип дизайн-системы</title>
+  <meta name="description" content="Изолированный визуальный прототип дизайн-системы КРП «Архивный бланк». Не подключён к OpenCase.">
+
+  <!--
+    Шрифты уже установлены в проекте (node_modules/@fontsource/*).
+    Прототип не подключается к OpenCase и не изменяет его файлы.
+    Если прототип открыт вне папки проекта, используются системные fallback-шрифты.
+  -->
+  <link rel="stylesheet" href="../../node_modules/@fontsource/instrument-sans/400.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/instrument-sans/500.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/instrument-sans/600.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/instrument-sans/700.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/newsreader/400.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/newsreader/500.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/newsreader/600.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/newsreader/700.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/ibm-plex-mono/400.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/ibm-plex-mono/500.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/ibm-plex-mono/600.css">
+  <link rel="stylesheet" href="krp-tokens.css">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <a class="preview-skip" href="#main-content">Перейти к примерам приложений</a>
+
+  <div class="preview-wrap">
+    <header class="preview-header">
+      <div class="preview-header__top">
+        <div class="preview-brand">
+          <div class="preview-brand__plate">
+            <img src="krp-mark-compact.svg" alt="Знак КРП" width="64" height="32">
+          </div>
+          <div class="preview-brand__copy">
+            <p class="krp-eyebrow">КРП · Дизайн-система · Этап 3</p>
+            <h1 class="preview-title">Архивный бланк</h1>
+          </div>
+        </div>
+        <div class="preview-header__meta">
+          <span class="krp-stamp krp-stamp--quiet">Изолированный прототип</span>
+          <span class="preview-header__note">Не подключён к OpenCase · демонстрационные данные</span>
+        </div>
+      </div>
+
+      <div class="preview-header__bottom">
+        <div class="app-switcher" role="tablist" aria-label="Примеры приложений">
+          <button class="app-switch is-active" id="tab-casebook" type="button" role="tab" aria-selected="true" aria-controls="panel-casebook" tabindex="0" data-app-target="casebook">
+            <span class="app-switch__index">01</span>
+            <span class="app-switch__copy"><strong>Casebook</strong><small>Блокнот следователя</small></span>
+          </button>
+          <button class="app-switch" id="tab-case-board" type="button" role="tab" aria-selected="false" aria-controls="panel-case-board" tabindex="-1" data-app-target="case-board">
+            <span class="app-switch__index">02</span>
+            <span class="app-switch__copy"><strong>Case Board</strong><small>Доска расследования</small></span>
+          </button>
+          <button class="app-switch" id="tab-files" type="button" role="tab" aria-selected="false" aria-controls="panel-files" tabindex="-1" data-app-target="files">
+            <span class="app-switch__index">03</span>
+            <span class="app-switch__copy"><strong>Files</strong><small>Архив документов</small></span>
+          </button>
+        </div>
+
+        <ul class="palette-strip" aria-label="Утверждённая палитра">
+          <li class="palette-chip"><span class="palette-chip__swatch" style="--swatch:#F4EFE3"></span><span><strong>Бумага</strong><code>#F4EFE3</code></span></li>
+          <li class="palette-chip"><span class="palette-chip__swatch" style="--swatch:#1F3D36"></span><span><strong>Зелёный</strong><code>#1F3D36</code></span></li>
+          <li class="palette-chip"><span class="palette-chip__swatch" style="--swatch:#B08A4A"></span><span><strong>Латунь</strong><code>#B08A4A</code></span></li>
+          <li class="palette-chip"><span class="palette-chip__swatch" style="--swatch:#8E2F2A"></span><span><strong>Сигнал</strong><code>#8E2F2A</code></span></li>
+          <li class="palette-chip"><span class="palette-chip__swatch" style="--swatch:#2F7A63"></span><span><strong>Подтв.</strong><code>#2F7A63</code></span></li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="preview-main" id="main-content" tabindex="-1">
+      <div class="preview-stage" id="app-stage" aria-live="polite">
+
+        <!-- ==================================================================
+             01 · CASEBOOK — бумажный блокнот следователя
+             Structure reference: CasebookApp.tsx (sidebar / paper editor / inspector)
+             ================================================================== -->
+        <section class="app-panel" id="panel-casebook" role="tabpanel" aria-labelledby="tab-casebook" data-app-panel="casebook">
+          <article class="app-window casebook-app" aria-labelledby="cb-app-title">
+            <header class="app-header">
+              <div class="app-header__identity">
+                <div class="brand-plate">
+                  <img src="krp-mark-compact.svg" alt="КРП" width="64" height="32">
+                </div>
+                <div class="app-header__copy">
+                  <p class="krp-eyebrow">Case Notes · Workspace</p>
+                  <h2 class="app-header__title" id="cb-app-title">Case Notes</h2>
+                </div>
+              </div>
+              <div class="app-header__meta">
+                <span class="krp-stamp krp-stamp--warning">Working draft</span>
+                <span class="krp-stamp">Demo file · 04/24</span>
+              </div>
+            </header>
+
+            <div class="cb-layout">
+              <aside class="cb-sidebar" aria-label="Notes">
+                <div class="cb-sidebar__head">
+                  <div class="cb-sidebar__label">
+                    <svg class="krp-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 6.5h5l1.7 1.8h8.3v7.7a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V6.5Zm0 0V4.8a1 1 0 0 1 1-1h4.2l1.7 1.8h6.1a1 1 0 0 1 1 1v1.7"/></svg>
+                    <h3 class="krp-section-title">Notes</h3>
+                  </div>
+                  <span class="krp-count" aria-label="4 notes">4</span>
+                </div>
+
+                <ol class="cb-index">
+                  <li>
+                    <button class="cb-index__item is-selected" type="button" aria-current="true">
+                      <span class="cb-index__num">01</span>
+                      <span class="cb-index__copy"><strong>Arrival timeline</strong><small>09:40 · Shift A</small></span>
+                    </button>
+                  </li>
+                  <li>
+                    <button class="cb-index__item" type="button">
+                      <span class="cb-index__num">02</span>
+                      <span class="cb-index__copy"><strong>Entrance seal check</strong><small>09:52 · Shift A</small></span>
+                    </button>
+                  </li>
+                  <li>
+                    <button class="cb-index__item" type="button">
+                      <span class="cb-index__num">03</span>
+                      <span class="cb-index__copy"><strong>Witness statements</strong><small>10:15 · Shift B</small></span>
+                    </button>
+                  </li>
+                  <li>
+                    <button class="cb-index__item" type="button">
+                      <span class="cb-index__num">04</span>
+                      <span class="cb-index__copy"><strong>Corridor clearance</strong><small>10:40 · Shift B</small></span>
+                    </button>
+                  </li>
+                </ol>
+
+                <footer class="cb-sidebar__foot">
+                  <span class="krp-code">NOTE 01 / 04</span>
+                  <span class="krp-code">LOCAL</span>
+                </footer>
+              </aside>
+
+              <section class="cb-editor" aria-label="Selected note">
+                <div class="cb-editor__bar" aria-hidden="true">
+                  <span class="cb-editor__dot"></span>
+                  <span class="cb-editor__rule"></span>
+                  <span class="cb-editor__glyph">Aa</span>
+                </div>
+
+                <article class="cb-page">
+                  <img class="cb-page__watermark" src="krp-watermark.svg" alt="" aria-hidden="true" width="240" height="76">
+
+                  <header class="cb-page__head">
+                    <p class="krp-eyebrow">Note 01 · Field record</p>
+                    <h3 class="cb-page__title">Arrival timeline</h3>
+                    <p class="cb-page__meta">
+                      <span>09:40</span>
+                      <span>Shift A</span>
+                      <span>Demo file 04/24</span>
+                    </p>
+                  </header>
+
+                  <div class="cb-page__body krp-prose">
+                    <p>First inspection of the scene began at 09:40. The entrance was sealed, and the duty log was handed over for verification under an inventory.</p>
+                    <p>Two witness statements agree on the general order of events, but differ on the minute the corridor was cleared. That time is not yet confirmed by a second source.</p>
+                    <blockquote>“All physical materials were transferred under an inventory; the entrance seals remained intact.”</blockquote>
+                  </div>
+
+                  <section class="cb-contact" aria-label="Contact research">
+                    <div class="section-heading">
+                      <div>
+                        <h4 class="section-heading__title">Contact research</h4>
+                        <p class="section-heading__hint">Forensics connection</p>
+                      </div>
+                      <span class="krp-stamp krp-stamp--confirm">Verified</span>
+                    </div>
+
+                    <div class="cb-contact__row">
+                      <span class="cb-contact__avatar" aria-hidden="true">FL</span>
+                      <span class="cb-contact__copy">
+                        <strong>Forensics lab</strong>
+                        <small>Request sent · 09:55</small>
+                      </span>
+                      <span class="krp-status krp-status--confirm">Added to contacts</span>
+                    </div>
+
+                    <div class="cb-contact__row">
+                      <span class="cb-contact__avatar" aria-hidden="true">DL</span>
+                      <span class="cb-contact__copy">
+                        <strong>Duty log</strong>
+                        <small>Awaiting response</small>
+                      </span>
+                      <span class="krp-status krp-status--warning">Researching</span>
+                    </div>
+                  </section>
+
+                  <section class="cb-findings" aria-label="Findings">
+                    <h4 class="cb-findings__title">Findings</h4>
+                    <ul class="cb-findings__list">
+                      <li><span class="cb-findings__mark" aria-hidden="true">✓</span><span>Entrance seals were intact at 09:40.</span></li>
+                      <li><span class="cb-findings__mark" aria-hidden="true">✓</span><span>Both statements place the corridor clearance before 10:00.</span></li>
+                    </ul>
+                  </section>
+
+                  <div class="krp-notice krp-notice--error cb-conflict" role="alert" aria-label="Record conflict">
+                    <span class="krp-notice__icon" aria-hidden="true">×</span>
+                    <div class="krp-notice__body">
+                      <strong class="krp-notice__title">Record conflict</strong>
+                      <p>Statement 03 differs from the duty log by four minutes. Verify the time before submitting.</p>
+                    </div>
+                  </div>
+
+                  <footer class="cb-page__foot">
+                    <div class="cb-chips">
+                      <span class="krp-label">Evidence</span>
+                      <button class="krp-chip" type="button">E-01 · Entrance photo</button>
+                      <button class="krp-chip" type="button">E-02 · Duty log</button>
+                    </div>
+                    <span class="krp-code">KR-DEMO-04 / 01</span>
+                  </footer>
+                </article>
+              </section>
+
+              <aside class="cb-inspector" aria-label="Case plan">
+                <section class="inspector-section" aria-labelledby="cb-leads-title">
+                  <div class="section-heading">
+                    <div>
+                      <p class="krp-eyebrow">Next steps</p>
+                      <h3 class="krp-section-title" id="cb-leads-title">Open leads</h3>
+                    </div>
+                    <span class="krp-count" aria-label="2 open leads">2</span>
+                  </div>
+
+                  <ol class="cb-leads">
+                    <li>
+                      <button class="cb-lead" type="button">
+                        <span class="cb-lead__num" aria-hidden="true">1</span>
+                        <span class="cb-lead__copy"><strong>Check the entrance photo</strong><small>Open in Finder · Evidence</small></span>
+                        <span class="cb-lead__arrow" aria-hidden="true">→</span>
+                      </button>
+                    </li>
+                    <li>
+                      <button class="cb-lead" type="button">
+                        <span class="cb-lead__num" aria-hidden="true">2</span>
+                        <span class="cb-lead__copy"><strong>Confirm the duty log time</strong><small>Open in Finder · Evidence</small></span>
+                        <span class="cb-lead__arrow" aria-hidden="true">→</span>
+                      </button>
+                    </li>
+                  </ol>
+                </section>
+
+                <section class="inspector-section" aria-labelledby="cb-deductions-title">
+                  <div class="section-heading">
+                    <div>
+                      <p class="krp-eyebrow">Deductions</p>
+                      <h3 class="krp-section-title" id="cb-deductions-title">Review board</h3>
+                    </div>
+                    <span class="krp-stamp">1 / 2 verified</span>
+                  </div>
+
+                  <article class="deduction deduction--supported">
+                    <div class="deduction__top">
+                      <span class="krp-status krp-status--confirm">Verified</span>
+                      <span class="krp-code">D-01</span>
+                    </div>
+                    <h4 class="deduction__title">Entrance remained sealed until 09:40</h4>
+                    <p class="deduction__summary">Supported by two field notes and the entrance photo.</p>
+                    <div class="deduction__meta"><span>2 supporting facts</span><span class="deduction__dot" aria-hidden="true"></span><span>Ready</span></div>
+                  </article>
+
+                  <article class="deduction deduction--ready">
+                    <div class="deduction__top">
+                      <span class="krp-status krp-status--neutral">Ready</span>
+                      <span class="krp-code">D-02</span>
+                    </div>
+                    <h4 class="deduction__title">Corridor was cleared before 10:00</h4>
+                    <p class="deduction__summary">Statements differ by four minutes; no second source has been attached yet.</p>
+                    <button class="krp-btn krp-btn--primary krp-btn--block" type="button">Assess</button>
+                  </article>
+
+                  <div class="krp-notice krp-notice--warning" role="note" aria-label="Requires review">
+                    <span class="krp-notice__icon" aria-hidden="true">!</span>
+                    <div class="krp-notice__body">
+                      <strong class="krp-notice__title">Requires review</strong>
+                      <p>D-02 depends on an unconfirmed time. Check E-02 before submitting it as verified.</p>
+                    </div>
+                  </div>
+                </section>
+              </aside>
+            </div>
+          </article>
+        </section>
+
+        <!-- ==================================================================
+             02 · CASE BOARD — доска расследования
+             Structure reference: CaseBoardApp.tsx (toolbar / frame / stage / threads / cards)
+             ================================================================== -->
+        <section class="app-panel" id="panel-case-board" role="tabpanel" aria-labelledby="tab-case-board" data-app-panel="case-board" hidden>
+          <article class="app-window case-board-app" aria-labelledby="board-app-title">
+            <header class="board-toolbar">
+              <div class="board-toolbar__identity">
+                <div class="brand-plate brand-plate--board">
+                  <img src="krp-mark-compact.svg" alt="КРП" width="64" height="32">
+                </div>
+                <div class="board-toolbar__copy">
+                  <p class="krp-eyebrow krp-eyebrow--on-dark">Workspace · Case Board</p>
+                  <h2 class="app-header__title app-header__title--on-dark" id="board-app-title">Case Board</h2>
+                  <p class="board-toolbar__desc">Arrange people and visual evidence with your own connections.</p>
+                </div>
+              </div>
+              <div class="board-toolbar__side">
+                <dl class="board-counts" aria-label="Board summary">
+                  <div><dt>People</dt><dd>2</dd></div>
+                  <div><dt>Images</dt><dd>3</dd></div>
+                  <div><dt>Connections</dt><dd>4</dd></div>
+                </dl>
+                <button class="krp-btn krp-btn--on-dark" type="button">Remove all connections</button>
+              </div>
+            </header>
+
+            <div class="board-area">
+              <div class="board-callout" role="note" aria-label="Board warning">
+                <span class="krp-notice__icon" aria-hidden="true">!</span>
+                <div class="krp-notice__body">
+                  <strong class="krp-notice__title">Requires review</strong>
+                  <p>The thread “Entrance photo — Duty log” is not yet confirmed by a second source.</p>
+                </div>
+                <span class="krp-stamp krp-stamp--warning">Unconfirmed</span>
+              </div>
+
+              <div class="board-viewport" role="group" aria-label="Case board canvas">
+                <div class="board-frame">
+                  <div class="board-stage">
+                    <p class="board-instructions"><span class="board-instructions__wide">Drag the cards. Select two pins in order to draw a red thread.</span><span class="board-instructions__narrow">Narrow layout: cards are shown as a list.</span></p>
+
+                    <svg class="board-threads" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                      <g class="board-thread">
+                        <path class="board-thread__shadow" d="M134 62 C 200 96, 300 76, 383 26"/>
+                        <path class="board-thread__line" d="M134 62 C 200 96, 300 76, 383 26"/>
+                      </g>
+                      <g class="board-thread">
+                        <path class="board-thread__shadow" d="M383 26 C 460 4, 590 84, 673 62"/>
+                        <path class="board-thread__line" d="M383 26 C 460 4, 590 84, 673 62"/>
+                      </g>
+                      <g class="board-thread">
+                        <path class="board-thread__shadow" d="M134 62 C 128 150, 290 240, 433 260"/>
+                        <path class="board-thread__line" d="M134 62 C 128 150, 290 240, 433 260"/>
+                      </g>
+                      <g class="board-thread board-thread--warning">
+                        <path class="board-thread__shadow" d="M383 26 C 360 120, 470 205, 433 260"/>
+                        <path class="board-thread__line" d="M383 26 C 360 120, 470 205, 433 260"/>
+                      </g>
+                    </svg>
+
+                    <!-- Person card -->
+                    <article class="board-card board-card--person" style="--cb-x:4%; --cb-y:12%; --cb-rotate:-1.8deg;">
+                      <button class="board-card__pin" type="button" aria-label="Select pin: Witness A" aria-pressed="false"></button>
+                      <div class="board-person">
+                        <span class="board-person__portrait" aria-hidden="true">A</span>
+                        <div class="board-person__copy">
+                          <small>Person card</small>
+                          <strong>Witness A</strong>
+                          <span>Eyewitness</span>
+                        </div>
+                      </div>
+                      <footer class="board-card__foot">
+                        <span class="krp-code">P-01</span>
+                        <span class="krp-status krp-status--confirm">Verified</span>
+                      </footer>
+                    </article>
+
+                    <!-- Evidence card -->
+                    <article class="board-card board-card--evidence" style="--cb-x:28%; --cb-y:5%; --cb-rotate:1.6deg;">
+                      <button class="board-card__pin" type="button" aria-label="Select pin: Entrance photo" aria-pressed="false"></button>
+                      <button class="board-photo" type="button" aria-label="Enlarge evidence: Entrance photo">
+                        <span class="board-photo__scene board-photo__scene--entrance" aria-hidden="true"></span>
+                        <span class="board-photo__expand" aria-hidden="true">↗</span>
+                      </button>
+                      <div class="board-card__caption">
+                        <small>Image card</small>
+                        <strong>Entrance photo</strong>
+                      </div>
+                      <footer class="board-card__foot">
+                        <span class="krp-code">E-01</span>
+                        <span class="krp-status krp-status--confirm">Verified</span>
+                      </footer>
+                    </article>
+
+                    <!-- Person card -->
+                    <article class="board-card board-card--person" style="--cb-x:58%; --cb-y:12%; --cb-rotate:2deg;">
+                      <button class="board-card__pin" type="button" aria-label="Select pin: Duty Officer B" aria-pressed="false"></button>
+                      <div class="board-person">
+                        <span class="board-person__portrait board-person__portrait--b" aria-hidden="true">B</span>
+                        <div class="board-person__copy">
+                          <small>Person card</small>
+                          <strong>Duty Officer B</strong>
+                          <span>Shift A</span>
+                        </div>
+                      </div>
+                      <footer class="board-card__foot">
+                        <span class="krp-code">P-02</span>
+                        <span class="krp-status krp-status--confirm">Verified</span>
+                      </footer>
+                    </article>
+
+                    <!-- Evidence card -->
+                    <article class="board-card board-card--evidence" style="--cb-x:33%; --cb-y:50%; --cb-rotate:-1.2deg;">
+                      <button class="board-card__pin" type="button" aria-label="Select pin: Duty log" aria-pressed="false"></button>
+                      <button class="board-photo" type="button" aria-label="Enlarge evidence: Duty log">
+                        <span class="board-photo__scene board-photo__scene--log" aria-hidden="true"></span>
+                        <span class="board-photo__expand" aria-hidden="true">↗</span>
+                      </button>
+                      <div class="board-card__caption">
+                        <small>Image card</small>
+                        <strong>Duty log</strong>
+                      </div>
+                      <footer class="board-card__foot">
+                        <span class="krp-code">E-02</span>
+                        <span class="krp-status krp-status--warning">New</span>
+                      </footer>
+                    </article>
+
+                    <!-- Selected evidence card -->
+                    <article class="board-card board-card--evidence is-selected" style="--cb-x:62%; --cb-y:46%; --cb-rotate:1.8deg;">
+                      <button class="board-card__pin is-selected" type="button" aria-label="Selected pin: Route scheme" aria-pressed="true"></button>
+                      <button class="board-photo" type="button" aria-label="Enlarge evidence: Route scheme">
+                        <span class="board-photo__scene board-photo__scene--scheme" aria-hidden="true"></span>
+                        <span class="board-photo__expand" aria-hidden="true">↗</span>
+                      </button>
+                      <div class="board-card__caption">
+                        <small>Image card</small>
+                        <strong>Route scheme</strong>
+                      </div>
+                      <footer class="board-card__foot">
+                        <span class="krp-code">E-03</span>
+                        <span class="krp-status krp-status--selected">Selected pin</span>
+                      </footer>
+                    </article>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="board-footer">
+                <span class="krp-code krp-code--on-dark">KRP · BOARD · DEMO-04</span>
+                <ul class="board-legend" aria-label="Legend">
+                  <li><span class="board-legend__mark board-legend__mark--selected" aria-hidden="true"></span>Selected pin</li>
+                  <li><span class="board-legend__mark board-legend__mark--confirmed" aria-hidden="true"></span>Verified</li>
+                  <li><span class="board-legend__mark board-legend__mark--warning" aria-hidden="true"></span>Requires review</li>
+                </ul>
+              </footer>
+            </div>
+          </article>
+        </section>
+
+        <!-- ==================================================================
+             03 · FILES — архив документов и файлов
+             Structure reference: FilesApp.tsx (toolbar / affordance tray / sidebar / file list / inspector)
+             ================================================================== -->
+        <section class="app-panel" id="panel-files" role="tabpanel" aria-labelledby="tab-files" data-app-panel="files" hidden>
+          <article class="app-window files-app" aria-labelledby="files-app-title">
+            <header class="app-header">
+              <div class="app-header__identity">
+                <div class="brand-plate">
+                  <img src="krp-mark-compact.svg" alt="КРП" width="64" height="32">
+                </div>
+                <div class="app-header__copy">
+                  <p class="krp-eyebrow">Case archive · Finder</p>
+                  <h2 class="app-header__title" id="files-app-title">Finder</h2>
+                </div>
+              </div>
+              <div class="app-header__meta">
+                <span class="krp-stamp">Demo file · 04/24</span>
+                <span class="krp-stamp krp-stamp--confirm">Reviewed 2 / 6</span>
+              </div>
+            </header>
+
+            <div class="files-chrome">
+              <div class="files-toolbar">
+                <div class="files-toolbar__nav" aria-hidden="true">
+                  <span class="files-navbtn">←</span>
+                  <span class="files-navbtn is-disabled">→</span>
+                </div>
+
+                <div class="files-location">
+                  <svg class="krp-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 6.5h5l1.7 1.8h8.3v7.7a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V6.5Zm0 0V4.8a1 1 0 0 1 1-1h4.2l1.7 1.8h6.1a1 1 0 0 1 1 1v1.7"/></svg>
+                  <span class="files-location__root">Case Archive</span>
+                  <span class="files-location__sep" aria-hidden="true">/</span>
+                  <strong>Evidence</strong>
+                </div>
+
+                <div class="files-view" role="group" aria-label="View mode">
+                  <button class="files-view__btn is-active" type="button" aria-pressed="true">List</button>
+                  <button class="files-view__btn" type="button" aria-pressed="false">Grid</button>
+                </div>
+
+                <label class="krp-field files-search">
+                  <span class="krp-sr-only">Search evidence</span>
+                  <svg class="files-search__icon krp-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="4.7"/><path d="m12.3 12.3 4.2 4.2"/></svg>
+                  <input class="krp-input files-search__input" type="search" name="evidence-search" placeholder="Search evidence…" autocomplete="off">
+                  <kbd class="files-search__key" aria-hidden="true">/</kbd>
+                </label>
+              </div>
+
+              <div class="affordance-tray" role="group" aria-label="Available actions">
+                <button class="affordance-command" type="button">
+                  <span class="affordance-command__mark" aria-hidden="true">→</span>
+                  <span class="affordance-command__copy"><small>Available action</small><strong>Request review</strong></span>
+                  <span class="krp-stamp krp-stamp--quiet">Normal</span>
+                </button>
+                <button class="affordance-command affordance-command--consequential" type="button">
+                  <span class="affordance-command__mark" aria-hidden="true">→</span>
+                  <span class="affordance-command__copy"><small>Forensics</small><strong>Send for examination</strong></span>
+                  <span class="krp-stamp krp-stamp--warning">Consequential</span>
+                </button>
+                <button class="affordance-command affordance-command--terminal" type="button">
+                  <span class="affordance-command__mark" aria-hidden="true">→</span>
+                  <span class="affordance-command__copy"><small>Access</small><strong>Close evidence access</strong></span>
+                  <span class="krp-stamp krp-stamp--signal">Terminal</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="files-workspace">
+              <aside class="files-sidebar" aria-label="Finder sidebar">
+                <section class="files-side-group">
+                  <h3 class="files-side-title">Favorites</h3>
+                  <ul class="files-side-list">
+                    <li><button class="files-side-item" type="button"><span>Recents</span><span class="krp-count krp-count--quiet">3</span></button></li>
+                    <li><button class="files-side-item is-current" type="button" aria-current="true"><span>Files</span><span class="krp-count krp-count--quiet">6</span></button></li>
+                  </ul>
+                </section>
+
+                <section class="files-side-group">
+                  <h3 class="files-side-title">Locations</h3>
+                  <ul class="files-side-list">
+                    <li><button class="files-side-item" type="button"><span>Computer</span></button></li>
+                    <li><button class="files-side-item" type="button"><span>Case Archive</span></button></li>
+                  </ul>
+                </section>
+
+                <section class="files-side-group">
+                  <h3 class="files-side-title">Tags</h3>
+                  <ul class="files-side-list">
+                    <li><button class="files-side-item" type="button"><span class="files-side-dot files-side-dot--new" aria-hidden="true"></span><span>New</span><span class="krp-count krp-count--quiet">2</span></button></li>
+                    <li><button class="files-side-item" type="button"><span class="files-side-dot files-side-dot--reviewed" aria-hidden="true"></span><span>Reviewed</span><span class="krp-count krp-count--quiet">3</span></button></li>
+                  </ul>
+                </section>
+
+                <img class="files-sidebar__watermark" src="krp-watermark.svg" alt="" aria-hidden="true" width="160" height="51">
+              </aside>
+
+              <section class="files-list" aria-labelledby="files-list-title">
+                <header class="files-list__head">
+                  <div>
+                    <p class="krp-eyebrow">Evidence</p>
+                    <h3 class="krp-section-title" id="files-list-title">Evidence</h3>
+                  </div>
+                  <span class="krp-count" aria-label="6 items">6</span>
+                </header>
+
+                <div class="files-list__columns" aria-hidden="true">
+                  <span>Name</span>
+                  <span>Type</span>
+                  <span>Added</span>
+                  <span>Status</span>
+                </div>
+
+                <ul class="files-rows" role="list">
+                  <li>
+                    <button class="files-row is-selected" type="button" aria-current="true">
+                      <span class="files-row__name">
+                        <span class="file-glyph file-glyph--img" aria-hidden="true">IMG</span>
+                        <span class="files-row__title"><strong>Entrance photo</strong><small>E-01 · camera still</small></span>
+                      </span>
+                      <span class="files-row__kind">Image</span>
+                      <span class="files-row__date">09:42</span>
+                      <span class="files-row__status"><span class="krp-status krp-status--warning">New</span></span>
+                    </button>
+                  </li>
+                  <li>
+                    <button class="files-row" type="button">
+                      <span class="files-row__name">
+                        <span class="file-glyph file-glyph--doc" aria-hidden="true">DOC</span>
+                        <span class="files-row__title"><strong>Duty log</strong><small>E-02 · scanned record</small></span>
+                      </span>
+                      <span class="files-row__kind">Document</span>
+                      <span class="files-row__date">09:50</span>
+                      <span class="files-row__status"><span class="krp-status krp-status--confirm">Reviewed</span></span>
+                    </button>
+                  </li>
+                  <li>
+                    <button class="files-row" type="button">
+                      <span class="files-row__name">
+                        <span class="file-glyph file-glyph--aud" aria-hidden="true">AUD</span>
+                        <span class="files-row__title"><strong>Duty desk audio</strong><small>E-03 · call record</small></span>
+                      </span>
+                      <span class="files-row__kind">Audio</span>
+                      <span class="files-row__date">10:05</span>
+                      <span class="files-row__status"><span class="krp-status krp-status--warning">New</span></span>
+                    </button>
+                  </li>
+                  <li>
+                    <button class="files-row" type="button">
+                      <span class="files-row__name">
+                        <span class="file-glyph file-glyph--map" aria-hidden="true">MAP</span>
+                        <span class="files-row__title"><strong>Route scheme</strong><small>E-04 · floor plan</small></span>
+                      </span>
+                      <span class="files-row__kind">Scheme</span>
+                      <span class="files-row__date">10:12</span>
+                      <span class="files-row__status"><span class="krp-status krp-status--confirm">Reviewed</span></span>
+                    </button>
+                  </li>
+                </ul>
+
+                <footer class="files-list__foot">
+                  <span class="krp-code">Showing 4 of 6</span>
+                  <span class="krp-code">Reviewed 2 / 6</span>
+                </footer>
+              </section>
+
+              <aside class="files-inspector" aria-label="Evidence information">
+                <header class="files-inspector__head">
+                  <span class="file-glyph file-glyph--img file-glyph--lg" aria-hidden="true">IMG</span>
+                  <div class="files-inspector__title">
+                    <p class="krp-eyebrow">Selected item</p>
+                    <h3>Entrance photo</h3>
+                  </div>
+                  <span class="krp-status krp-status--warning">New</span>
+                </header>
+
+                <div class="files-preview" role="img" aria-label="Условное превью снимка входа: дверной проём с печатью">
+                  <span class="files-preview__scene" aria-hidden="true"></span>
+                  <span class="files-preview__caption">Illustrative preview · 1600 × 1200</span>
+                </div>
+
+                <div class="krp-notice krp-notice--warning" role="note" aria-label="Review warning">
+                  <span class="krp-notice__icon" aria-hidden="true">!</span>
+                  <div class="krp-notice__body">
+                    <strong class="krp-notice__title">Not reviewed yet</strong>
+                    <p>Status “New”. Request a review to mark this item as reviewed.</p>
+                  </div>
+                </div>
+
+                <section class="files-inspector__section">
+                  <h4 class="files-inspector__heading">Review Findings</h4>
+                  <p class="krp-prose krp-prose--small">The frame shows the sealed entrance and a time stamp in the lower corner. The seal number is legible; the corridor itself is outside the frame.</p>
+                </section>
+
+                <section class="files-inspector__section">
+                  <h4 class="files-inspector__heading">Information</h4>
+                  <dl class="krp-dl">
+                    <div><dt>Source</dt><dd>Camera still</dd></div>
+                    <div><dt>Evidence ID</dt><dd><span class="krp-code">E-01</span></dd></div>
+                    <div><dt>Added</dt><dd><span class="krp-code">09:42</span></dd></div>
+                    <div><dt>Status</dt><dd>New</dd></div>
+                  </dl>
+                </section>
+
+                <footer class="files-inspector__actions">
+                  <button class="krp-btn krp-btn--primary krp-btn--block" type="button">Request review</button>
+                  <button class="krp-btn krp-btn--quiet krp-btn--block" type="button">Open</button>
+                </footer>
+              </aside>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <footer class="preview-footer">
+        <p><strong>КРП · «Архивный бланк»</strong> — изолированный прототип для проверки визуального направления. Не является частью OpenCase.</p>
+        <p class="preview-footer__meta">Шрифты: Newsreader · Instrument Sans · IBM Plex Mono (уже установлены в проекте). Данные и подписи примеров — демонстрационные, на английском (en), как в существующей локализации OpenCase.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-app-target]'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('[data-app-panel]'));
+
+      function activate(id) {
+        var target = panels.filter(function (panel) { return panel.getAttribute('data-app-panel') === id; })[0];
+        if (!target) return;
+        tabs.forEach(function (tab) {
+          var active = tab.getAttribute('data-app-target') === id;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.setAttribute('tabindex', active ? '0' : '-1');
+        });
+        panels.forEach(function (panel) {
+          var active = panel.getAttribute('data-app-panel') === id;
+          panel.hidden = !active;
+          panel.classList.toggle('is-active', active);
+        });
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          activate(tab.getAttribute('data-app-target'));
+        });
+        tab.addEventListener('keydown', function (event) {
+          var next = index;
+          if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') next = 0;
+          else if (event.key === 'End') next = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          tabs[next].focus();
+          activate(tabs[next].getAttribute('data-app-target'));
+        });
+      });
+
+      var requested = '';
+      try {
+        requested = new URLSearchParams(window.location.search).get('app') || window.location.hash.replace(/^#/, '');
+      } catch (error) {
+        requested = window.location.hash.replace(/^#/, '');
+      }
+      if (requested && panels.some(function (panel) { return panel.getAttribute('data-app-panel') === requested; })) {
+        activate(requested);
+      }
+    }());
+  </script>
+</body>
+</html>

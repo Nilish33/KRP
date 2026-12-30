@@ -1,0 +1,196 @@
+schema: case-test/v0.1
+
+case:
+  id: official.dh-01
+  version: 0.1.0
+
+scenario:
+  id: orlov_investigation
+  perspective: detective
+  description: Question Orlov across patrol, guard shift, M-12, seal, gate, service file, memo, draft, and night events; confirm his dereliction and the deaths proof gap, then open and submit the Orlov conclusion without closing the case.
+  steps:
+    - detective.observe: edward_diary
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, from: mira, topic: e7-archive}
+      expect: {result: {status: accepted}}
+    - detective.observe: e7_archive_request
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, from: mira, topic: access-log}
+      expect: {result: {status: accepted}}
+    - detective.observe: access_log
+      expect:
+        result: {status: accepted}
+        state: {affordances: {ask_orlov_patrol: offered, ask_orlov_guard_shift: offered}}
+    - detective.act: {action: request, actor: orlov, topic: patrol}
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, actor: orlov, topic: guard-shift}
+      expect: {result: {status: accepted}, state: {evidence: {thomas_shift_log: available}}}
+    - detective.observe: thomas_shift_log
+      expect:
+        result: {status: accepted}
+        state: {affordances: {ask_orlov_thomas_report: offered, present_thomas_shift: offered}}
+    - detective.act: {action: request, actor: orlov, topic: thomas-report}
+      expect: {result: {status: accepted}}
+    - detective.act: {action: search, query: "транспорт M-12"}
+      expect: {result: {status: accepted}, state: {evidence: {m12_transport: available}}}
+    - detective.observe: m12_transport
+      expect:
+        result: {status: accepted}
+        state: {affordances: {ask_orlov_transport: offered, ask_orlov_b17: offered}}
+    - detective.act: {action: request, actor: orlov, topic: transport-order}
+      expect: {result: {status: accepted}, state: {evidence: {transport_order: available}}}
+    - detective.act: {action: request, actor: orlov, topic: b17-seal}
+      expect: {result: {status: accepted}, state: {evidence: {b17_seal_log: available}}}
+    - detective.observe: transport_order
+      expect:
+        result: {status: accepted}
+        state: {observations: {transport_order.order_source: rub-archive-02}, affordances: {ask_orlov_camera: offered}}
+    - detective.observe: b17_seal_log
+      expect:
+        result: {status: accepted}
+        state:
+          observations:
+            b17_seal_log.seal_override: rubezh
+            b17_seal_log.found_state: m12-open-empty
+            b17_seal_log.seal_opened_at: "20:31"
+          affordances:
+            ask_orlov_gate: offered
+            ask_orlov_override: offered
+            ask_orlov_lucius_file: offered
+    - detective.act: {action: request, actor: orlov, topic: service-gate}
+      expect: {result: {status: accepted}, state: {evidence: {service_gate_log: available}}}
+    - detective.act: {action: request, actor: orlov, topic: lucius-file}
+      expect: {result: {status: accepted}, state: {evidence: {lucius_service_file: available}}}
+    - detective.observe: lucius_service_file
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {lucius_service_file: observed}
+          observations:
+            lucius_service_file.terminal_session: lucius-1942-2045
+            lucius_service_file.camera_request: 19:35-camera-gap
+            lucius_service_file.career_context: passed-over-restricted
+          affordances:
+            ask_orlov_camera: offered
+            ask_orlov_rubezh_access: offered
+            ask_orlov_memo: offered
+    - detective.act: {action: request, actor: orlov, topic: camera}
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, actor: orlov, topic: rubezh-access}
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, actor: orlov, topic: override}
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, actor: orlov, topic: rubezh-memo}
+      expect: {result: {status: accepted}, state: {evidence: {rubezh_memo: available}}}
+    - detective.observe: rubezh_memo
+      expect:
+        result: {status: accepted}
+        state: {affordances: {ask_orlov_draft: offered}}
+    - detective.act: {action: request, actor: orlov, topic: draft-letter}
+      expect: {result: {status: accepted}, state: {evidence: {lucius_draft_letter: available}}}
+    - detective.observe: lucius_draft_letter
+      expect:
+        result: {status: accepted}
+        state: {affordances: {ask_orlov_lucius_behavior: offered}}
+    - detective.act: {action: request, actor: orlov, topic: lucius-behavior}
+      expect: {result: {status: accepted}}
+    - detective.act: {action: search, query: "Авада Кедавра"}
+      expect: {result: {status: accepted}}
+    - detective.observe: edward_killed_protocol
+      expect: {result: {status: accepted}}
+    - detective.observe: oscar_killed_protocol
+      expect:
+        result: {status: accepted}
+        state: {affordances: {ask_orlov_oscar: offered}}
+    - detective.act: {action: request, actor: orlov, topic: oscar-radio}
+      expect: {result: {status: accepted}, state: {evidence: {oscar_radio_log: available}}}
+    - detective.observe: oscar_radio_log
+      expect:
+        result: {status: accepted}
+        state:
+          observations:
+            oscar_radio_log.call_unanswered: "23:41"
+            oscar_radio_log.final_entry: 23:47-enters-b17
+          affordances: {ask_orlov_absence: offered, ask_orlov_death_scene: offered}
+    - detective.act: {action: request, actor: orlov, topic: absence}
+      expect:
+        result: {status: accepted}
+        state:
+          affordances:
+            conclude_orlov: offered
+            conclude_lucius: hidden
+            conclude_thomas: hidden
+            conclude_edward: hidden
+            conclude_vera: hidden
+            conclude_mira: hidden
+            conclude_nina: hidden
+    - detective.act: {action: request, actor: orlov, topic: death-scene}
+      expect: {result: {status: accepted}, state: {evidence: {death_scene_protocol: available}}}
+    - detective.observe: death_scene_protocol
+      expect:
+        result: {status: accepted}
+        state:
+          observations:
+            death_scene_protocol.killer_established: false
+            death_scene_protocol.edward_scene: 23:50-ava-da-kedavra
+            death_scene_protocol.oscar_scene: 23:55-ava-da-kedavra
+    - detective.deduce: edward_died
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {edward_died: supported, oscar_died: unknown, deaths_unresolved: unknown}
+          affordances: {conclude_edward: offered, conclude_orlov: offered, deduce_deaths_unresolved: hidden}
+    - detective.deduce: oscar_died
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {edward_died: supported, oscar_died: supported, deaths_unresolved: unknown}
+          affordances: {conclude_orlov: offered, deduce_deaths_unresolved: offered}
+    - detective.deduce: deaths_unresolved
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {deaths_unresolved: supported}
+          affordances:
+            conclude_orlov: offered
+            conclude_lucius: hidden
+            conclude_thomas: hidden
+            conclude_vera: hidden
+            conclude_mira: hidden
+            conclude_nina: hidden
+          final_conclusion: null
+          outcome: null
+    - detective.conclude: orlov
+      expect:
+        result: {status: accepted}
+        state:
+          final_conclusion: orlov
+          status: active
+          outcome: null
+          assessment: null
+    - expect:
+        state:
+          status: active
+          evidence:
+            thomas_shift_log: observed
+            transport_order: observed
+            b17_seal_log: observed
+            service_gate_log: available
+            lucius_service_file: observed
+            rubezh_memo: observed
+            lucius_draft_letter: observed
+            oscar_radio_log: observed
+            death_scene_protocol: observed
+            bw1_card: hidden
+          deductions:
+            edward_died: supported
+            oscar_died: supported
+            deaths_unresolved: supported
+            bw1_stolen: unknown
+            location_b17: unknown
+            m12_moved_by_rubezh: unknown
+            bw1_left_krp: unknown
+            lucius_motive: unknown
+          final_conclusion: orlov
+          outcome: null
+          assessment: null

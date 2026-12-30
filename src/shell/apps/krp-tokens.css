@@ -1,0 +1,96 @@
+/*
+ * KRP Design System — «Архивный бланк» / Archive Form
+ * Scoped runtime tokens for the seven permitted OpenCase applications.
+ * Deliberately NOT declared on :root; shell and styles.css keep their own tokens.
+ */
+
+.casebook-app,
+.case-board-app,
+.case-dispatch-app,
+.inbox-workspace,
+.finder-app,
+.safari-app,
+.evidence-questions {
+  --krp-paper: #f4efe3;
+  --krp-paper-raised: #fbf8f0;
+  --krp-surface-secondary: #e6dfce;
+  --krp-ink: #1e2724;
+  --krp-ink-secondary: #46524c;
+  --krp-ink-muted: #5f6962;
+  --krp-brand: #1f3d36;
+  --krp-brand-deep: #142b26;
+  --krp-brand-hover: #2a4c44;
+  --krp-brass: #b08a4a;
+  --krp-brass-light: #e3c98f;
+  --krp-signal: #8e2f2a;
+  --krp-confirm: #2f7a63;
+  --krp-confirm-ink: #256353;
+  --krp-warning: #8a6420;
+  --krp-warning-ink: #6f5216;
+  --krp-paper-deep: #d3c8b0;
+  --krp-on-brand: #f4efe3;
+  --krp-on-brand-muted: #d9d4c7;
+  --krp-board: #18201d;
+  --krp-board-deep: #111815;
+  --krp-on-board: #f4efe3;
+  --krp-on-board-muted: #c9c7ba;
+  --krp-signal-on-dark: #e09a90;
+  --krp-brass-on-dark: #e3c98f;
+  --krp-thread-on-dark: #c05a4d;
+
+  --krp-brand-tint: rgba(31, 61, 54, 0.1);
+  --krp-brand-tint-strong: rgba(31, 61, 54, 0.16);
+  --krp-brass-tint: rgba(176, 138, 74, 0.16);
+  --krp-brass-on-dark-tint: rgba(227, 201, 143, 0.14);
+  --krp-signal-tint: rgba(142, 47, 42, 0.09);
+  --krp-signal-border: rgba(142, 47, 42, 0.4);
+  --krp-confirm-tint: rgba(47, 122, 99, 0.11);
+  --krp-confirm-border: rgba(47, 122, 99, 0.36);
+  --krp-warning-tint: rgba(138, 100, 32, 0.12);
+  --krp-warning-border: rgba(138, 100, 32, 0.42);
+
+  --krp-line: rgba(30, 39, 36, 0.16);
+  --krp-line-strong: rgba(30, 39, 36, 0.34);
+  --krp-line-on-dark: rgba(244, 239, 227, 0.18);
+  --krp-line-on-dark-strong: rgba(244, 239, 227, 0.38);
+  --krp-overlay: rgba(16, 24, 21, 0.52);
+
+  --krp-shadow-xs: 0 1px 2px rgba(20, 30, 27, 0.07);
+  --krp-shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 1px 3px rgba(20, 30, 27, 0.08);
+  --krp-shadow-md: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 14px rgba(20, 30, 27, 0.1);
+  --krp-shadow-lg: 0 18px 48px rgba(20, 30, 27, 0.18), 0 2px 8px rgba(20, 30, 27, 0.08);
+  --krp-focus-color: #1f3d36;
+  --krp-focus-color-on-dark: #e3c98f;
+
+  --krp-font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --krp-font-ui: "Instrument Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --krp-font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --krp-radius-xs: 2px;
+  --krp-radius-card: 3px;
+  --krp-radius-sm: 4px;
+  --krp-radius-md: 6px;
+  --krp-radius-pill: 999px;
+
+  --krp-control-height-sm: 32px;
+  --krp-control-height-md: 38px;
+  --krp-control-height-lg: 44px;
+  --krp-touch-target: 44px;
+  --krp-duration-fast: 120ms;
+  --krp-duration-normal: 160ms;
+  --krp-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --krp-watermark-opacity: 0.06;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .casebook-app,
+  .case-board-app,
+  .case-dispatch-app,
+  .inbox-workspace,
+  .finder-app,
+  .safari-app,
+  .evidence-questions {
+    --krp-duration-fast: 0ms;
+    --krp-duration-normal: 0ms;
+  }
+}

@@ -1,0 +1,79 @@
+schema: case-test/v0.1
+
+case:
+  id: official.dh-01
+  version: 0.1.0
+
+scenario:
+  id: lucius_no_deaths_unresolved
+  perspective: detective
+  description: Complete the Lucius motive chain and submit the Lucius version without touching the death protocols; deaths_unresolved must stay unknown and the case must stay active.
+  steps:
+    - expect:
+        state:
+          status: active
+          evidence:
+            edward_killed_protocol: hidden
+            oscar_killed_protocol: hidden
+            death_scene_protocol: hidden
+          deductions:
+            edward_died: unknown
+            oscar_died: unknown
+            deaths_unresolved: unknown
+    - detective.observe: edward_diary
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, from: mira, topic: e7-archive}
+      expect: {result: {status: accepted}}
+    - detective.observe: e7_archive_request
+      expect: {result: {status: accepted}}
+    - detective.act: {action: search, query: "Азкабан"}
+      expect: {result: {status: accepted}}
+    - detective.observe: azkaban_record
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, from: mira, topic: mira-lucius-file}
+      expect: {result: {status: accepted}}
+    - detective.observe: lucius_service_file
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, from: mira, topic: mira-rubezh-memo}
+      expect: {result: {status: accepted}, state: {evidence: {rubezh_memo: available}}}
+    - detective.observe: rubezh_memo
+      expect:
+        result: {status: accepted}
+        state: {observations: {rubezh_memo.preparation: b17-transfer-proposal}}
+    - detective.act: {action: request, from: mira, topic: mira-draft-letter}
+      expect: {result: {status: accepted}, state: {evidence: {lucius_draft_letter: available}}}
+    - detective.observe: lucius_draft_letter
+      expect:
+        result: {status: accepted}
+        state: {observations: {lucius_draft_letter.motive: restore-standing-and-power}}
+    - detective.deduce: lucius_motive
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {lucius_motive: supported, deaths_unresolved: unknown}
+          affordances: {conclude_lucius: offered, conclude_orlov: hidden}
+          final_conclusion: null
+          outcome: null
+    - detective.conclude: lucius
+      expect:
+        result: {status: accepted}
+        state: {final_conclusion: lucius, status: active, outcome: null}
+    - expect:
+        state:
+          status: active
+          evidence:
+            edward_killed_protocol: hidden
+            oscar_killed_protocol: hidden
+            death_scene_protocol: hidden
+            oscar_radio_log: hidden
+            bw1_card: hidden
+            m12_transport: hidden
+          deductions:
+            lucius_motive: supported
+            edward_died: unknown
+            oscar_died: unknown
+            deaths_unresolved: unknown
+            bw1_stolen: unknown
+          final_conclusion: lucius
+          outcome: null
+          assessment: null

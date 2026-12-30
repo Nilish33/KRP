@@ -1,0 +1,142 @@
+schema: case-test/v0.1
+
+case:
+  id: official.dh-01
+  version: 0.1.0
+
+scenario:
+  id: lucius_investigation
+  perspective: detective
+  description: Investigate Lucius through the E-07 archive, Azkaban record, service file, memo, and letter; verify the motive gate, submit the Lucius version, question Lucius, and confirm the deaths remain outside this route.
+  steps:
+    - detective.observe: edward_diary
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, from: mira, topic: e7-archive}
+      expect: {result: {status: accepted}}
+    - detective.observe: e7_archive_request
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, from: mira, topic: mira-e7-issue}
+      expect: {result: {status: accepted}}
+    - detective.observe: e7_archive
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, from: mira, topic: e7-anchor}
+      expect: {result: {status: accepted}}
+    - detective.act: {action: search, query: "E-07 отражение"}
+      expect: {result: {status: accepted}}
+    - detective.observe: e7_issue_protocol
+      expect: {result: {status: accepted}}
+    - detective.observe: e7_anchor_card
+      expect: {result: {status: accepted}}
+    - detective.observe: e7_observation
+      expect: {result: {status: accepted}}
+    - detective.deduce: e7_false_alibi
+      expect: {result: {status: accepted}, state: {deductions: {e7_false_alibi: supported}}}
+    - detective.deduce: e7_method
+      expect: {result: {status: accepted}, state: {deductions: {e7_method: supported}}}
+    - detective.act: {action: search, query: "Азкабан"}
+      expect: {result: {status: accepted}, state: {evidence: {azkaban_record: available}}}
+    - detective.observe: azkaban_record
+      expect:
+        result: {status: accepted}
+        state:
+          observations:
+            azkaban_record.ex_death_eater: true
+            azkaban_record.azkaban_term: short
+            azkaban_record.provided_allies_info: true
+            azkaban_record.later_recruitment: krp
+          affordances: {request_lucius_file: offered}
+    - detective.deduce: lucius_backstory
+      expect: {result: {status: accepted}, state: {deductions: {lucius_backstory: supported}}}
+    - detective.act: {action: request, from: mira, topic: mira-lucius-file}
+      expect: {result: {status: accepted}, state: {evidence: {lucius_service_file: available}}}
+    - detective.observe: lucius_service_file
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {lucius_service_file: observed}
+          observations:
+            lucius_service_file.terminal_session: lucius-1942-2045
+            lucius_service_file.terminal_match: true
+            lucius_service_file.career_context: passed-over-restricted
+          affordances:
+            request_rubezh_memo: offered
+            request_mira_draft_letter: offered
+    - detective.act: {action: request, from: mira, topic: mira-rubezh-memo}
+      expect: {result: {status: accepted}, state: {evidence: {rubezh_memo: available}}}
+    - detective.observe: rubezh_memo
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, from: mira, topic: mira-draft-letter}
+      expect: {result: {status: accepted}, state: {evidence: {lucius_draft_letter: available}}}
+    - detective.observe: lucius_draft_letter
+      expect:
+        result: {status: accepted}
+        state: {observations: {lucius_draft_letter.motive: restore-standing-and-power, lucius_draft_letter.mirror_plan: true}}
+    - expect:
+        state:
+          deductions: {lucius_motive: unknown}
+          affordances:
+            conclude_lucius: hidden
+            conclude_vera: offered
+            conclude_thomas: hidden
+            conclude_edward: hidden
+            conclude_orlov: hidden
+    - detective.deduce: lucius_motive
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {lucius_motive: supported}
+          affordances:
+            conclude_lucius: offered
+            conclude_thomas: hidden
+            conclude_edward: hidden
+            conclude_mira: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+          final_conclusion: null
+          outcome: null
+    - detective.conclude: lucius
+      expect:
+        result: {status: accepted}
+        state:
+          final_conclusion: lucius
+          status: active
+          outcome: null
+          assessment: null
+    - detective.act: {action: request, actor: lucius, topic: evening}
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, actor: lucius, topic: e7-why}
+      expect: {result: {status: accepted}}
+    - detective.act: {action: present, target: lucius, evidence: e7_observation}
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, actor: lucius, topic: m12}
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, actor: lucius, topic: deaths}
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, actor: lucius, topic: vera}
+      expect: {result: {status: accepted}}
+    - expect:
+        state:
+          status: active
+          evidence:
+            e7_issue_protocol: observed
+            e7_anchor_card: observed
+            azkaban_record: observed
+            lucius_service_file: observed
+            rubezh_memo: observed
+            lucius_draft_letter: observed
+            edward_killed_protocol: hidden
+            oscar_killed_protocol: hidden
+            oscar_radio_log: hidden
+            death_scene_protocol: hidden
+          deductions:
+            e7_false_alibi: supported
+            e7_method: supported
+            lucius_backstory: supported
+            lucius_motive: supported
+            edward_died: unknown
+            oscar_died: unknown
+            deaths_unresolved: unknown
+            bw1_stolen: unknown
+          final_conclusion: lucius
+          outcome: null
+          assessment: null

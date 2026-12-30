@@ -1,0 +1,107 @@
+schema: case-test/v0.1
+
+case:
+  id: official.dh-01
+  version: 0.1.0
+
+scenario:
+  id: alternate_routes
+  perspective: detective
+  description: Obtain archive, guard, notes, and analysis materials through presentations, Orlov, and searches instead of the direct Mira request actions.
+  steps:
+    - detective.observe: edward_diary
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, from: mira, topic: e7-archive}
+      expect: {result: {status: accepted}}
+    - detective.observe: e7_archive_request
+      expect: {result: {status: accepted}}
+    - detective.act: {action: present, target: vera, evidence: e7_archive_request}
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {e7_archive_request: observed, e7_issue_protocol: available}
+    - detective.act: {action: request, from: mira, topic: access-log}
+      expect: {result: {status: accepted}}
+    - detective.observe: access_log
+      expect:
+        result: {status: accepted}
+        state: {affordances: {present_access_log_thomas: offered, ask_orlov_guard_shift: offered, ask_orlov_patrol: offered}}
+    - detective.act: {action: present, target: thomas, evidence: access_log}
+      expect:
+        result: {status: accepted}
+        state: {evidence: {access_log: observed, thomas_lost_pass_report: available}}
+    - detective.act: {action: request, actor: orlov, topic: guard-shift}
+      expect:
+        result: {status: accepted}
+        state: {evidence: {thomas_shift_log: available}}
+    - detective.act: {action: search, query: "K-041"}
+      expect:
+        result: {status: accepted}
+        state: {evidence: {edward_work_notes: available}}
+    - detective.act: {action: search, query: "E-07 отражение"}
+      expect:
+        result: {status: accepted}
+        state: {evidence: {e7_observation: available}}
+    - detective.observe: e7_observation
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {e7_observation: observed}
+          observations: {e7_observation.double: true}
+          affordances: {ask_nina_e7: offered, conclude_nina: hidden}
+    - detective.act: {action: request, actor: nina, topic: e7-analysis}
+      expect:
+        result: {status: accepted}
+        state: {evidence: {nina_analysis: available}}
+    - detective.observe: e7_issue_protocol
+      expect:
+        result: {status: accepted}
+        state: {observations: {e7_issue_protocol.second_signature: false, e7_issue_protocol.issued_by: vera}}
+    - detective.observe: thomas_lost_pass_report
+      expect:
+        result: {status: accepted}
+        state: {observations: {thomas_lost_pass_report.alibi: canteen-1902, thomas_lost_pass_report.admitted_loss: true}}
+    - detective.observe: thomas_shift_log
+      expect:
+        result: {status: accepted}
+        state: {observations: {thomas_shift_log.absence: "18:50-19:35", thomas_shift_log.lucius_visit: "18:57-19:02"}}
+    - detective.observe: edward_work_notes
+      expect:
+        result: {status: accepted}
+        state:
+          observations:
+            edward_work_notes.double_note: mirror-defects
+            edward_work_notes.lucius_sighting: "19:08"
+            edward_work_notes.warning: published-files
+    - detective.observe: nina_analysis
+      expect:
+        result: {status: accepted}
+        state:
+          observations:
+            nina_analysis.conclusion: reflection-not-lucius
+            nina_analysis.window_match: true
+    - expect:
+        state:
+          status: active
+          evidence:
+            e7_issue_protocol: observed
+            thomas_lost_pass_report: observed
+            thomas_shift_log: observed
+            edward_work_notes: observed
+            nina_analysis: observed
+          deductions:
+            e7_false_alibi: unknown
+            thomas_pass_m017: unknown
+            thomas_cleared: unknown
+            lucius_motive: unknown
+            deaths_unresolved: unknown
+          affordances:
+            conclude_vera: offered
+            conclude_lucius: hidden
+            conclude_thomas: hidden
+            conclude_edward: hidden
+            conclude_mira: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+          final_conclusion: null
+          outcome: null

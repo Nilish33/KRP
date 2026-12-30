@@ -1,0 +1,9 @@
+[
+  {"op":"conclude","target":"mira"},
+  {"op":"observe","id":"edward_diary"},
+  {"op":"act","action":{"action":"request","from":"mira","topic":"e7-archive"}},
+  {"op":"observe","id":"e7_archive_request"},
+  {"op":"conclude","target":"mira"},
+  {"op":"act","action":{"action":"request","from":"mira","topic":"mira-handover"},"dump":true},
+  {"op":"conclude","target":"mira","dump":true}
+]

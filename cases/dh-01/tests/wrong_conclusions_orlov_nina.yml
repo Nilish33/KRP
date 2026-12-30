@@ -1,0 +1,302 @@
+schema: case-test/v0.1
+case:
+  id: official.dh-01
+  version: 0.1.0
+scenario:
+  id: wrong_conclusions_orlov_nina
+  perspective: detective
+  description: Submit the Orlov version only after his admission about leaving the post, then obtain the service-gate log, ask Nina about the corridor and submit the Nina version; both submissions keep the case open and the final conclusion is replaced.
+  steps:
+    - expect:
+        state:
+          status: active
+          evidence:
+            edward_diary: available
+            e7_archive_request: hidden
+            access_log: hidden
+            death_scene_protocol: hidden
+          affordances:
+            request_e7_archive: offered
+            request_access_log: offered
+            search_e7_observation: offered
+            conclude_lucius: hidden
+            conclude_thomas: hidden
+            conclude_edward: hidden
+            conclude_vera: hidden
+            conclude_mira: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+          deductions:
+            e7_false_alibi: unknown
+            thomas_pass_m017: unknown
+            edward_died: unknown
+            oscar_died: unknown
+            bw1_stolen: unknown
+            location_b17: unknown
+            lucius_backstory: unknown
+            lucius_motive: unknown
+            deaths_unresolved: unknown
+          final_conclusion: null
+          outcome: null
+          assessment: null
+    - detective.observe: edward_diary
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            edward_diary: observed
+          observations:
+            edward_diary.owner: edward
+            edward_diary.postscript: ВЫ МЕНЯ НЕ НАЙДЁТЕ.
+    - detective.act:
+        action: request
+        from: mira
+        topic: e7-archive
+      expect:
+        result:
+          status: accepted
+    - detective.observe: e7_archive_request
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            e7_archive_request: observed
+          observations:
+            e7_archive_request.requested_by: lucius
+            e7_archive_request.requested_at: 18:40
+            e7_archive_request.archive: palimpsest
+    - detective.act:
+        action: search
+        query: Авада Кедавра
+      expect:
+        result:
+          status: accepted
+    - detective.observe: edward_killed_protocol
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            edward_killed_protocol: observed
+          observations:
+            edward_killed_protocol.victim: edward
+            edward_killed_protocol.cause: ava-da-kedavra
+    - detective.observe: oscar_killed_protocol
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            oscar_killed_protocol: observed
+          observations:
+            oscar_killed_protocol.victim: oscar
+            oscar_killed_protocol.cause: ava-da-kedavra
+          affordances:
+            request_oscar_radio: offered
+            deduce_oscar_died: offered
+            conclude_orlov: hidden
+            conclude_nina: hidden
+            conclude_edward: hidden
+            conclude_vera: hidden
+    - detective.deduce: edward_died
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            edward_died: supported
+    - detective.deduce: oscar_died
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            oscar_died: supported
+            edward_died: supported
+            deaths_unresolved: unknown
+          affordances:
+            conclude_edward: offered
+            conclude_orlov: hidden
+            deduce_deaths_unresolved: hidden
+    - detective.act:
+        action: request
+        from: mira
+        topic: mira-oscar-radio
+      expect:
+        result:
+          status: accepted
+    - detective.observe: oscar_radio_log
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            oscar_radio_log: observed
+          observations:
+            oscar_radio_log.noise: 23:38
+            oscar_radio_log.call_unanswered: 23:41
+            oscar_radio_log.final_entry: 23:47-enters-b17
+            oscar_radio_log.death_time: 23:55
+    - detective.act:
+        action: request
+        from: mira
+        topic: mira-death-scene
+      expect:
+        result:
+          status: accepted
+    - detective.observe: death_scene_protocol
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            death_scene_protocol: observed
+          observations:
+            death_scene_protocol.edward_scene: 23:50-ava-da-kedavra
+            death_scene_protocol.oscar_scene: 23:55-ava-da-kedavra
+            death_scene_protocol.scene_findings: m12-open-empty
+            death_scene_protocol.killer_established: false
+          affordances:
+            deduce_deaths_unresolved: offered
+            conclude_edward: offered
+            conclude_orlov: hidden
+            conclude_nina: hidden
+    - detective.act:
+        action: request
+        actor: orlov
+        topic: absence
+      expect:
+        result:
+          status: accepted
+        state:
+          affordances:
+            conclude_orlov: offered
+            conclude_lucius: hidden
+            conclude_thomas: hidden
+            conclude_edward: offered
+            conclude_vera: hidden
+            conclude_mira: hidden
+            conclude_nina: hidden
+          final_conclusion: null
+          status: active
+          outcome: null
+    - detective.conclude: orlov
+      expect:
+        result:
+          status: accepted
+        state:
+          final_conclusion: orlov
+          status: active
+          outcome: null
+          assessment: null
+    - detective.act:
+        action: search
+        query: транспорт M-12
+      expect:
+        result:
+          status: accepted
+    - detective.observe: m12_transport
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            m12_transport: observed
+          observations:
+            m12_transport.container: m12
+            m12_transport.moved_to: b17
+            m12_transport.moved_at: 20:16
+            m12_transport.cargo: bw1
+            m12_transport.return_confirmed: false
+    - detective.act:
+        action: request
+        from: mira
+        topic: mira-transport-order
+      expect:
+        result:
+          status: accepted
+    - detective.observe: transport_order
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            transport_order: observed
+          observations:
+            transport_order.order_source: rub-archive-02
+            transport_order.order_time: 19:48
+            transport_order.destination: b17
+            transport_order.other_users: not-established
+            transport_order.initiator: rubezh
+    - detective.act:
+        action: request
+        from: mira
+        topic: mira-b17-seal
+      expect:
+        result:
+          status: accepted
+    - detective.observe: b17_seal_log
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            b17_seal_log: observed
+          observations:
+            b17_seal_log.seal_applied: 20:16
+            b17_seal_log.seal_opened_at: 20:31
+            b17_seal_log.found_state: m12-open-empty
+            b17_seal_log.seal_override: rubezh
+    - detective.act:
+        action: request
+        from: mira
+        topic: mira-service-gate
+      expect:
+        result:
+          status: accepted
+    - detective.observe: service_gate_log
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            service_gate_log: observed
+          observations:
+            service_gate_log.exit_event: 20:38-rubezh-case
+            service_gate_log.badge: rubezh-service-no-id
+            service_gate_log.camera_gap: 20:15-21:05
+            service_gate_log.no_inspection: true
+          affordances:
+            ask_nina_corridor: offered
+            conclude_nina: hidden
+            conclude_orlov: hidden
+            conclude_edward: offered
+    - detective.act:
+        action: request
+        actor: nina
+        topic: corridor
+      expect:
+        result:
+          status: accepted
+        state:
+          affordances:
+            conclude_nina: offered
+            conclude_orlov: hidden
+          final_conclusion: orlov
+          status: active
+          outcome: null
+    - detective.conclude: nina
+      expect:
+        result:
+          status: accepted
+        state:
+          final_conclusion: nina
+          status: active
+          outcome: null
+          assessment: null
+          deductions:
+            edward_died: supported
+            oscar_died: supported
+            deaths_unresolved: unknown

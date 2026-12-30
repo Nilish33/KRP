@@ -1,0 +1,1058 @@
+?
+######## alternate_routes.yml ########
+schema: case-test/v0.1
+
+case: {id: official.dh-01, version: 0.1.0}
+
+scenario:
+  id: alternate_routes
+  perspective: detective
+  description: Alternate evidence routes through presentations, archive searches and Mira requests reach all 25 evidence cards and solve the case without repeating the primary interview sequence.
+  steps:
+    - detective.observe: edward_diary
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "e7-archive"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: e7_archive_request
+      expect:
+        result: {status: accepted}
+    - expect:
+        state:
+          affordances:
+            present_e7_request_vera: offered
+            request_e7_issue: offered
+    - detective.act: {action: "present", target: "vera", evidence: "e7_archive_request"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: e7_issue_protocol
+      expect:
+        result: {status: accepted}
+    - expect:
+        state:
+          evidence:
+            e7_issue_protocol: observed
+    - detective.observe: e7_archive
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "e7-anchor"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: e7_anchor_card
+      expect:
+        result: {status: accepted}
+    - expect:
+        state:
+          evidence:
+            e7_archive: observed
+            e7_anchor_card: observed
+    - detective.act: {action: "present", target: "nina", evidence: "e7_anchor_card"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: nina_analysis
+      expect:
+        result: {status: accepted}
+    - expect:
+        state:
+          evidence:
+            nina_analysis: observed
+    - detective.act: {action: "search", query: "E-07 отражение"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: e7_observation
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "access-log"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: access_log
+      expect:
+        result: {status: accepted}
+    - detective.observe: thomas_profile
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "mira-guard-shift"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: thomas_shift_log
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "mira-thomas-report"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: thomas_lost_pass_report
+      expect:
+        result: {status: accepted}
+    - expect:
+        state:
+          evidence:
+            thomas_shift_log: observed
+            thomas_lost_pass_report: observed
+    - detective.act: {action: "search", query: "транспорт M-12"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: m12_transport
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "transport-order"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: transport_order
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "b17-seal"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: b17_seal_log
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "lucius-file"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: lucius_service_file
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "rubezh-memo"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: rubezh_memo
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "draft-letter"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: lucius_draft_letter
+      expect:
+        result: {status: accepted}
+    - expect:
+        state:
+          evidence:
+            transport_order: observed
+            b17_seal_log: observed
+            lucius_service_file: observed
+            rubezh_memo: observed
+            lucius_draft_letter: observed
+    - detective.act: {action: "search", query: "Авада Кедавра"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: edward_killed_protocol
+      expect:
+        result: {status: accepted}
+    - detective.observe: oscar_killed_protocol
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "search", query: "Бузинная палочка"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: bw1_card
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "search", query: "Азкабан"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: azkaban_record
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "service-gate"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: service_gate_log
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "oscar-radio"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: oscar_radio_log
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "death-scene"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: death_scene_protocol
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "nina", topic: "corridor"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "nina", topic: "description"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "search", query: "K-041"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: edward_work_notes
+      expect:
+        result: {status: accepted}
+    - expect:
+        state:
+          evidence:
+            service_gate_log: observed
+            oscar_radio_log: observed
+            death_scene_protocol: observed
+            edward_work_notes: observed
+            azkaban_record: observed
+            bw1_card: observed
+    - detective.act: {action: "present", target: "vera", evidence: "e7_issue_protocol"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "vera", topic: "pressure"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "vera", topic: "visitors"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "vera", topic: "return"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "vera", topic: "anchor-who"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "thomas", evidence: "access_log"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "thomas", topic: "alibi"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "thomas", topic: "prior"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "thomas", topic: "about-lucius"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "orlov", evidence: "b17_seal_log"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "override"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "absence"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "nina", topic: "edward"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "nina", evidence: "e7_observation"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "lucius", topic: "evening"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "lucius", topic: "e7-why"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "lucius", topic: "deaths"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "lucius", topic: "cufflink"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "lucius", topic: "thomas"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "lucius", evidence: "e7_issue_protocol"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "lucius", topic: "after"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "lucius", evidence: "e7_anchor_card"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "lucius", evidence: "e7_observation"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "lucius", topic: "m12"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "lucius", topic: "draft"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "lucius", topic: "nina"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "lucius", evidence: "rubezh_memo"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "lucius", evidence: "lucius_draft_letter"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "lucius", evidence: "transport_order"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "lucius", evidence: "thomas_shift_log"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "lucius", evidence: "lucius_service_file"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "lucius", evidence: "service_gate_log"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "lucius", evidence: "b17_seal_log"}
+      expect:
+        result: {status: accepted}
+    - detective.deduce: e7_false_alibi
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {e7_false_alibi: supported}
+    - detective.deduce: e7_method
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {e7_method: supported}
+    - detective.deduce: thomas_pass_m017
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {thomas_pass_m017: supported}
+    - detective.deduce: thomas_cleared
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {thomas_cleared: supported}
+    - detective.deduce: edward_died
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {edward_died: supported}
+    - detective.deduce: oscar_died
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {oscar_died: supported}
+    - detective.deduce: bw1_stolen
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {bw1_stolen: supported}
+    - detective.deduce: location_b17
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {location_b17: supported}
+    - detective.deduce: lucius_backstory
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {lucius_backstory: supported}
+    - detective.deduce: m12_moved_by_rubezh
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {m12_moved_by_rubezh: supported}
+    - detective.deduce: bw1_left_krp
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {bw1_left_krp: supported}
+    - detective.deduce: lucius_motive
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {lucius_motive: supported}
+    - detective.deduce: deaths_unresolved
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {deaths_unresolved: supported}
+    - detective.deduce: lucius_culprit
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {lucius_culprit: supported}
+    - expect:
+        state:
+          deductions:
+            lucius_culprit: supported
+          affordances:
+            conclude_lucius: offered
+    - detective.conclude: lucius
+      expect:
+        result: {status: accepted}
+        state:
+          status: ended
+          final_conclusion: lucius
+          outcome: solved
+
+
+######## early_conclusion_guard.yml ########
+schema: case-test/v0.1
+
+case: {id: official.dh-01, version: 0.1.0}
+
+scenario:
+  id: early_conclusion_guard
+  perspective: detective
+  description: The correct conclusion target stays hidden until its deduction is supported; evidence presentations also stay hidden until the evidence is observed.
+  steps:
+    - expect:
+        state:
+          affordances:
+            conclude_lucius: hidden
+            conclude_thomas: offered
+            conclude_edward: offered
+            conclude_vera: offered
+            conclude_mira: offered
+            conclude_orlov: offered
+            conclude_nina: offered
+            present_e7_request_vera: hidden
+            present_access_log_thomas: hidden
+            present_e7_observation_nina: hidden
+            present_e7_observation_lucius: hidden
+            present_transport_order_lucius: hidden
+            present_draft_letter_lucius: hidden
+            deduce_e7_false_alibi: hidden
+            deduce_thomas_pass_m017: hidden
+            deduce_edward_died: hidden
+            deduce_oscar_died: hidden
+            deduce_bw1_stolen: hidden
+            deduce_location_b17: hidden
+            deduce_lucius_backstory: hidden
+            deduce_lucius_culprit: hidden
+    - detective.conclude: lucius
+      expect:
+        result: {status: denied, code: affordance-unavailable}
+        state:
+          status: active
+          affordances:
+            conclude_lucius: hidden
+    - detective.deduce: lucius_culprit
+      expect:
+        result: {status: denied, code: affordance-unavailable}
+        state:
+          status: active
+          deductions: {lucius_culprit: unknown}
+
+
+######## full_solution.yml ########
+schema: case-test/v0.1
+
+case: {id: official.dh-01, version: 0.1.0}
+
+scenario:
+  id: full_solution
+  perspective: detective
+  description: Extended route through all 25 evidence cards, 14 deductions, follow-up interviews, evidence presentations and the final conclusion.
+  steps:
+    - detective.observe: edward_diary
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "e7-archive"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: e7_archive_request
+      expect:
+        result: {status: accepted}
+    - expect:
+        state:
+          affordances:
+            ask_mira_handover: offered
+            ask_vera_issue: offered
+            present_e7_request_vera: offered
+            request_e7_issue: offered
+    - detective.act: {action: "request", actor: "vera", topic: "e7-issue"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: e7_issue_protocol
+      expect:
+        result: {status: accepted}
+    - expect:
+        state:
+          evidence:
+            e7_issue_protocol: observed
+          deductions:
+            e7_false_alibi: unknown
+    - detective.act: {action: "request", actor: "vera", topic: "pressure"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "vera", topic: "visitors"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "vera", evidence: "e7_issue_protocol"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "vera", topic: "anchor-check"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: e7_anchor_card
+      expect:
+        result: {status: accepted}
+    - detective.observe: e7_archive
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "vera", topic: "return"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "vera", topic: "anchor-who"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "vera", evidence: "e7_archive_request"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "vera", evidence: "e7_anchor_card"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "mira-e7-issue"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "e7-anchor"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "mira-handover"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "mira-tip"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "mira-vera"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "access-log"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: access_log
+      expect:
+        result: {status: accepted}
+    - detective.observe: thomas_profile
+      expect:
+        result: {status: accepted}
+    - expect:
+        state:
+          evidence:
+            access_log: observed
+            thomas_profile: observed
+          affordances:
+            present_access_log_thomas: offered
+            deduce_thomas_pass_m017: offered
+    - detective.act: {action: "request", from: "mira", topic: "mira-guard-shift"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: thomas_shift_log
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "mira-thomas-report"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: thomas_lost_pass_report
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "mira-thomas"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "thomas", topic: "alibi"}
+      expect:
+        result: {status: accepted}
+    - expect:
+        state:
+          affordances:
+            ask_thomas_prior: offered
+            ask_thomas_why_silent: offered
+            present_thomas_report: offered
+            present_thomas_shift: offered
+    - detective.act: {action: "request", actor: "thomas", topic: "shift"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "thomas", topic: "prior"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "thomas", topic: "why-silent"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "thomas", topic: "pass-where"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "thomas", topic: "about-lucius"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "thomas", topic: "about-edward"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "thomas", evidence: "access_log"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "thomas", evidence: "thomas_lost_pass_report"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "thomas", evidence: "thomas_shift_log"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "search", query: "E-07 отражение"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: e7_observation
+      expect:
+        result: {status: accepted}
+    - detective.deduce: e7_false_alibi
+      expect:
+        result: {status: accepted}
+    - expect:
+        state:
+          deductions:
+            e7_false_alibi: supported
+    - detective.deduce: e7_method
+      expect:
+        result: {status: accepted}
+    - expect:
+        state:
+          deductions:
+            e7_method: supported
+    - detective.act: {action: "request", actor: "nina", topic: "edward"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: edward_work_notes
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "edward-notes"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "search", query: "K-041"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "nina", topic: "e7-analysis"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: nina_analysis
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "mira-e7-analysis"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "nina", topic: "why-silent"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "nina", topic: "archive-shift"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "nina", topic: "edward-warning"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "nina", evidence: "edward_work_notes"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "nina", evidence: "e7_anchor_card"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "nina", evidence: "e7_observation"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "lucius", topic: "evening"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "lucius", topic: "e7-why"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "lucius", topic: "deaths"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "lucius", topic: "cufflink"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "lucius", topic: "vera"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "lucius", topic: "thomas"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "lucius", evidence: "e7_issue_protocol"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "lucius", topic: "after"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "lucius", evidence: "e7_anchor_card"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "lucius", evidence: "e7_observation"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "search", query: "транспорт M-12"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: m12_transport
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "patrol"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "guard-shift"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "transport-order"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: transport_order
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "mira-transport-order"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "b17-seal"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: b17_seal_log
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "mira-b17-seal"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "service-gate"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: service_gate_log
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "mira-service-gate"}
+      expect:
+        result: {status: accepted}
+    - expect:
+        state:
+          evidence:
+            transport_order: observed
+            b17_seal_log: observed
+            service_gate_log: observed
+    - detective.act: {action: "request", actor: "orlov", topic: "lucius-file"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: lucius_service_file
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "mira-lucius-file"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "camera"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "rubezh-access"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "override"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "orlov", evidence: "service_gate_log"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "orlov", evidence: "b17_seal_log"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "orlov", evidence: "lucius_service_file"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "rubezh-memo"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: rubezh_memo
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "mira-rubezh-memo"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "draft-letter"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: lucius_draft_letter
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "mira-draft-letter"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "lucius-behavior"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "lucius", topic: "m12"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "lucius", topic: "draft"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "lucius", topic: "nina"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "lucius", evidence: "rubezh_memo"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "lucius", evidence: "lucius_draft_letter"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "lucius", evidence: "transport_order"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "lucius", evidence: "thomas_shift_log"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "lucius", evidence: "lucius_service_file"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "lucius", evidence: "service_gate_log"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "lucius", evidence: "b17_seal_log"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "search", query: "Авада Кедавра"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: edward_killed_protocol
+      expect:
+        result: {status: accepted}
+    - detective.observe: oscar_killed_protocol
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "search", query: "Бузинная палочка"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: bw1_card
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "search", query: "Азкабан"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: azkaban_record
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "oscar-radio"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: oscar_radio_log
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "mira-oscar-radio"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "absence"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "mira-orlov"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "present", target: "orlov", evidence: "oscar_radio_log"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "orlov", topic: "death-scene"}
+      expect:
+        result: {status: accepted}
+    - detective.observe: death_scene_protocol
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "mira-death-scene"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "nina", topic: "corridor"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "nina", topic: "description"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", from: "mira", topic: "mira-nina"}
+      expect:
+        result: {status: accepted}
+    - detective.act: {action: "request", actor: "lucius", topic: "nina"}
+      expect:
+        result: {status: accepted}
+    - detective.deduce: edward_died
+      expect:
+        result: {status: accepted}
+    - detective.deduce: oscar_died
+      expect:
+        result: {status: accepted}
+    - detective.deduce: bw1_stolen
+      expect:
+        result: {status: accepted}
+    - detective.deduce: location_b17
+      expect:
+        result: {status: accepted}
+    - detective.deduce: thomas_pass_m017
+      expect:
+        result: {status: accepted}
+    - detective.deduce: thomas_cleared
+      expect:
+        result: {status: accepted}
+    - detective.deduce: lucius_backstory
+      expect:
+        result: {status: accepted}
+    - detective.deduce: m12_moved_by_rubezh
+      expect:
+        result: {status: accepted}
+    - detective.deduce: bw1_left_krp
+      expect:
+        result: {status: accepted}
+    - detective.deduce: lucius_motive
+      expect:
+        result: {status: accepted}
+    - detective.deduce: deaths_unresolved
+      expect:
+        result: {status: accepted}
+    - expect:
+        state:
+          deductions:
+            edward_died: supported
+            oscar_died: supported
+            deaths_unresolved: supported
+            m12_moved_by_rubezh: supported
+            bw1_left_krp: supported
+    - detective.deduce: lucius_culprit
+      expect:
+        result: {status: accepted}
+    - expect:
+        state:
+          deductions:
+            lucius_culprit: supported
+          affordances:
+            conclude_lucius: offered
+    - detective.conclude: lucius
+      expect:
+        result: {status: accepted}
+        state:
+          status: ended
+          final_conclusion: lucius
+          outcome: solved
+
+
+######## opening_grants.yml ########
+schema: case-test/v0.1
+
+case: {id: official.dh-01, version: 0.1.0}
+
+scenario:
+  id: opening_grants
+  perspective: detective
+  description: Only the diary and its starting affordances are available at the start; all other evidence cards, requests, searches, interviews and presentations stay locked.
+  steps:
+    - expect:
+        state:
+          evidence:
+            edward_diary: available
+            e7_archive_request: hidden
+            e7_archive: hidden
+            e7_observation: hidden
+            access_log: hidden
+            thomas_profile: hidden
+            edward_killed_protocol: hidden
+            oscar_killed_protocol: hidden
+            bw1_card: hidden
+            m12_transport: hidden
+            azkaban_record: hidden
+            e7_issue_protocol: hidden
+            e7_anchor_card: hidden
+            transport_order: hidden
+            b17_seal_log: hidden
+            service_gate_log: hidden
+            thomas_shift_log: hidden
+            thomas_lost_pass_report: hidden
+            lucius_service_file: hidden
+            rubezh_memo: hidden
+            lucius_draft_letter: hidden
+            oscar_radio_log: hidden
+            death_scene_protocol: hidden
+            edward_work_notes: hidden
+            nina_analysis: hidden
+          affordances:
+            request_e7_archive: hidden
+            request_access_log: hidden
+            request_e7_issue: hidden
+            search_e7_observation: hidden
+            ask_thomas_alibi: hidden
+            ask_vera_issue: hidden
+            ask_orlov_patrol: hidden
+            ask_nina_edward: hidden
+            ask_lucius_evening: hidden
+            ask_mira_handover: hidden
+            conclude_thomas: offered
+            conclude_lucius: hidden
+    - detective.observe: e7_archive_request
+      expect:
+        result: {status: denied, code: evidence-locked}
+        state:
+          evidence: {e7_archive_request: hidden}
+    - detective.act: {action: search, query: "Авада Кедавра"}
+      expect:
+        result: {status: denied, code: affordance-unavailable}
+        state:
+          evidence: {edward_killed_protocol: hidden}
+    - detective.act: {action: request, from: mira, topic: e7-archive}
+      expect:
+        result: {status: denied, code: affordance-unavailable}
+        state:
+          evidence: {e7_archive_request: hidden}
+
+
+######## wrong_conclusions_orlov_nina.yml ########
+schema: case-test/v0.1
+
+case: {id: official.dh-01, version: 0.1.0}
+
+scenario:
+  id: wrong_conclusions_orlov_nina
+  perspective: detective
+  description: Conclusions against Orlov and Nina are accepted only as replaceable working hypotheses, keep the case active, and never unlock the correct conclusion.
+  steps:
+    - expect:
+        state:
+          status: active
+          outcome: null
+          affordances:
+            conclude_orlov: offered
+            conclude_nina: offered
+            conclude_lucius: hidden
+    - detective.conclude: orlov
+      expect:
+        result: {status: accepted}
+        state:
+          status: active
+          outcome: null
+          final_conclusion: orlov
+          affordances:
+            conclude_orlov: hidden
+            conclude_lucius: hidden
+    - detective.conclude: nina
+      expect:
+        result: {status: accepted}
+        state:
+          status: active
+          outcome: null
+          final_conclusion: nina
+          affordances:
+            conclude_nina: hidden
+            conclude_lucius: hidden
+    - detective.conclude: lucius
+      expect:
+        result: {status: denied, code: affordance-unavailable}
+        state:
+          status: active
+          outcome: null
+          final_conclusion: nina
+
+
+######## wrong_conclusion_thomas.yml ########
+schema: case-test/v0.1
+
+case: {id: official.dh-01, version: 0.1.0}
+
+scenario:
+  id: wrong_conclusion_thomas
+  perspective: detective
+  description: An early wrong conclusion against Thomas Ren is accepted as a replaceable working hypothesis, does not close the case, and the correct conclusion remains hidden.
+  steps:
+    - expect:
+        state:
+          status: active
+          affordances:
+            conclude_thomas: offered
+            conclude_lucius: hidden
+    - detective.conclude: thomas
+      expect:
+        result: {status: accepted}
+        state:
+          status: active
+          final_conclusion: thomas
+          affordances:
+            conclude_thomas: hidden
+            conclude_lucius: hidden
+    - detective.conclude: lucius
+      expect:
+        result: {status: denied, code: affordance-unavailable}
+        state:
+          status: active
+          final_conclusion: thomas
+

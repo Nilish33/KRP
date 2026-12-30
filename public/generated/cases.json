@@ -1,0 +1,110 @@
+{
+  "cases": [
+    {
+      "assets": [],
+      "case": {
+        "durationMinutes": 180,
+        "finalConclusion": "replaceable",
+        "id": "official.dh-01",
+        "locale": "ru",
+        "mode": "elastic",
+        "synopsis": "Расследование DH-01 о похищении Бузинной палочки, возвращённой после Второй магической войны в гробницу Альбуса Дамблдора. Дело осталось незавершённым: погибли полевой специалист КОНТУРА Эдвард Кросс (K-041) и сотрудник РУБЕЖА Оскар Харт, а Эдвард успел сохранить и опубликовать материалы. Предстоит изучить документы, проверить версии, отделить доказанное от предположений и определить, что удалось установить о судьбе палочки и обстоятельствах гибели.",
+        "time": {
+          "date": "2008-11-06",
+          "startMinute": 540,
+          "startsAt": "09:00",
+          "timezone": "Europe/London"
+        },
+        "title": "Дело DH-01: похищение Бузинной палочки",
+        "version": "0.1.0"
+      },
+      "cast": {
+        "edward": {
+          "name": "Эдвард Кросс",
+          "role": "Полевой специалист КОНТУРА",
+          "status": "Погиб"
+        },
+        "lucius": {
+          "name": "Люциус Малфой",
+          "role": "Сотрудник РУБЕЖА"
+        },
+        "mira": {
+          "client": true,
+          "name": "Мира Соколова",
+          "role": "Куратор КОНТУРА"
+        },
+        "nina": {
+          "name": "Нина Ветрова",
+          "role": "Аналитик КОНТУРА"
+        },
+        "orlov": {
+          "name": "Артём Орлов",
+          "role": "Дежурный офицер РУБЕЖА"
+        },
+        "oscar": {
+          "name": "Оскар Харт",
+          "role": "Сотрудник РУБЕЖА",
+          "status": "Погиб"
+        },
+        "thomas": {
+          "name": "Томас Рен",
+          "role": "Магл, вспомогательная охрана РУБЕЖА"
+        },
+        "vera": {
+          "name": "Вера Лебедева",
+          "role": "Архивист ПАЛИМПСЕСТ"
+        }
+      },
+      "integrity": {
+        "algorithm": "sha256",
+        "assets": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "manifest": "21ce4921c87ee3de59b7aceef59f20c36eb063ba3b5171d393f475c37153fd75"
+      },
+      "opening": {
+        "call": {
+          "from": "mira",
+          "text": "Мира Соколова передала вам незавершённое дело DH-01. Эдвард Кросс и Оскар Харт погибли; Эдвард успел сохранить и опубликовать свои материалы. Начните с его личного дневника, изучите документы и проверьте версии: дело должно быть завершено с честным выводом о том, что доказано, а что осталось нераскрытым."
+        },
+        "evidence": [
+          {
+            "assets": [],
+            "id": "edward_diary",
+            "tool": "document"
+          }
+        ]
+      },
+      "places": {
+        "b17": "Помещение B-17",
+        "kontur": "КОНТУР",
+        "palimpsest": "ПАЛИМПСЕСТ",
+        "rubezh": "РУБЕЖ",
+        "tomb": "Гробница Альбуса Дамблдора"
+      },
+      "schema": "case-public/v0.2"
+    }
+  ],
+  "packages": [
+    {
+      "assetManifestDigest": "25ab5848e396b0b4a17daa634050a5cb718a28231bd5ace149b205db6aafc3c5",
+      "assetManifestUrl": "./dh-01.assets.json",
+      "caseDigest": "c50f611f1d5ee22452dd9277768db3dfa88e885337c87073c3cc7a7c392e76c0",
+      "caseId": "official.dh-01",
+      "caseVersion": "0.1.0",
+      "defaultLocale": "ru",
+      "locales": [
+        {
+          "locale": "ru",
+          "manifestDigest": "21ce4921c87ee3de59b7aceef59f20c36eb063ba3b5171d393f475c37153fd75",
+          "manifestUrl": "./dh-01.ru.public.json"
+        }
+      ],
+      "manifestDigest": "21ce4921c87ee3de59b7aceef59f20c36eb063ba3b5171d393f475c37153fd75",
+      "manifestUrl": "./dh-01.public.json",
+      "packageDigest": "b40cfaf0b5cd432060c42f61e7ecc74ec604b6781bb9d835759315e86ebbfd52",
+      "runtimeDigest": "bca65796e69c5d8b7ea1f84a35c18ec566204e03ad88d7a7ee65de1e6370c06a",
+      "runtimeUrl": "./dh-01.runtime.json",
+      "slug": "dh-01"
+    }
+  ],
+  "schema": "case-public-index/v0.3"
+}

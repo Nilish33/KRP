@@ -1,0 +1,85 @@
+[
+  {
+    "op": "observe",
+    "id": "edward_diary"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "e7-archive"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "e7_archive_request"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "search",
+      "query": "Авада Кедавра"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "edward_killed_protocol"
+  },
+  {
+    "op": "observe",
+    "id": "oscar_killed_protocol"
+  },
+  {
+    "op": "deduce",
+    "id": "edward_died"
+  },
+  {
+    "op": "deduce",
+    "id": "oscar_died"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "mira-oscar-radio"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "oscar_radio_log"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "mira-death-scene"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "death_scene_protocol"
+  },
+  {
+    "op": "deduce",
+    "id": "deaths_unresolved"
+  },
+  {
+    "op": "conclude",
+    "target": "edward"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "actor": "orlov",
+      "topic": "absence"
+    }
+  },
+  {
+    "op": "conclude",
+    "target": "orlov"
+  }
+]

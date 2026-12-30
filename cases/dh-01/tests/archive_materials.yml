@@ -1,0 +1,107 @@
+schema: case-test/v0.1
+
+case:
+  id: official.dh-01
+  version: 0.1.0
+
+scenario:
+  id: archive_materials
+  perspective: detective
+  description: Retrieve and observe the archive materials for E-07, establish the reflection method, and verify that the archive chain alone does not open the Lucius conclusion.
+  steps:
+    - detective.observe: edward_diary
+      expect: {result: {status: accepted}}
+    - detective.act: {action: request, from: mira, topic: e7-archive}
+      expect: {result: {status: accepted}}
+    - detective.observe: e7_archive_request
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {e7_archive: available, e7_archive_request: observed}
+          observations: {e7_archive_request.requested_by: lucius}
+    - detective.act: {action: request, from: mira, topic: mira-e7-issue}
+      expect: {result: {status: accepted}, state: {evidence: {e7_issue_protocol: available}}}
+    - detective.observe: e7_archive
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {e7_archive: observed}
+          observations:
+            e7_archive.function: reflection
+            e7_archive.returned_at: "09:15"
+          affordances: {request_e7_anchor: offered, ask_vera_return: offered}
+    - detective.act: {action: request, from: mira, topic: e7-anchor}
+      expect: {result: {status: accepted}, state: {evidence: {e7_anchor_card: available}}}
+    - detective.act: {action: search, query: "E-07 отражение"}
+      expect: {result: {status: accepted}, state: {evidence: {e7_observation: available}}}
+    - detective.observe: e7_issue_protocol
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {e7_issue_protocol: observed}
+          observations:
+            e7_issue_protocol.issued_to: lucius
+            e7_issue_protocol.issued_at: "19:00"
+            e7_issue_protocol.issued_by: vera
+            e7_issue_protocol.second_signature: false
+            e7_issue_protocol.returned_at: "09:15"
+          affordances:
+            conclude_vera: offered
+            conclude_lucius: hidden
+            conclude_thomas: hidden
+            conclude_edward: hidden
+            conclude_mira: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+    - detective.observe: e7_anchor_card
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {e7_anchor_card: observed}
+          observations:
+            e7_anchor_card.method: delayed-anchor-reflection
+            e7_anchor_card.window_limit: 35
+            e7_anchor_card.anchor: cufflink-m-lucius
+            e7_anchor_card.defects: mirror-ring-repeat
+    - detective.observe: e7_observation
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {e7_observation: observed}
+          observations:
+            e7_observation.window_from: "19:50"
+            e7_observation.window_to: "20:25"
+            e7_observation.double: true
+    - detective.deduce: e7_false_alibi
+      expect:
+        result: {status: accepted}
+        state:
+          deductions: {e7_false_alibi: supported, e7_method: unknown, lucius_motive: unknown}
+    - detective.deduce: e7_method
+      expect:
+        result: {status: accepted}
+        state:
+          deductions:
+            e7_false_alibi: supported
+            e7_method: supported
+            lucius_motive: unknown
+          evidence:
+            e7_archive: observed
+            e7_archive_request: observed
+            e7_issue_protocol: observed
+            e7_anchor_card: observed
+            e7_observation: observed
+          affordances:
+            request_e7_archive: hidden
+            request_access_log: offered
+            search_e7_observation: hidden
+            conclude_lucius: hidden
+            conclude_thomas: hidden
+            conclude_edward: hidden
+            conclude_mira: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+          status: active
+          final_conclusion: null
+          outcome: null
+          assessment: null

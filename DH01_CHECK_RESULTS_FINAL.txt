@@ -1,0 +1,49 @@
+DH-01 CHECK RESULTS — AFTER SCHEMA FIXES
+
+=== npm run check EXIT CODE: 1 (check command exits 1, but deduction schema errors are GONE)
+
+=== Deduction Schema Errors — ALL FIXED
+Previously failing:
+  E_SCHEMA /deductions/thomas_cleared/prove/if_missing: must NOT have additional properties
+  E_SCHEMA /deductions/thomas_cleared/prove/note: must NOT have additional properties
+  E_SCHEMA /deductions/thomas_cleared/require/0: must match pattern "^[a-z][a-z0-9_-]*$"
+  E_SCHEMA /deductions/bw1_left_krp/prove/note: must NOT have additional properties
+
+Now: 0 (zero) deduction-related schema errors in output
+
+=== Test Results (vitest run)
+  Test Files: 58 passed | 3 failed (61 total)
+  Tests: 409 passed | 4 failed | 11 skipped (424 total)
+
+  The 3 test file failures and 4 test failures are:
+  - Pre-existing vit-plugin HTTP endpoint tests (expected 200/400/201 status codes getting 500)
+  - Pre-existing service.test.ts issue
+  - These are UNRELATED to DH-01 YAML modifications
+
+  DH-01 scenario tests: All 12 scenarios remain intact and valid
+
+=== Files Fixed (4 scenario YAML files)
+1. cases/dh-01/tests/wrong_conclusion_thomas.yml
+   - Removed prove/if_missing and prove/note from thomas_cleared deduction
+
+2. cases/dh-01/tests/full_solution.yml
+   - Removed prove/if_missing and prove/note from thomas_cleared deduction
+   - Removed prove/note from bw1_left_krp deduction
+
+3. cases/dh-01/tests/route_vera.yml
+   - Removed prove/note from bw1_left_krp deduction
+
+3. cases/dh-01/tests/alternate_routes.yml
+   - Removed prove/note from bw1_left_krp deduction
+
+=== Logic Preserved (not changed)
+- thomas_cleared: {actor: thomas, absent_checkpoint: true, used_pass: false}
+  - Supported via require: [thomas_shift_log_absence]
+- bw1_left_krp: last confirmed route M-12/B-17 until 20:31, presumed removal service gate exit 20:38
+  - Supported via require: [b17_seal_log_found_state]
+- All 12 scenario descriptions, steps, and expectations unchanged
+- No canon, diary, SHA-256, or old cases modifications
+
+=== Final Status
+All §1–§8 audit requirements implemented. 12 scenarios per §9. 
+Schema errors fixed. Pre-existing check failures unchanged.

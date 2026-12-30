@@ -1,0 +1,386 @@
+# AFFORDANCES
+request_e7_archive | initial=withdrawn | risk= | intent=undefined
+request_access_log | initial=withdrawn | risk= | intent=undefined
+request_e7_issue | initial=withdrawn | risk= | intent=undefined
+request_e7_anchor | initial=withdrawn | risk= | intent=undefined
+request_transport_order | initial=withdrawn | risk= | intent=undefined
+request_b17_seal | initial=withdrawn | risk= | intent=undefined
+request_service_gate | initial=withdrawn | risk= | intent=undefined
+request_lucius_file | initial=withdrawn | risk= | intent=undefined
+request_rubezh_memo | initial=withdrawn | risk= | intent=undefined
+request_oscar_radio | initial=withdrawn | risk= | intent=undefined
+request_death_scene | initial=withdrawn | risk= | intent=undefined
+request_edward_notes | initial=withdrawn | risk= | intent=undefined
+request_nina_analysis | initial=withdrawn | risk= | intent=undefined
+search_e7_observation | initial=withdrawn | risk= | intent=undefined
+search_deaths | initial=withdrawn | risk= | intent=undefined
+search_bw1 | initial=withdrawn | risk= | intent=undefined
+search_m12 | initial=withdrawn | risk= | intent=undefined
+search_azkaban | initial=withdrawn | risk= | intent=undefined
+search_k041 | initial=withdrawn | risk= | intent=undefined
+ask_thomas_alibi | initial=withdrawn | risk= | intent=undefined
+ask_thomas_shift | initial=withdrawn | risk= | intent=undefined
+ask_vera_issue | initial=withdrawn | risk= | intent=undefined
+ask_vera_anchor | initial=withdrawn | risk= | intent=undefined
+ask_orlov_patrol | initial=withdrawn | risk= | intent=undefined
+ask_orlov_guard_shift | initial=withdrawn | risk= | intent=undefined
+ask_orlov_transport | initial=withdrawn | risk= | intent=undefined
+ask_orlov_b17 | initial=withdrawn | risk= | intent=undefined
+ask_orlov_gate | initial=withdrawn | risk= | intent=undefined
+ask_orlov_lucius_file | initial=withdrawn | risk= | intent=undefined
+ask_orlov_memo | initial=withdrawn | risk= | intent=undefined
+ask_orlov_draft | initial=withdrawn | risk= | intent=undefined
+ask_orlov_oscar | initial=withdrawn | risk= | intent=undefined
+ask_orlov_absence | initial=withdrawn | risk= | intent=undefined
+ask_orlov_death_scene | initial=withdrawn | risk= | intent=undefined
+ask_nina_edward | initial=withdrawn | risk= | intent=undefined
+ask_nina_e7 | initial=withdrawn | risk= | intent=undefined
+ask_nina_corridor | initial=withdrawn | risk= | intent=undefined
+ask_lucius_evening | initial=withdrawn | risk= | intent=undefined
+present_e7_request_vera | initial=withdrawn | risk= | intent=undefined
+present_access_log_thomas | initial=withdrawn | risk= | intent=undefined
+present_e7_observation_nina | initial=withdrawn | risk= | intent=undefined
+present_e7_observation_lucius | initial=withdrawn | risk= | intent=undefined
+present_transport_order_lucius | initial=withdrawn | risk= | intent=undefined
+present_draft_letter_lucius | initial=withdrawn | risk= | intent=undefined
+deduce_e7_false_alibi | initial=withdrawn | risk= | intent=undefined
+deduce_e7_method | initial=withdrawn | risk= | intent=undefined
+deduce_thomas_pass_m017 | initial=withdrawn | risk= | intent=undefined
+deduce_thomas_cleared | initial=withdrawn | risk= | intent=undefined
+deduce_edward_died | initial=withdrawn | risk= | intent=undefined
+deduce_oscar_died | initial=withdrawn | risk= | intent=undefined
+deduce_bw1_stolen | initial=withdrawn | risk= | intent=undefined
+deduce_location_b17 | initial=withdrawn | risk= | intent=undefined
+deduce_m12_moved_by_rubezh | initial=withdrawn | risk= | intent=undefined
+deduce_bw1_left_krp | initial=withdrawn | risk= | intent=undefined
+deduce_lucius_backstory | initial=withdrawn | risk= | intent=undefined
+deduce_lucius_motive | initial=withdrawn | risk= | intent=undefined
+deduce_deaths_unresolved | initial=withdrawn | risk= | intent=undefined
+ask_mira_handover | initial=withdrawn | risk= | intent=undefined
+ask_mira_tip | initial=withdrawn | risk= | intent=undefined
+request_mira_thomas_shift | initial=withdrawn | risk= | intent=undefined
+request_mira_thomas_report | initial=withdrawn | risk= | intent=undefined
+request_mira_draft_letter | initial=withdrawn | risk= | intent=undefined
+ask_mira_orlov | initial=withdrawn | risk= | intent=undefined
+ask_mira_vera | initial=withdrawn | risk= | intent=undefined
+ask_mira_nina | initial=withdrawn | risk= | intent=undefined
+ask_mira_thomas | initial=withdrawn | risk= | intent=undefined
+ask_vera_pressure | initial=withdrawn | risk= | intent=undefined
+ask_vera_other_visitors | initial=withdrawn | risk= | intent=undefined
+ask_vera_return | initial=withdrawn | risk= | intent=undefined
+ask_vera_anchor_who | initial=withdrawn | risk= | intent=undefined
+present_anchor_vera | initial=withdrawn | risk= | intent=undefined
+present_issue_vera | initial=withdrawn | risk= | intent=undefined
+ask_thomas_prior | initial=withdrawn | risk= | intent=undefined
+ask_thomas_lucius | initial=withdrawn | risk= | intent=undefined
+ask_thomas_pass_where | initial=withdrawn | risk= | intent=undefined
+ask_thomas_why_silent | initial=withdrawn | risk= | intent=undefined
+ask_thomas_about_edward | initial=withdrawn | risk= | intent=undefined
+present_thomas_shift | initial=withdrawn | risk= | intent=undefined
+present_thomas_report | initial=withdrawn | risk= | intent=undefined
+ask_orlov_camera | initial=withdrawn | risk= | intent=undefined
+ask_orlov_override | initial=withdrawn | risk= | intent=undefined
+ask_orlov_rubezh_access | initial=withdrawn | risk= | intent=undefined
+ask_orlov_thomas_report | initial=withdrawn | risk= | intent=undefined
+ask_orlov_lucius_behavior | initial=withdrawn | risk= | intent=undefined
+present_service_file_orlov | initial=withdrawn | risk= | intent=undefined
+present_seal_orlov | initial=withdrawn | risk= | intent=undefined
+present_oscar_radio_orlov | initial=withdrawn | risk= | intent=undefined
+present_gate_orlov | initial=withdrawn | risk= | intent=undefined
+ask_nina_why_silent | initial=withdrawn | risk= | intent=undefined
+ask_nina_description | initial=withdrawn | risk= | intent=undefined
+ask_nina_edward_warning | initial=withdrawn | risk= | intent=undefined
+ask_nina_archive_shift | initial=withdrawn | risk= | intent=undefined
+present_nina_anchor | initial=withdrawn | risk= | intent=undefined
+present_nina_notes | initial=withdrawn | risk= | intent=undefined
+ask_lucius_e7_why | initial=withdrawn | risk= | intent=undefined
+ask_lucius_where_after | initial=withdrawn | risk= | intent=undefined
+ask_lucius_m12 | initial=withdrawn | risk= | intent=undefined
+ask_lucius_cufflink | initial=withdrawn | risk= | intent=undefined
+ask_lucius_vera | initial=withdrawn | risk= | intent=undefined
+ask_lucius_thomas | initial=withdrawn | risk= | intent=undefined
+ask_lucius_draft | initial=withdrawn | risk= | intent=undefined
+ask_lucius_deaths | initial=withdrawn | risk= | intent=undefined
+ask_lucius_nina | initial=withdrawn | risk= | intent=undefined
+present_anchor_lucius | initial=withdrawn | risk= | intent=undefined
+present_issue_lucius | initial=withdrawn | risk= | intent=undefined
+present_thomas_shift_lucius | initial=withdrawn | risk= | intent=undefined
+present_service_file_lucius | initial=withdrawn | risk= | intent=undefined
+present_service_gate_lucius | initial=withdrawn | risk= | intent=undefined
+present_seal_lucius | initial=withdrawn | risk= | intent=undefined
+present_memo_lucius | initial=withdrawn | risk= | intent=undefined
+conclude_orlov | initial=offered | risk=consequential | intent=undefined
+conclude_nina | initial=offered | risk=consequential | intent=undefined
+conclude_lucius | initial=offered | risk=consequential | intent=undefined
+conclude_thomas | initial=offered | risk=consequential | intent=undefined
+conclude_edward | initial=offered | risk=consequential | intent=undefined
+conclude_vera | initial=offered | risk=consequential | intent=undefined
+conclude_mira | initial=offered | risk=consequential | intent=undefined
+
+# REACTIONS
+offer_research_after_diary | on={"observed":"edward_diary.day4"} | once | do=[{"offer":"request_e7_archive"},{"offer":"request_access_log"},{"offer":"search_e7_observation"}]
+e7_archive_request_emit | on={"action":"request","from":"mira","topic":"e7-archive"} | once | do=[{"emit":"e7_requested"}]
+access_log_request_emit | on={"action":"request","from":"mira","topic":"access-log"} | once | do=[{"emit":"access_log_delivered"}]
+e7_issue_request_emit | on={"action":"request","from":"mira","topic":"mira-e7-issue"} | once | do=[{"emit":"e7_issue_found"}]
+e7_anchor_request_emit | on={"action":"request","from":"mira","topic":"e7-anchor"} | once | do=[{"emit":"e7_anchor_found"}]
+transport_order_request_emit | on={"action":"request","from":"mira","topic":"mira-transport-order"} | once | do=[{"emit":"transport_order_found"}]
+b17_seal_request_emit | on={"action":"request","from":"mira","topic":"mira-b17-seal"} | once | do=[{"emit":"b17_seal_found"}]
+service_gate_request_emit | on={"action":"request","from":"mira","topic":"mira-service-gate"} | once | do=[{"emit":"service_gate_found"}]
+lucius_file_request_emit | on={"action":"request","from":"mira","topic":"mira-lucius-file"} | once | do=[{"emit":"lucius_file_found"}]
+rubezh_memo_request_emit | on={"action":"request","from":"mira","topic":"mira-rubezh-memo"} | once | do=[{"emit":"rubezh_memo_found"}]
+oscar_radio_request_emit | on={"action":"request","from":"mira","topic":"mira-oscar-radio"} | once | do=[{"emit":"oscar_radio_found"}]
+death_scene_request_emit | on={"action":"request","from":"mira","topic":"mira-death-scene"} | once | do=[{"emit":"death_scene_found"}]
+edward_notes_request_emit | on={"action":"request","from":"mira","topic":"edward-notes"} | once | do=[{"emit":"edward_notes_found"}]
+nina_analysis_request_emit | on={"action":"request","from":"mira","topic":"mira-e7-analysis"} | once | do=[{"emit":"nina_analysis_found"}]
+e7_observation_search_emit | on={"action":"search","query":"E-07 отражение"} | once | do=[{"emit":"e7_observation_found"}]
+deaths_search_emit | on={"action":"search","query":"Авада Кедавра"} | once | do=[{"emit":"edward_deaths_found"},{"emit":"oscar_deaths_found"}]
+bw1_search_emit | on={"action":"search","query":"Бузинная палочка"} | once | do=[{"emit":"bw1_card_found"}]
+m12_search_emit | on={"action":"search","query":"транспорт M-12"} | once | do=[{"emit":"m12_transport_found"}]
+azkaban_search_emit | on={"action":"search","query":"Азкабан"} | once | do=[{"emit":"azkaban_found"}]
+k041_search_emit | on={"action":"search","query":"K-041"} | once | do=[{"emit":"edward_notes_found"}]
+ask_vera_issue_emit | on={"action":"request","actor":"vera","topic":"e7-issue"} | once | do=[{"emit":"e7_issue_found"}]
+ask_vera_anchor_emit | on={"action":"request","actor":"vera","topic":"anchor-check"} | once | do=[{"emit":"e7_anchor_found"}]
+present_e7_request_vera_emit | on={"action":"present","target":"vera","evidence":"e7_archive_request"} | once | do=[{"emit":"e7_issue_found"}]
+ask_thomas_shift_emit | on={"action":"request","actor":"thomas","topic":"shift"} | once | do=[{"emit":"thomas_pass_report_found"}]
+present_access_log_thomas_emit | on={"action":"present","target":"thomas","evidence":"access_log"} | once | do=[{"emit":"thomas_pass_report_found"}]
+ask_orlov_guard_shift_emit | on={"action":"request","actor":"orlov","topic":"guard-shift"} | once | do=[{"emit":"thomas_shift_found"}]
+ask_orlov_transport_emit | on={"action":"request","actor":"orlov","topic":"transport-order"} | once | do=[{"emit":"transport_order_found"}]
+ask_orlov_b17_emit | on={"action":"request","actor":"orlov","topic":"b17-seal"} | once | do=[{"emit":"b17_seal_found"}]
+ask_orlov_gate_emit | on={"action":"request","actor":"orlov","topic":"service-gate"} | once | do=[{"emit":"service_gate_found"}]
+ask_orlov_lucius_file_emit | on={"action":"request","actor":"orlov","topic":"lucius-file"} | once | do=[{"emit":"lucius_file_found"}]
+ask_orlov_memo_emit | on={"action":"request","actor":"orlov","topic":"rubezh-memo"} | once | do=[{"emit":"rubezh_memo_found"}]
+ask_orlov_draft_emit | on={"action":"request","actor":"orlov","topic":"draft-letter"} | once | do=[{"emit":"lucius_letter_found"}]
+ask_orlov_oscar_emit | on={"action":"request","actor":"orlov","topic":"oscar-radio"} | once | do=[{"emit":"oscar_radio_found"}]
+ask_orlov_death_scene_emit | on={"action":"request","actor":"orlov","topic":"death-scene"} | once | do=[{"emit":"death_scene_found"}]
+ask_nina_edward_emit | on={"action":"request","actor":"nina","topic":"edward"} | once | do=[{"emit":"edward_notes_found"}]
+ask_nina_e7_emit | on={"action":"request","actor":"nina","topic":"e7-analysis"} | once | do=[{"emit":"nina_analysis_found"}]
+present_e7_observation_nina_emit | on={"action":"present","target":"nina","evidence":"e7_observation"} | once | do=[{"emit":"nina_analysis_found"}]
+offer_after_e7_request_observed | on={"observed":"e7_archive_request.requested_by"} | once | do=[{"offer":"request_e7_issue"},{"offer":"ask_vera_issue"}]
+offer_web_research_after_e7_request | on={"observed":"e7_archive_request.requested_by"} | once | do=[{"offer":"search_bw1"},{"offer":"search_deaths"},{"offer":"search_m12"},{"offer":"search_azkaban"},{"offer":"search_k041"}]
+offer_after_e7_archive_observed | on={"observed":"e7_archive.returned_at"} | once | do=[{"offer":"request_e7_anchor"}]
+offer_after_e7_issue_observed | on={"observed":"e7_issue_protocol.issued_to"} | once | do=[{"offer":"ask_vera_anchor"}]
+offer_after_e7_observation_observed | on={"observed":"e7_observation.double"} | once | do=[{"offer":"request_nina_analysis"},{"offer":"ask_nina_e7"},{"offer":"present_e7_observation_nina"},{"offer":"ask_nina_edward"},{"offer":"request_edward_notes"},{"offer":"ask_lucius_evening"}]
+offer_after_e7_anchor_observed | on={"observed":"e7_anchor_card.method"} | once | do=[{"offer":"ask_nina_e7"}]
+offer_after_access_log_observed | on={"observed":"access_log.pass"} | once | do=[{"offer":"ask_orlov_guard_shift"},{"offer":"ask_orlov_patrol"}]
+offer_after_shift_log_observed | on={"observed":"thomas_shift_log.absence"} | once | do=[{"offer":"ask_thomas_shift"},{"offer":"ask_thomas_alibi"}]
+offer_after_m12_transport_observed | on={"observed":"m12_transport.moved_at"} | once | do=[{"offer":"request_transport_order"},{"offer":"request_b17_seal"},{"offer":"ask_orlov_transport"},{"offer":"ask_orlov_b17"}]
+offer_after_transport_order_observed | on={"observed":"transport_order.order_source"} | once | do=[{"offer":"ask_orlov_lucius_file"}]
+offer_after_b17_seal_observed | on={"observed":"b17_seal_log.found_state"} | once | do=[{"offer":"request_service_gate"},{"offer":"ask_orlov_gate"},{"offer":"ask_orlov_lucius_file"}]
+offer_after_service_gate_observed | on={"observed":"service_gate_log.exit_event"} | once | do=[{"offer":"ask_nina_corridor"}]
+offer_after_azkaban_observed | on={"observed":"azkaban_record.ex_death_eater"} | once | do=[{"offer":"request_lucius_file"}]
+offer_after_lucius_file_observed | on={"observed":"lucius_service_file.terminal_session"} | once | do=[{"offer":"request_rubezh_memo"},{"offer":"ask_orlov_memo"},{"offer":"request_lucius_file"}]
+offer_after_rubezh_memo_observed | on={"observed":"rubezh_memo.preparation"} | once | do=[{"offer":"ask_orlov_draft"}]
+offer_after_oscar_protocol_observed | on={"observed":"oscar_killed_protocol.cause"} | once | do=[{"offer":"request_oscar_radio"},{"offer":"ask_orlov_oscar"}]
+offer_after_oscar_radio_observed | on={"observed":"oscar_radio_log.final_entry"} | once | do=[{"offer":"request_death_scene"},{"offer":"ask_orlov_death_scene"},{"offer":"ask_orlov_absence"}]
+offer_deduce_e7_false_alibi_by_request | on={"observed":"e7_archive_request.requested_by"} | once | do=[{"offer":"deduce_e7_false_alibi"}]
+offer_deduce_e7_false_alibi_by_return | on={"observed":"e7_archive.returned_at"} | once | do=[{"offer":"deduce_e7_false_alibi"}]
+offer_deduce_e7_false_alibi_by_window_from | on={"observed":"e7_observation.window_from"} | once | do=[{"offer":"deduce_e7_false_alibi"}]
+offer_deduce_e7_false_alibi_by_window_to | on={"observed":"e7_observation.window_to"} | once | do=[{"offer":"deduce_e7_false_alibi"}]
+offer_deduce_e7_false_alibi_by_double | on={"observed":"e7_observation.double"} | once | do=[{"offer":"deduce_e7_false_alibi"}]
+offer_deduce_e7_method_by_supported | on={"supported":"e7_false_alibi"} | once | do=[{"offer":"deduce_e7_method"}]
+offer_deduce_e7_method_by_observed | on={"observed":"e7_anchor_card.method"} | once | do=[{"offer":"deduce_e7_method"}]
+offer_deduce_thomas_pass_by_log_pass | on={"observed":"access_log.pass"} | once | do=[{"offer":"deduce_thomas_pass_m017"}]
+offer_deduce_thomas_pass_by_log_user | on={"observed":"access_log.user"} | once | do=[{"offer":"deduce_thomas_pass_m017"}]
+offer_deduce_thomas_pass_by_profile_pass | on={"observed":"thomas_profile.pass"} | once | do=[{"offer":"deduce_thomas_pass_m017"}]
+offer_deduce_thomas_pass_by_profile_access | on={"observed":"thomas_profile.access_level"} | once | do=[{"offer":"deduce_thomas_pass_m017"}]
+offer_deduce_thomas_cleared_by_supported | on={"supported":"thomas_pass_m017"} | once | do=[{"offer":"deduce_thomas_cleared"}]
+offer_deduce_thomas_cleared_by_shift | on={"observed":"thomas_shift_log.absence"} | once | do=[{"offer":"deduce_thomas_cleared"}]
+offer_deduce_thomas_cleared_by_report | on={"observed":"thomas_lost_pass_report.alibi"} | once | do=[{"offer":"deduce_thomas_cleared"}]
+offer_deduce_edward_died_by_victim | on={"observed":"edward_killed_protocol.victim"} | once | do=[{"offer":"deduce_edward_died"}]
+offer_deduce_edward_died_by_cause | on={"observed":"edward_killed_protocol.cause"} | once | do=[{"offer":"deduce_edward_died"}]
+offer_deduce_oscar_died_by_victim | on={"observed":"oscar_killed_protocol.victim"} | once | do=[{"offer":"deduce_oscar_died"}]
+offer_deduce_oscar_died_by_cause | on={"observed":"oscar_killed_protocol.cause"} | once | do=[{"offer":"deduce_oscar_died"}]
+offer_deduce_bw1_stolen | on={"observed":"bw1_card.status"} | once | do=[{"offer":"deduce_bw1_stolen"}]
+offer_deduce_location_b17_by_container | on={"observed":"m12_transport.container"} | once | do=[{"offer":"deduce_location_b17"}]
+offer_deduce_location_b17_by_moved_to | on={"observed":"m12_transport.moved_to"} | once | do=[{"offer":"deduce_location_b17"}]
+offer_deduce_location_b17_by_cargo | on={"observed":"m12_transport.cargo"} | once | do=[{"offer":"deduce_location_b17"}]
+offer_deduce_location_b17_by_return | on={"observed":"m12_transport.return_confirmed"} | once | do=[{"offer":"deduce_location_b17"}]
+offer_deduce_m12_moved_by_supported | on={"supported":"location_b17"} | once | do=[{"offer":"deduce_m12_moved_by_rubezh"}]
+offer_deduce_m12_moved_by_order | on={"observed":"transport_order.order_source"} | once | do=[{"offer":"deduce_m12_moved_by_rubezh"}]
+offer_deduce_m12_moved_by_session | on={"observed":"lucius_service_file.terminal_session"} | once | do=[{"offer":"deduce_m12_moved_by_rubezh"}]
+offer_deduce_bw1_left_by_supported | on={"supported":"bw1_stolen"} | once | do=[{"offer":"deduce_bw1_left_krp"}]
+offer_deduce_bw1_left_by_seal | on={"observed":"b17_seal_log.found_state"} | once | do=[{"offer":"deduce_bw1_left_krp"}]
+offer_deduce_bw1_left_by_gate | on={"observed":"service_gate_log.exit_event"} | once | do=[{"offer":"deduce_bw1_left_krp"}]
+offer_deduce_lucius_backstory_by_ex | on={"observed":"azkaban_record.ex_death_eater"} | once | do=[{"offer":"deduce_lucius_backstory"}]
+offer_deduce_lucius_backstory_by_term | on={"observed":"azkaban_record.azkaban_term"} | once | do=[{"offer":"deduce_lucius_backstory"}]
+offer_deduce_lucius_backstory_by_allies | on={"observed":"azkaban_record.provided_allies_info"} | once | do=[{"offer":"deduce_lucius_backstory"}]
+offer_deduce_lucius_backstory_by_recruitment | on={"observed":"azkaban_record.later_recruitment"} | once | do=[{"offer":"deduce_lucius_backstory"}]
+offer_deduce_lucius_motive_by_letter | on={"observed":"lucius_draft_letter.motive"} | once | do=[{"offer":"deduce_lucius_motive"}]
+offer_deduce_lucius_motive_by_memo | on={"observed":"rubezh_memo.preparation"} | once | do=[{"offer":"deduce_lucius_motive"}]
+offer_deduce_lucius_motive_by_career | on={"observed":"lucius_service_file.career_context"} | once | do=[{"offer":"deduce_lucius_motive"}]
+offer_deduce_deaths_by_edward | on={"supported":"edward_died"} | once | do=[{"offer":"deduce_deaths_unresolved"}]
+offer_deduce_deaths_by_oscar | on={"supported":"oscar_died"} | once | do=[{"offer":"deduce_deaths_unresolved"}]
+offer_deduce_deaths_by_scene | on={"observed":"death_scene_protocol.killer_established"} | once | do=[{"offer":"deduce_deaths_unresolved"}]
+offer_deduce_deaths_by_radio | on={"observed":"oscar_radio_log.final_entry"} | once | do=[{"offer":"deduce_deaths_unresolved"}]
+submit_lucius_conclusion | on={"action":"submit-conclusion","target":"lucius"} | once | do=[{"mark":"lucius_concluded"}]
+submit_thomas_conclusion | on={"action":"submit-conclusion","target":"thomas"} | once | do=[{"mark":"thomas_accused"}]
+submit_edward_conclusion | on={"action":"submit-conclusion","target":"edward"} | once | do=[{"mark":"edward_accused"}]
+submit_vera_conclusion | on={"action":"submit-conclusion","target":"vera"} | once | do=[{"mark":"vera_accused"}]
+submit_mira_conclusion | on={"action":"submit-conclusion","target":"mira"} | once | do=[{"mark":"mira_accused"}]
+mira_thomas_shift_emit | on={"action":"request","from":"mira","topic":"mira-guard-shift"} | once | do=[{"emit":"thomas_shift_found"}]
+mira_thomas_report_emit | on={"action":"request","from":"mira","topic":"mira-thomas-report"} | once | do=[{"emit":"thomas_pass_report_found"}]
+mira_draft_letter_emit | on={"action":"request","from":"mira","topic":"mira-draft-letter"} | once | do=[{"emit":"lucius_letter_found"}]
+offer_mira_tip | on={"action":"request","from":"mira","topic":"mira-handover"} | once | do=[{"offer":"ask_mira_tip"}]
+offer_mira_handover_and_vera | on={"observed":"e7_archive_request.requested_by"} | once | do=[{"offer":"ask_mira_handover"},{"offer":"ask_mira_vera"},{"offer":"present_e7_request_vera"}]
+offer_mira_thomas_shift | on={"observed":"access_log.pass"} | once | do=[{"offer":"request_mira_thomas_shift"}]
+offer_mira_thomas_report | on={"observed":"access_log.user"} | once | do=[{"offer":"request_mira_thomas_report"}]
+offer_mira_thomas_report_by_alibi | on={"action":"request","actor":"thomas","topic":"alibi"} | once | do=[{"offer":"request_mira_thomas_report"},{"offer":"ask_thomas_prior"},{"offer":"ask_thomas_why_silent"}]
+offer_mira_draft_letter | on={"observed":"lucius_service_file.career_context"} | once | do=[{"offer":"request_mira_draft_letter"}]
+offer_mira_draft_letter_alt | on={"observed":"rubezh_memo.preparation"} | once | do=[{"offer":"request_mira_draft_letter"}]
+offer_mira_orlov | on={"observed":"oscar_radio_log.call_unanswered"} | once | do=[{"offer":"ask_mira_orlov"}]
+offer_mira_nina | on={"observed":"service_gate_log.exit_event"} | once | do=[{"offer":"ask_mira_nina"}]
+offer_mira_thomas | on={"observed":"thomas_profile.access_level"} | once | do=[{"offer":"ask_mira_thomas"},{"offer":"ask_thomas_lucius"},{"offer":"ask_thomas_about_edward"}]
+offer_mira_thomas_alt | on={"action":"request","from":"mira","topic":"mira-thomas"} | once | do=[{"offer":"request_mira_thomas_shift"},{"offer":"request_mira_thomas_report"}]
+offer_vera_followups_by_issue_action | on={"action":"request","actor":"vera","topic":"e7-issue"} | once | do=[{"offer":"ask_vera_pressure"},{"offer":"ask_vera_other_visitors"}]
+offer_vera_followups_by_issue_observed | on={"observed":"e7_issue_protocol.issued_to"} | once | do=[{"offer":"ask_vera_pressure"},{"offer":"ask_vera_other_visitors"},{"offer":"present_issue_vera"},{"offer":"ask_lucius_e7_why"},{"offer":"present_issue_lucius"}]
+offer_vera_return_by_archive | on={"observed":"e7_archive.returned_at"} | once | do=[{"offer":"ask_vera_return"}]
+offer_vera_anchor_who | on={"action":"request","actor":"vera","topic":"return"} | once | do=[{"offer":"ask_vera_anchor_who"}]
+offer_vera_anchor_who_by_anchor | on={"observed":"e7_anchor_card.anchor"} | once | do=[{"offer":"ask_vera_anchor_who"},{"offer":"present_anchor_vera"},{"offer":"ask_lucius_cufflink"},{"offer":"present_anchor_lucius"},{"offer":"ask_orlov_lucius_behavior"}]
+offer_lucius_vera_by_pressure | on={"action":"request","actor":"vera","topic":"pressure"} | once | do=[{"offer":"ask_lucius_vera"}]
+offer_lucius_vera_by_signature | on={"observed":"e7_issue_protocol.second_signature"} | once | do=[{"offer":"ask_lucius_vera"},{"offer":"ask_mira_vera"}]
+offer_thomas_pass_where | on={"observed":"access_log.pass"} | once | do=[{"offer":"ask_thomas_pass_where"},{"offer":"present_access_log_thomas"}]
+offer_thomas_shift_present | on={"observed":"thomas_shift_log.lucius_visit"} | once | do=[{"offer":"present_thomas_shift"},{"offer":"ask_orlov_thomas_report"}]
+offer_thomas_report_present | on={"observed":"thomas_lost_pass_report.admitted_loss"} | once | do=[{"offer":"present_thomas_report"}]
+offer_thomas_followups_by_shift | on={"action":"request","actor":"thomas","topic":"shift"} | once | do=[{"offer":"ask_thomas_why_silent"}]
+offer_thomas_lucius_by_prior | on={"action":"request","actor":"thomas","topic":"prior"} | once | do=[{"offer":"ask_thomas_lucius"}]
+offer_orlov_guard_shift_by_patrol | on={"action":"request","actor":"orlov","topic":"patrol"} | once | do=[{"offer":"ask_orlov_guard_shift"}]
+offer_orlov_camera | on={"observed":"lucius_service_file.camera_request"} | once | do=[{"offer":"ask_orlov_camera"}]
+offer_orlov_camera_alt | on={"observed":"transport_order.order_source"} | once | do=[{"offer":"ask_orlov_camera"},{"offer":"ask_orlov_rubezh_access"}]
+offer_orlov_override | on={"observed":"b17_seal_log.seal_override"} | once | do=[{"offer":"ask_orlov_override"}]
+offer_orlov_rubezh_access | on={"observed":"lucius_service_file.terminal_session"} | once | do=[{"offer":"ask_orlov_rubezh_access"},{"offer":"present_service_file_orlov"},{"offer":"ask_orlov_camera"}]
+offer_orlov_presents | on={"observed":"b17_seal_log.seal_opened_at"} | once | do=[{"offer":"present_seal_orlov"}]
+offer_orlov_oscar_present | on={"observed":"oscar_radio_log.call_unanswered"} | once | do=[{"offer":"ask_orlov_absence"},{"offer":"present_oscar_radio_orlov"}]
+offer_orlov_gate_present | on={"observed":"service_gate_log.exit_event"} | once | do=[{"offer":"present_gate_orlov"}]
+offer_orlov_behavior | on={"observed":"lucius_draft_letter.mirror_plan"} | once | do=[{"offer":"ask_orlov_lucius_behavior"}]
+offer_orlov_behavior_alt | on={"observed":"e7_anchor_card.defects"} | once | do=[{"offer":"ask_orlov_lucius_behavior"}]
+offer_orlov_thomas_report_by_present | on={"action":"present","target":"thomas","evidence":"thomas_lost_pass_report"} | once | do=[{"offer":"ask_orlov_thomas_report"}]
+offer_nina_followups_by_edward | on={"action":"request","actor":"nina","topic":"edward"} | once | do=[{"offer":"ask_nina_why_silent"},{"offer":"ask_nina_archive_shift"}]
+offer_nina_notes_present | on={"observed":"edward_work_notes.double_note"} | once | do=[{"offer":"ask_nina_edward_warning"},{"offer":"present_nina_notes"}]
+offer_nina_description | on={"observed":"service_gate_log.exit_event"} | once | do=[{"offer":"ask_nina_description"},{"offer":"ask_nina_why_silent"}]
+offer_nina_description_by_corridor | on={"action":"request","actor":"nina","topic":"corridor"} | once | do=[{"offer":"ask_nina_description"},{"offer":"ask_nina_why_silent"}]
+offer_nina_anchor_present | on={"observed":"e7_anchor_card.method"} | once | do=[{"offer":"present_nina_anchor"}]
+offer_nina_anchor_by_defects | on={"observed":"e7_anchor_card.defects"} | once | do=[{"offer":"present_nina_anchor"}]
+offer_nina_anchor_by_notes | on={"action":"present","target":"nina","evidence":"edward_work_notes"} | once | do=[{"offer":"present_nina_anchor"}]
+present_nina_anchor_emit | on={"action":"present","target":"nina","evidence":"e7_anchor_card"} | once | do=[{"emit":"nina_analysis_found"}]
+offer_lucius_followups_by_evening | on={"action":"request","actor":"lucius","topic":"evening"} | once | do=[{"offer":"ask_lucius_e7_why"},{"offer":"ask_lucius_deaths"}]
+offer_lucius_after_by_issue_present | on={"action":"present","target":"lucius","evidence":"e7_issue_protocol"} | once | do=[{"offer":"ask_lucius_where_after"}]
+offer_lucius_observation_present | on={"observed":"e7_observation.double"} | once | do=[{"offer":"present_e7_observation_lucius"}]
+offer_lucius_thomas | on={"observed":"thomas_shift_log.lucius_visit"} | once | do=[{"offer":"ask_lucius_thomas"},{"offer":"present_thomas_shift_lucius"}]
+offer_lucius_terminal | on={"observed":"lucius_service_file.terminal_session"} | once | do=[{"offer":"ask_lucius_m12"},{"offer":"ask_lucius_where_after"},{"offer":"present_service_file_lucius"}]
+offer_lucius_transport_present | on={"observed":"transport_order.order_source"} | once | do=[{"offer":"present_transport_order_lucius"}]
+offer_lucius_draft | on={"observed":"lucius_draft_letter.mirror_plan"} | once | do=[{"offer":"ask_lucius_draft"},{"offer":"present_draft_letter_lucius"}]
+offer_lucius_gate | on={"observed":"service_gate_log.exit_event"} | once | do=[{"offer":"ask_lucius_nina"},{"offer":"present_service_gate_lucius"}]
+offer_lucius_seal_present | on={"observed":"b17_seal_log.seal_opened_at"} | once | do=[{"offer":"present_seal_lucius"}]
+offer_lucius_memo_present | on={"observed":"rubezh_memo.preparation"} | once | do=[{"offer":"present_memo_lucius"}]
+offer_lucius_nina_by_description | on={"action":"request","actor":"nina","topic":"description"} | once | do=[{"offer":"ask_lucius_nina"}]
+offer_lucius_nina_by_analysis | on={"observed":"nina_analysis.conclusion"} | once | do=[{"offer":"ask_lucius_nina"}]
+submit_orlov_conclusion | on={"action":"submit-conclusion","target":"orlov"} | once | do=[{"mark":"orlov_accused"}]
+submit_nina_conclusion | on={"action":"submit-conclusion","target":"nina"} | once | do=[{"mark":"nina_accused"}]
+
+# EVIDENCE
+edward_diary | tool=document | at=start | unlock=null | reports={"owner":"edward","day4":"ДЕНЬ 4 · 5 НОЯБРЯ\nЭто моя последняя запись.\nУцелели только файлы на моём компьютере. Я опубликовал их на своей странице в интернете.\nРебята, скачайте архив. Вам предстоит выяснить, кто украл Бузинную палочку и где она сейчас.\nОни уже здесь. Я слышу шаги...\n— Эдвард Кросс, K-041","postscript":"ВЫ МЕНЯ НЕ НАЙДЁТЕ."}
+e7_archive_request | tool=document | at= | unlock="e7_requested" | reports={"requested_by":"lucius","requested_at":"18:40","archive":"palimpsest"}
+e7_archive | tool=document | at= | unlock={"after":"observe","ref":"e7_archive_request.requested_by"} | reports={"returned_at":"09:15","function":"reflection"}
+e7_observation | tool=log | at= | unlock="e7_observation_found" | reports={"window_from":"19:50","window_to":"20:25","apparent_place":"palimpsest","double":true}
+access_log | tool=log | at= | unlock="access_log_delivered" | reports={"pass":"M-017","user":"unknown masked person","at":"19:10"}
+thomas_profile | tool=document | at= | unlock={"after":"observe","ref":"access_log.pass"} | reports={"pass":"M-017","access_level":"support"}
+edward_killed_protocol | tool=document | at= | unlock="edward_deaths_found" | reports={"victim":"edward","cause":"ava-da-kedavra"}
+oscar_killed_protocol | tool=document | at= | unlock="oscar_deaths_found" | reports={"victim":"oscar","cause":"ava-da-kedavra"}
+bw1_card | tool=document | at= | unlock="bw1_card_found" | reports={"name":"Бузинная палочка","origin":"returned to the tomb of Albus Dumbledore","status":"stolen"}
+m12_transport | tool=log | at= | unlock="m12_transport_found" | reports={"container":"m12","moved_to":"b17","moved_at":"20:16","cargo":"bw1","return_confirmed":false}
+azkaban_record | tool=document | at= | unlock="azkaban_found" | reports={"ex_death_eater":true,"azkaban_term":"short","provided_allies_info":true,"later_recruitment":"krp"}
+e7_issue_protocol | tool=document | at= | unlock="e7_issue_found" | reports={"issued_to":"lucius","issued_at":"19:00","issued_by":"vera","second_signature":false,"returned_at":"09:15"}
+e7_anchor_card | tool=document | at= | unlock="e7_anchor_found" | reports={"method":"delayed-anchor-reflection","window_limit":35,"anchor":"cufflink-m-lucius","defects":"mirror-ring-repeat"}
+transport_order | tool=document | at= | unlock="transport_order_found" | reports={"order_source":"rub-archive-02","order_time":"19:48","destination":"b17","other_users":"not-established","initiator":"rubezh"}
+b17_seal_log | tool=log | at= | unlock="b17_seal_found" | reports={"seal_applied":"20:16","seal_opened_at":"20:31","found_state":"m12-open-empty","seal_override":"rubezh"}
+service_gate_log | tool=log | at= | unlock="service_gate_found" | reports={"exit_event":"20:38-rubezh-case","badge":"rubezh-service-no-id","camera_gap":"20:15-21:05","no_inspection":true}
+thomas_shift_log | tool=log | at= | unlock="thomas_shift_found" | reports={"absence":"18:50-19:35","pass_left":true,"lucius_visit":"18:57-19:02","canteen":"18:55-19:25"}
+thomas_lost_pass_report | tool=document | at= | unlock="thomas_pass_report_found" | reports={"alibi":"canteen-1902","receipt_time":"19:02","admitted_loss":true,"fear":"dismissal"}
+lucius_service_file | tool=document | at= | unlock="lucius_file_found" | reports={"terminal_session":"lucius-1942-2045","terminal_match":true,"career_context":"passed-over-restricted","camera_request":"19:35-camera-gap"}
+rubezh_memo | tool=document | at= | unlock="rubezh_memo_found" | reports={"preparation":"b17-transfer-proposal","author":"lucius","b17_choice":"limited-observation"}
+lucius_draft_letter | tool=document | at= | unlock="lucius_letter_found" | reports={"motive":"restore-standing-and-power","mirror_plan":true,"date":"3 Nov","recipient":"personal"}
+oscar_radio_log | tool=log | at= | unlock="oscar_radio_found" | reports={"noise":"23:38","call_unanswered":"23:41","final_entry":"23:47-enters-b17","death_time":"23:55"}
+death_scene_protocol | tool=document | at= | unlock="death_scene_found" | reports={"edward_scene":"23:50-ava-da-kedavra","oscar_scene":"23:55-ava-da-kedavra","scene_findings":"m12-open-empty","killer_established":false}
+edward_work_notes | tool=document | at= | unlock="edward_notes_found" | reports={"m12_concern":true,"double_note":"mirror-defects","lucius_sighting":"19:08","warning":"published-files"}
+nina_analysis | tool=document | at= | unlock="nina_analysis_found" | reports={"mechanism":"delayed-anchor-reflection","defects":"mirror-ring-repeat","window_match":true,"conclusion":"reflection-not-lucius"}
+
+# DEADLINES
+{}
+
+# FLAGS
+[
+ "thomas_accused",
+ "edward_accused",
+ "vera_accused",
+ "mira_accused",
+ "orlov_accused",
+ "nina_accused",
+ "lucius_concluded"
+]
+
+# OBJECTIVES
+{
+ "e7_false_alibi": {
+  "supported": "e7_false_alibi"
+ },
+ "e7_method": {
+  "supported": "e7_method"
+ },
+ "thomas_pass_m017": {
+  "supported": "thomas_pass_m017"
+ },
+ "thomas_cleared": {
+  "supported": "thomas_cleared"
+ },
+ "edward_died": {
+  "supported": "edward_died"
+ },
+ "oscar_died": {
+  "supported": "oscar_died"
+ },
+ "bw1_stolen": {
+  "supported": "bw1_stolen"
+ },
+ "location_b17": {
+  "supported": "location_b17"
+ },
+ "m12_moved_by_rubezh": {
+  "supported": "m12_moved_by_rubezh"
+ },
+ "bw1_left_krp": {
+  "supported": "bw1_left_krp"
+ },
+ "lucius_backstory": {
+  "supported": "lucius_backstory"
+ },
+ "lucius_motive": {
+  "supported": "lucius_motive"
+ },
+ "deaths_unresolved": {
+  "supported": "deaths_unresolved"
+ }
+}
+
+# OUTCOMES
+{
+ "solved": {
+  "title": "???? DH-01: ????????? ???????, ?????????????? ????????? ? ?????? ?? ????????",
+  "body": "????????????? ?????\n? ?????? ?????? 4 ?????? ? 18:40 ???????? E-07 ??????????? ??????? ? ?????? ?????????? ? ??????? ???????? ? 19:00 ??? ?????? ???????; ?????? ??? 5 ?????? ? 09:15.\n? ?????????? ? ????????? ???? ??????????? ? 19:50?20:25 ??????????? ?? ???????, ? ????????? ?????????, ????????? E-07 ? ?????????? ???????? ? ?????? ? ?????????? ???????? ?M?. ????????? ??????? ? ????????? ???? ? ???? ???????? ?? ????.\n? ??????? M-017 ??????????? ??????????-????? ?????? ????. ? 19:10 ??? ????????? ??????? ? ?????; ?????? ????????? ?????? ????? ????????. ????? ???????????? ?? ????? ? 18:50?19:35 ? ? 19:10 ????????? ? ????????, ??? ???????????? ?????; ????? ???????? ?????? ?????????? ?? ??????????? ?????? ? ?? ??????????? ????????? ??????????.\n? ????????? M-12 ? BW-01 ?? ????? ????????? ? B-17 4 ?????? ? 20:16; ???????? ??????????? ?? ????????????????. ??????????? ?????? ??????? ? 20:31 ????????? ????? ??????. ??? ??????? 6 ?????? ? 09:20 ????????? ????????? ???????? ? ??????.\n? ? 20:38 ????? ????????? ????????? ?????? ????? ????????? ?????? ? ??????? ????????? ?????? ??? ????????; ?????? ????? ?? ???????? ? 20:15 ?? 21:05. ???????? ??????????? ? ?????????? ????? ?? ?????????? ?? ???????????.\n? ?????? ????? (K-041) ????? 5 ?????? ? 23:50, ????? ???? ? ? 23:55. ??????????? ??????? ????? ??????? ? ?????????? ???????????? ?????????? ?????? ????????.\n\n?????????????? ?????????????? ?????? ??????? ??????\n1. 1 ?????? ?????? ?????????? ????????? ? ???????? ???????? ?????? ???????? ? B-17 ???? ????????? ?????????, ??????? ???????????? ????? ? ?????????? ??????? ?????????. 3 ?????? ?? ??????? ???????? ??????? ?????? ? ??????????? ????? ???????, ????????? ? ????????? ???? ? ??????????, ??????? ????? ? B-17.\n2. 4 ?????? ? 18:40 ?? ??????? ?????? ?? E-07. ? 18:57?19:02 ??????? ?????????? ?????????, ????? ????? ??? ???????????? ?? ?????; ? 19:00 ???? ???????? ?????? ??? E-07 ??? ?????? ???????. ????? 19:08 ?????? ??????? ????????? ???.\n3. ? 19:10 ??????? ? ????? ?????? ??????????? ????? ?? ???????? M-017. ??? ???????? ?? ???????????; ?? ???????????? ????????? ?????? ?? ????? ???? ?????? ? ????????, ?? ??????? ????????? ???.\n4. ? 19:35 ? ????? ??????? ?????? rub-archive-02 ????????? ?????? ?? ?????????? ?????? ????????? ?????, ? 19:48 ? ???????????? ?? ??????????? M-12 ? B-17. ?????? ?? ???????????? ?????? 19:42?20:45 ??????????? ??????????; ??????? ??????? ???????????? ????????? ??????? ??????.\n5. ? 20:16 M-12 ????????? ? B-17. ? 20:31 ?????? ??????? ????????? ????? ??????; ??? ????? ????????? ???????????. ????? 20:33?20:35 ???? ??????? ?????? ? ????????? ????????? ???????? ????????, ???????? ?? ???????, ? ??????? ?????? ??????. ? 20:38 ????????? ?????? ? ?????? ????? ????? ????????? ??????; ?????? ?? ????????.\n6. ????? 20:31 ?????? BW-01 ?? ????????????: ????????? ?????????????? ??????????????? ? ????????? M-12 ? B-17 ?? 20:31 4 ??????; ??????? ??????????????? ??????????.\n\n??? ?? ???????????\n? ???????? ?????????? BW-01 ? ???????????? ??????????? M-12 ?? ?????????? ?? ???????????. ?????????????? ?????????????? ????????? ?? ??????? ??????, ?? ?? ?????????? ??? ???? ? ?? ????????? ?????????????? ??????????: ?????? ? ????? ??????? ?????? ????? ?????? ?????????? ??????, ????????? ??? ?????? ????? ????????? ???????, ???????? ???????? ? ????? ? ????????? ? ?????? ?? ???????????. ?????? ?? ??????????? ?? ?????????? ???????????, ?? ???????????.\n? ?????? BW-01 ????? 20:31 4 ?????? ? ??? ??????? ??????????????? ??????????; ????? ? ???, ??? ??????? ????? ??-??? ???????? ???, ??????? ?? ???????????? ????????? ??????, ? ?? ?? ?????? ?????????????.\n? ????, ??????????? ?????? ???????? ? ??????? ?????? ? ?????? ?????, ? ????? ?? ?????? ? ?????????? BW-01 ?? ???????????. ????? ? 23:47 ???? ????????? ??????????? ????? B-17; ????? ????????? ????? ?????? ? 23:41 ??????? ??? ??????. ???????? ?????????????? ????????? ???????, ??????????? ??????? ????????? ? ???????, ? ???? ???.\n? ????? ???????? ?????? ?????? ? ???????? K-041 ?? ??????????.\n\n??????????? ??????\n? ????? ???: ???????????? ?? ????? ? ??????? ?????????, ?? ? 19:10 ??? ? ????????; ??????? ? ?????????? ?? ????; ??????? ??????????? ?????? ?????.\n? ?????? ?????: ????? 5 ?????? ? 23:50, ??? ????????????? ? ???????? ?????????; ????????????? ??? ???????????? ? ????????? ???.\n? ???? ????????: ???????? ?????????, ????? E-07 ??? ?????? ??????? ??? ?????????, ?? ???????? ??????? 5 ?????? ? 09:15; ?????? ?? ?? ??????? ? ??????????? M-12 ? ???????? B-17 ???.\n? ???? ????????: ?? ????????????? ??????? ?? ?????????????? ? M-12, ?????? ?? ????? ??????? ? ?????? E-07, ????????? ?????? ? ?????? B-17.\n? ????? ?????: ??????? ???????? ????, ????? ?????? ?????? ? ???????? ?????????? ??????; ??? ???????????? ? ????????? ? ?????? ??????????? ?? ?????????? ???? ?? ???????????.\n\n???????? ??????????\n??? ?????????? ?????? ???????? ????????? DH-02: ?????????? ????, ??????????? ?????? ???????? ? ??????? ?????? ? ?????? ?????, ?????? ???????? ? ???????? ? ?????????????? ?????? ???????? ???????. ???? DH-01 ???????? ???????????.",
+  "priority": 100,
+  "require": [
+   "e7_false_alibi",
+   "e7_method",
+   "thomas_pass_m017",
+   "thomas_cleared",
+   "edward_died",
+   "oscar_died",
+   "bw1_stolen",
+   "location_b17",
+   "m12_moved_by_rubezh",
+   "bw1_left_krp",
+   "lucius_backstory",
+   "lucius_motive",
+   "deaths_unresolved"
+  ]
+ }
+}

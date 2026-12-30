@@ -1,0 +1,2958 @@
+# Human-authored package source. The compiler expands this into private IR.
+schema: case-source/v0.1
+
+case:
+  id: official.dh-01
+  version: 0.1.0
+  title: {$text: case.title}
+  locale: ru
+  duration: 3h
+  mode: elastic
+  final_conclusion: replaceable
+  time:
+    date: "2008-11-06"
+    timezone: Europe/London
+    starts_at: "09:00"
+  synopsis: {$text: case.synopsis}
+
+use: [investigation@1, artifacts@1, comms@1, virtual-web@1, interview@1]
+
+authoring:
+  evidence_source_policy: implicit-per-evidence
+
+cast:
+  mira: {name: Мира Соколова, role: Куратор КОНТУРА, client: true}
+  lucius: {name: Люциус Малфой, role: Сотрудник РУБЕЖА}
+  edward: {name: Эдвард Кросс, role: Полевой специалист КОНТУРА, status: Погиб}
+  oscar: {name: Оскар Харт, role: Сотрудник РУБЕЖА, status: Погиб}
+  thomas: {name: Томас Рен, role: "Магл, вспомогательная охрана РУБЕЖА"}
+  vera: {name: Вера Лебедева, role: Архивист ПАЛИМПСЕСТ}
+  orlov: {name: Артём Орлов, role: Дежурный офицер РУБЕЖА}
+  nina: {name: Нина Ветрова, role: Аналитик КОНТУРА}
+
+conversations:
+  mira:
+    contact: {initial: listed}
+    initial: available
+    states:
+      available: {can_talk: true}
+    channels: {request: from, present: target}
+  lucius:
+    contact: {initial: listed}
+    initial: available
+    states:
+      available: {can_talk: true}
+    channels: {request: actor, present: target}
+  thomas:
+    contact: {initial: listed}
+    initial: available
+    states:
+      available: {can_talk: true}
+    channels: {request: actor, present: target}
+  vera:
+    contact: {initial: listed}
+    initial: available
+    states:
+      available: {can_talk: true}
+    channels: {request: actor, present: target}
+  orlov:
+    contact: {initial: listed}
+    initial: available
+    states:
+      available: {can_talk: true}
+    channels: {request: actor, present: target}
+  nina:
+    contact: {initial: listed}
+    initial: available
+    states:
+      available: {can_talk: true}
+    channels: {request: actor, present: target}
+
+places:
+  kontur: КОНТУР
+  rubezh: РУБЕЖ
+  palimpsest: ПАЛИМПСЕСТ
+  b17: Помещение B-17
+  tomb: Гробница Альбуса Дамблдора
+
+things:
+  e07: {type: artifact, name: E-07 «Зеркальный оттиск»}
+  bw01: {type: artifact, name: BW-01 «Бузинная палочка»}
+  m12: {type: container, name: Контейнер M-12}
+  m17: {type: pass, name: Пропуск M-017}
+  edward_diary: {type: document, name: Личный дневник Эдварда Кросса — K-041}
+  unestablished: {type: unknown, name: Неустановленное лицо}
+
+truth:
+  events:
+    e07_requested:
+      {at: "18:40", type: document.requested, actor: lucius, object: e07, place: palimpsest}
+    e7_issued:
+      {at: "19:00", type: artifact.issued, actor: lucius, object: e07, place: palimpsest}
+    e7_returned:
+      {at: "09:15", type: document.returned, actor: lucius, object: e07}
+    e7_observation_recorded:
+      {from: "19:50", to: "20:25", type: presence.record, actor: lucius, place: palimpsest}
+    m12_moved:
+      {at: "20:16", type: movement.completed, actor: unestablished, object: m12, place: b17}
+    m12_seal_opened:
+      {at: "20:31", type: container.opened, actor: unestablished, object: m12, place: b17}
+    bw01_stolen:
+      {at: "20:31", type: object.stolen, actor: unestablished, object: bw01, place: b17}
+    service_gate_exit:
+      {at: "20:38", type: movement.exit, actor: unestablished, object: bw01, place: b17}
+    access_record_used:
+      {at: "19:10", type: access.record, part: m17}
+    oscar_killed:
+      {at: "23:55", type: person.died, actor: oscar, cause: "ava-da-kedavra"}
+    edward_killed:
+      {at: "23:50", type: person.died, actor: edward, cause: "ava-da-kedavra"}
+  facts:
+    m17_owner: {relation: access.pass-owner, value: thomas}
+    thomas_access_level: {relation: access.level, value: support}
+    e07_function: {relation: artifact.function, value: reflection}
+    edward_age: {relation: person.age, value: 41}
+    edward_service_years: {relation: person.service-years, value: 6}
+    e07_method: {relation: artifact.activation, value: delayed-anchor-reflection}
+    m12_last_confirmed: {relation: object.last-confirmed-location, value: b17-confirmed-4nov-20:31}
+    deaths_killer: {relation: death.perpetrator, value: unestablished}
+
+perspectives: {}
+
+opening:
+  call:
+    from: mira
+    text: {$text: opening.call}
+  grants: [edward_diary]
+  starts: []
+
+evidence:
+  edward_diary:
+    tool: document
+    presentation:
+      title: Личный дневник Эдварда Кросса — K-041
+      description: Личный дневник полевого специалиста КОНТУРА Эдварда Кросса (K-041). Записи охватывают четыре дня — со 2 по 5 ноября десятого года после окончания Второй магической войны. Сохранилась только последняя запись.
+      findings:
+        owner: Владелец дневника — Эдвард Кросс, идентификатор K-041, полевой специалист КОНТУРА.
+        day4: |-
+          ДЕНЬ 4 · 5 НОЯБРЯ
+          Это моя последняя запись.
+          Уцелели только файлы на моём компьютере. Я опубликовал их на своей странице в интернете.
+          Ребята, скачайте архив. Вам предстоит выяснить, кто украл Бузинную палочку и где она сейчас.
+          Они уже здесь. Я слышу шаги...
+          — Эдвард Кросс, K-041
+        postscript: "Приписка другой ручкой: «ВЫ МЕНЯ НЕ НАЙДЁТЕ.»"
+    at: start
+    reports:
+      owner: edward
+      day4: |-
+        ДЕНЬ 4 · 5 НОЯБРЯ
+        Это моя последняя запись.
+        Уцелели только файлы на моём компьютере. Я опубликовал их на своей странице в интернете.
+        Ребята, скачайте архив. Вам предстоит выяснить, кто украл Бузинную палочку и где она сейчас.
+        Они уже здесь. Я слышу шаги...
+        — Эдвард Кросс, K-041
+      postscript: "ВЫ МЕНЯ НЕ НАЙДЁТЕ."
+  e7_archive_request:
+    tool: document
+    presentation:
+      title: Запрос E-07 из архива ПАЛИМПСЕСТ
+      description: Служебный запрос на выдачу артефакта E-07 из архива ПАЛИМПСЕСТ для сверки описания. Зарегистрирован 4 ноября в 18:40.
+      findings:
+        requested_by: Запрос оформил Люциус Малфой, сотрудник РУБЕЖА.
+        requested_at: Время регистрации запроса — 18:40, 4 ноября.
+        archive: Запрашиваемый архив — ПАЛИМПСЕСТ.
+    unlock: e7_requested
+    reports:
+      requested_by: lucius
+      requested_at: "18:40"
+      archive: palimpsest
+  e7_archive:
+    tool: document
+    presentation:
+      title: Архивная карточка E-07 «Зеркальный оттиск»
+      description: Учётная карточка магического артефакта E-07 «Зеркальный оттиск», ранее считавшегося утраченным и переданного в архив ПАЛИМПСЕСТА. Содержит описание свойств и отметку о возврате.
+      findings:
+        returned_at: Артефакт возвращён в архив ПАЛИМПСЕСТ 5 ноября в 09:15.
+        function: Основная функция — создание временного отражения, двойника или подобия определённого человека. Действие ограничено по времени. Артефакт не является машиной времени.
+    unlock: {after: observe, ref: e7_archive_request.requested_by}
+    reports:
+      returned_at: "09:15"
+      function: reflection
+  e7_observation:
+    tool: log
+    presentation:
+      title: Проверка наблюдения по E-07
+      description: Сопоставление записи наблюдения и свойств E-07. В интервале 19:50–20:25 наблюдаемое присутствие Люциуса Малфоя в ПАЛИМПСЕСТЕ было временным отражением.
+      findings:
+        window_from: Наблюдение зафиксировало присутствие Люциуса Малфоя в ПАЛИМПСЕСТЕ с 19:50.
+        window_to: Присутствие в записи наблюдения продолжалось до 20:25.
+        apparent_place: Место наблюдения — ПАЛИМПСЕСТ.
+        double: Сопоставление с карточкой E-07 показывает, что в интервале наблюдения находился временный двойник (отражение), а не сам Люциус Малфой.
+    unlock: e7_observation_found
+    reports:
+      window_from: "19:50"
+      window_to: "20:25"
+      apparent_place: palimpsest
+      double: true
+  access_log:
+    tool: log
+    presentation:
+      title: Журнал доступа M-017
+      description: Выписка из журнала контрольного пункта. Журнал регистрирует номер пропуска, но не личность предъявившего его человека.
+      findings:
+        pass: В журнале зафиксирован пропуск M-017.
+        user: "Личность человека, предъявившего пропуск, не установлена: запись содержит только номер пропуска. Человек был в маске и сообщил о плохом самочувствии."
+        at: Проход зафиксирован 4 ноября в 19:10.
+    unlock: access_log_delivered
+    reports:
+      pass: "M-017"
+      user: "unknown masked person"
+      at: "19:10"
+  thomas_profile:
+    tool: document
+    presentation:
+      title: "Реестр сотрудников: Томас Рен"
+      description: Выписка из реестра сотрудников РУБЕЖА. Томас Рен — магл, вспомогательная охрана РУБЕЖА; за ним закреплён пропуск M-017.
+      findings:
+        pass: Закреплённый пропуск — M-017.
+        access_level: Статус — магл. Допуск — вспомогательный (охрана). Доступа к магическим артефактам и конфиденциальным материалам расследований не имеет.
+    unlock: {after: observe, ref: access_log.pass}
+    reports:
+      pass: "M-017"
+      access_level: support
+  edward_killed_protocol:
+    tool: document
+    presentation:
+      title: Протокол о гибели Эдварда Кросса (K-041)
+      description: Официальный протокол о гибели полевого специалиста КОНТУРА Эдварда Кросса (K-041). Смерть зафиксирована 5 ноября в 23:50.
+      findings:
+        victim: Погибший — Эдвард Кросс, полевой специалист КОНТУРА, идентификатор K-041.
+        cause: В официальном протоколе причиной смерти указано применение запрещённого заклинания «Авада Кедавра».
+    unlock: edward_deaths_found
+    reports:
+      victim: edward
+      cause: "ava-da-kedavra"
+  oscar_killed_protocol:
+    tool: document
+    presentation:
+      title: Протокол о гибели Оскара Харта
+      description: Официальный протокол о гибели сотрудника РУБЕЖА Оскара Харта. Смерть зафиксирована 5 ноября в 23:55.
+      findings:
+        victim: Погибший — Оскар Харт, сотрудник РУБЕЖА.
+        cause: В официальном протоколе причиной смерти указано применение запрещённого заклинания «Авада Кедавра».
+    unlock: oscar_deaths_found
+    reports:
+      victim: oscar
+      cause: "ava-da-kedavra"
+  k14_spell_trace:
+    tool: document
+    presentation:
+      title: "Магико-криминалистическая экспертиза K-14"
+      description: "Результат экспертизы остаточного магического следа в рабочем кабинете K-14. В интервале с давностью около 23:50 зафиксирован след «Авада Кедавра» с сигнатурой палочки W-1; иных смертоносных следов в этом окне не выявлено. Экспертиза не идентифицирует исполнителя."
+      findings:
+        signature: "Сигнатура палочки — W-1."
+        duration: "Давность следа соответствует примерно 23:50 5 ноября."
+        no_other_spells: "Иных смертоносных магических следов в K-14 в этом временном окне не выявлено."
+    unlock: spell_trace_delivered
+    reports:
+      signature: "W-1"
+      duration: "23:50"
+      no_other_spells: true
+      place: k14
+      time: "23:50"
+  b17_spell_trace:
+    tool: document
+    presentation:
+      title: "Магико-криминалистическая экспертиза коридора у B-17"
+      description: "Результат экспертизы остаточного магического следа в коридоре у B-17. В интервале с давностью около 23:55 зафиксирован след «Авада Кедавра» с сигнатурой палочки W-1; иных смертоносных следов в этом окне не выявлено. Коридор — общая зона: след сам по себе указывает на применение заклинания, но не устанавливает, кто именно находился рядом."
+      findings:
+        signature: "Сигнатура палочки — W-1."
+        duration: "Давность следа соответствует примерно 23:55 5 ноября."
+        no_other_spells: "Иных смертоносных магических следов в коридоре в этом временном окне не выявлено."
+        general_zone: "Коридор — общая зона; след фиксирует применение заклинания, но сам по себе не указывает на конкретного человека."
+    unlock: spell_trace_delivered
+    reports:
+      signature: "W-1"
+      duration: "23:55"
+      no_other_spells: true
+      general_zone: true
+      place: b17-corridor
+      time: "23:55"
+  orlev_wand_prior:
+    tool: document
+    presentation:
+      title: "Приори Инкантатем: служебная палочка А. Орлова"
+      description: "Результат проверки служебной палочки, закреплённой за Артёмом Орловым и изъятой 6 ноября по процедуре КРП. Приори Инкантатем фиксирует два последних заклинания палочки — «Авада Кедавра»; после второго заклинания до изъятия иных заклинаний палочкой не применялось. Сигнатура палочки — W-1. Заявлений об утрате, передаче или краже палочки за 4–6 ноября не поступало. Запись фиксирует применение палочки, но не личность того, кто ею воспользовался."
+      findings:
+        registered: "Палочка зарегистрирована за Артёмом Орловым (служебная запись)."
+        excised: "Палочка изъята 6 ноября по процедуре КРП."
+        last_two_spells: "Два последних зафиксированных заклинания палочки — «Авада Кедавра»."
+        signature: "Сигнатура палочки — W-1."
+        signature_match: "Сигнатура палочки W-1 совпадает с сигнатурами следов в K-14 и коридоре у B-17."
+        no_loss_transfer: "Заявлений об утрате, передаче или краже палочки за 4–6 ноября не зарегистрировано."
+    unlock: wand_prior_delivered
+    reports:
+      owner: orlov
+      registered: orlov
+      excised: "6 Nov"
+      last_two_spells: "two-avada-kedavra"
+      last_cast: "two-avada-kedavra"
+      signature: "W-1"
+      signature_match: true
+      no_loss_transfer: true
+  oscar_radio_audio:
+    tool: log
+    presentation:
+      title: "Резервная аудиозапись открытого канала рации Оскара Харта"
+      description: "Резервная аудиозапись открытого канала рации Оскара Харта за 5 ноября 23:47–23:55 из технического архива радиосети. Слышны голос Оскара (последние сообщения, включая уход к B-17) и непосредственно перед обрывом связи — голос, идентифицированный фоноскопической экспертизой по служебным записям как голос Артёма Орлова, произносящий «Авада Кедавра»; после этого канал обрывается. Видео нет."
+      findings:
+        oscar_voice: "Голос Оскара слышен до 23:54."
+        orlov_voice: "Перед обрывом связи слышен голос, идентифицированный по служебным записям как голос Орлова."
+        spell_phrase: "Произнесено «Авада Кедавра»."
+        contains_spell: "В записи содержится произнесение «Авада Кедавра» непосредственно перед обрывом связи."
+        oscar_until: "Голос Оскара фиксируется до 23:54."
+        time_window: "Окно записи — 23:47–23:55."
+        orlov_at: "Голос Орлова — непосредственно перед 23:55."
+    unlock: radio_audio_delivered
+    reports:
+      oscar_voice: oscar
+      orlov_voice: orlov
+      spell_phrase: "ava-da-kedavra"
+      contains_spell: true
+      oscar_until: "23:54"
+      orlov_at: "immediate-before-23:55"
+      time_window: "23:47-23:55"
+  orlev_access_log:
+    tool: log
+    presentation:
+      title: "Выписка контроллера проходов: жетон Орлова"
+      description: "Выписка контроллера проходов по жетону Артёма Орлова: зафиксированы проходы в K-14 (23:42–23:51) и в зону B-17 (23:54–23:57); иных проходов в этих окнах нет. Записи фиксируют жетон, а не личность его владельца."
+      findings:
+        k14_entry: "Проход жетона в K-14 — 23:42–23:51."
+        b17_entry: "Проход жетона в зону B-17 — 23:54–23:57."
+        no_other: "Иных проходов жетона в этих окнах не зафиксировано."
+    unlock: orlov_access_log_delivered
+    reports:
+      k14_entry: "23:42-23:51"
+      b17_entry: "23:54-23:57"
+      no_other: true
+      k14_pass: "23:42-23:51"
+      b17_pass: "23:54-23:57"
+  orlev_radio_log:
+    tool: log
+    presentation:
+      title: "Технический журнал радиосети: рация Орлова"
+      description: "Вызов Оскара в 23:41 зафиксирован на рации, закреплённой за Орловым; регистрация рации на репитерах K-14 и зоны B-17 в 23:44–23:51 и 23:54–23:57. Журнал фиксирует устройство, а не личность говорящего."
+      findings:
+        call_2341: "Вызов Оскара в 23:41 зафиксирован на рации Орлова."
+        repeater_k14: "Регистрация на репитере K-14 — 23:44–23:51."
+        repeater_b17: "Регистрация на репитере зоны B-17 — 23:54–23:57."
+    unlock: orlov_radio_log_delivered
+    reports:
+      call_registered: "23:41"
+      call_2341: "23:41"
+      repeater_range: "K-14 / B-17"
+      repeater_k14: "23:44-23:51"
+      repeater_b17: "23:54-23:57"
+  orlev_token_radio_issue_log:
+    tool: log
+    presentation:
+      title: "Выписка о закреплении жетона и рации за Орловым"
+      description: "Жетон и рация с указанными номерами закреплены за Артёмом Орловым; заявлений об утрате или передаче нет."
+      findings:
+        token_number: "Жетон закреплён за Орловым."
+        radio_number: "Рация закреплена за Орловым."
+        no_loss_transfer: "Заявлений об утрате или передаче жетона и рации нет."
+    unlock: orlov_token_issue_delivered
+    reports:
+      token: "assigned-orlov"
+      radio: "assigned-orlov"
+      token_number: "assigned-orlov"
+      radio_number: "assigned-orlov"
+      no_loss_transfer: true
+  edward_inspection_notice:
+    tool: document
+    presentation:
+      title: "Уведомление Эдварда о проверке B-17"
+      description: "5 ноября в 23:28–23:30 Эдвард Кросс уведомил Артёма Орлова о проверке B-17 и докладе 6 ноября; уведомление прочитано в сессии Орлова до 23:35."
+      findings:
+        notification: "Уведомление прочитано в сессии Орлова до 23:35."
+        read_in_session: "Отметка о прочтении — в сессии Орлова."
+        date: "Уведомление отправлено 5 ноября в 23:28–23:30."
+    unlock: edward_inspection_notice_delivered
+    reports:
+      notification: true
+      read: true
+      read_in_session: orlov
+      date: "5 Nov 23:28-23:30"
+      when: "23:28-23:30"
+  orlev_duty_journal_audit:
+    tool: document
+    presentation:
+      title: "Аудит резервной копии журнала дежурного стола Орлова"
+      description: "Рапорт Орлова за 4 ноября («без происшествий») и аудит метаданных резервной копии: версия создана и изменена 23:59–00:16 5–6 ноября, часть записей отредактирована задним числом."
+      findings:
+        report_date: "Рапорт за 4 ноября — «без происшествий»."
+        metadata_modified: "Метаданные изменены 23:59–00:16 5–6 ноября."
+        edited_backwards: "Часть записей отредактирована задним числом."
+    unlock: orlov_journal_audit_delivered
+    reports:
+      report_date: "4 Nov"
+      report: "rapport 4 nov"
+      metadata_modified: "23:59-00:16"
+      modifications: "metadata 23:59-00:16"
+      edited_backwards: true
+  bw1_card:
+    tool: document
+    presentation:
+      title: Карточка артефакта BW-01 «Бузинная палочка»
+      description: Учётная карточка главного объекта расследования DH-01.
+      findings:
+        name: Идентификатор BW-01 — Бузинная палочка.
+        origin: После Второй магической войны возвращена Гарри Поттером в гробницу Альбуса Дамблдора; позднее похищена.
+        status: Текущий статус в карточке — похищена. Местонахождение в карточке не указано.
+    unlock: bw1_card_found
+    reports:
+      name: "Бузинная палочка"
+      origin: "returned to the tomb of Albus Dumbledore"
+      status: "stolen"
+  m12_transport:
+    tool: log
+    presentation:
+      title: Транспортные документы контейнера M-12
+      description: Транспортная опись и журнал перемещений контейнера M-12.
+      findings:
+        container: Контейнер хранения M-12.
+        moved_to: Контейнер перемещён в помещение B-17.
+        moved_at: Перемещение зарегистрировано 4 ноября в 20:16.
+        cargo: По транспортной описи в контейнере M-12 числится артефакт BW-01.
+        return_confirmed: "Подтверждения обратного перемещения контейнера M-12 нет."
+    unlock: m12_transport_found
+    reports:
+      container: m12
+      moved_to: b17
+      moved_at: "20:16"
+      cargo: bw1
+      return_confirmed: false
+  azkaban_record:
+    tool: document
+    presentation:
+      title: "Архивная справка: Люциус Малфой"
+      description: Архивная справка о прошлом Люциуса Малфоя, сотрудника РУБЕЖА.
+      findings:
+        ex_death_eater: В справке указано, что Люциус Малфой — бывший сторонник Волан-де-Морта.
+        azkaban_term: После Второй магической войны отбывал в Азкабане относительно непродолжительный срок.
+        provided_allies_info: В период заключения предоставил сведения о бывших союзниках, что повлияло на его дальнейшую судьбу.
+        later_recruitment: После освобождения жил тихо, избегая публичной магии и известности. Позднее привлечён к работе в РУБЕЖЕ (КРП) самой организацией, а не в результате сотрудничества с государством.
+    unlock: azkaban_found
+    reports:
+      ex_death_eater: true
+      azkaban_term: "short"
+      provided_allies_info: true
+      later_recruitment: "krp"
+  e7_issue_protocol:
+    tool: document
+    presentation:
+      title: Протокол выдачи E-07 из архива ПАЛИМПСЕСТ
+      description: Протокол выдачи артефакта E-07 «Зеркальный оттиск» из архива ПАЛИМПСЕСТ 4 ноября. Выдан Люциусу Малфою; отметка о возврате 5 ноября.
+      findings:
+        issued_to: Артефакт выдан сотруднику РУБЕЖА Люциусу Малфою.
+        issued_at: Выдача зарегистрирована 4 ноября в 19:00.
+        issued_by: Выдачу оформила архивист ПАЛИМПСЕСТ Вера Лебедева.
+        second_signature: "Вторая подпись ответственного хранителя отсутствует: выдача оформлена по одному запросу, под ответственность заявителя."
+        returned_at: Артефакт возвращён в архив 5 ноября в 09:15; при возврате в зажиме якоря обнаружена серебряная запонка.
+    unlock: e7_issue_found
+    reports:
+      issued_to: lucius
+      issued_at: "19:00"
+      issued_by: vera
+      second_signature: false
+      returned_at: "09:15"
+  e7_anchor_card:
+    tool: document
+    presentation:
+      title: "Карточка настройки E-07: якорь и предел действия"
+      description: "Техническая карточка архива ПАЛИМПСЕСТ о настройке E-07 «Зеркальный оттиск»: якорь, задержка запуска, предел действия и характерные искажения отражения."
+      findings:
+        method: "Отражение создаётся при активации артефакта в помещении с личным предметом-якорем: якорь закрепляется в зажиме. Допускается отложенный запуск до 45 минут; отражение проявляется рядом с артефактом."
+        window_limit: Максимальная длительность непрерывного отражения — 35 минут; затем артефакт отключается и не может быть активирован повторно без перезарядки.
+        anchor: "В зажиме якоря при возврате 5 ноября найдена серебряная запонка с гравировкой «M»; по служебной фотографии она принадлежит Люциусу Малфою."
+        defects: "Отражение зеркально переворачивает мелкие детали (перстень-печатка на другой руке, борт одежды), не имеет теплового следа и повторяет последнюю фразу; по краям записи заметна «зеркальная кромка»."
+    unlock: e7_anchor_found
+    reports:
+      method: delayed-anchor-reflection
+      window_limit: 35
+      anchor: cufflink-m-lucius
+      defects: mirror-ring-repeat
+  transport_order:
+    tool: document
+    presentation:
+      title: Распоряжение на перемещение контейнера M-12
+      description: Распоряжение РУБЕЖА о перемещении контейнера M-12 в помещение B-17, оформленное 4 ноября в 19:48 через терминал rub-archive-02.
+      findings:
+        order_source: Распоряжение создано с терминала rub-archive-02 (учётная запись группы архивных проверок РУБЕЖА).
+        order_time: Время оформления — 4 ноября, 19:48.
+        destination: Контейнер M-12 предписано переместить в помещение B-17 без согласования с КОНТУРОМ.
+        other_users: "В 19:48 через общую учётную запись rub-archive-02 оформлено распоряжение; личность исполнителя не установлена по материалам документа."
+        initiator: "Инициатор перемещения — РУБЕЖ; основание — «временная изоляция наиболее ценных объектов хранения»."
+    unlock: transport_order_found
+    reports:
+      order_source: rub-archive-02
+      order_time: "19:48"
+      destination: b17
+      other_users: not-established
+      initiator: rubezh
+  b17_seal_log:
+    tool: log
+    presentation:
+      title: Журнал пломбы контейнера M-12 и осмотра помещения B-17
+      description: Журнал электронной пломбы контейнера M-12 и протокол осмотра B-17. Вскрытие пломбы 4 ноября в 20:31; обнаружение пустого контейнера 6 ноября в 09:20.
+      findings:
+        seal_applied: Пломба на контейнере M-12 зафиксирована при доставке в B-17 4 ноября в 20:16.
+        seal_opened_at: "Электронная пломба вскрыта 4 ноября в 20:31 служебным кодом РУБЕЖА (override); кто именно вводил код, журнал не фиксирует."
+        found_state: "При осмотре 6 ноября в 09:20 контейнер M-12 обнаружен открытым и пустым; BW-01 внутри отсутствует. Последнее подтверждённое местонахождение BW-01 — контейнер M-12 в B-17 до 20:31 4 ноября."
+        seal_override: Код вскрытия относится к служебному контуру РУБЕЖА; заявка на техническое обслуживание пломбы в журнале отсутствует.
+    unlock: b17_seal_found
+    reports:
+      seal_applied: "20:16"
+      seal_opened_at: "20:31"
+      found_state: m12-open-empty
+      seal_override: rubezh
+  service_gate_log:
+    tool: log
+    presentation:
+      title: Журнал восточных служебных ворот
+      description: "Выписка из журнала восточных служебных ворот КРП за 4 ноября: выход сотрудника РУБЕЖА с длинным служебным кофром в 20:38 и период отключения камеры."
+      findings:
+        exit_event: "В 20:38 через восточные служебные ворота вышел сотрудник в плаще РУБЕЖА с длинным служебным кофром; досмотр не проводился."
+        badge: "В графе пропуска указано «служебный выход РУБЕЖ»; номер пропуска и личность не зафиксированы."
+        camera_gap: "Камера восточных ворот не работала с 20:15 до 21:05; заявка на технологический перерыв оформлена в 19:35 с терминала rub-archive-02 (РУБЕЖ)."
+        no_inspection: "Отметка «без досмотра» поставлена по служебному приоритету РУБЕЖА."
+    unlock: service_gate_found
+    reports:
+      exit_event: "20:38-rubezh-case"
+      badge: rubezh-service-no-id
+      camera_gap: "20:15-21:05"
+      no_inspection: true
+  thomas_shift_log:
+    tool: log
+    presentation:
+      title: Журнал дежурств поста охраны
+      description: "Выписка из журнала дежурств поста охраны РУБЕЖА за 4 ноября: отлучка Томаса Рена и посещение караульного помещения Люциусом Малфоем."
+      findings:
+        absence: "Томас Рен отсутствовал на северном посту c 18:50 по 19:35; в журнале отметка «отлучился по плохому самочувствию»."
+        pass_left: "По записи старшего смены, пропуск M-017 оставался в незапертом караульном помещении на столе; Томас должен был сдать его, но не сделал этого. Потеря замечена около 19:40."
+        lucius_visit: "В 18:57–19:02 караульное помещение посещал сотрудник РУБЕЖА Люциус Малфой под предлогом сверки графика постов; в это время в помещении никого не было. Не установлено, что визит Люциуса стал причиной пропажи пропуска."
+        canteen: "В 18:55–19:25 Томас находился в столовой для сотрудников; факт подтверждён чеком безналичной оплаты в 19:02."
+    unlock: thomas_shift_found
+    reports:
+      absence: "18:50-19:35"
+      pass_left: true
+      lucius_visit: "18:57-19:02"
+      canteen: "18:55-19:25"
+  thomas_lost_pass_report:
+    tool: document
+    presentation:
+      title: Объяснительная Томаса Рена об утере пропуска M-017
+      description: "Письменная объяснительная сотрудника-магла Томаса Рена от 6 ноября: признание, что пропуск M-017 был оставлен без присмотра, и сведения об алиби."
+      findings:
+        alibi: "Томас Рен указал, что с 18:55 до 19:25 находился в столовой; чек безналичной оплаты № 4417 подтверждает время 19:02."
+        receipt_time: "Время чека столовой — 4 ноября, 19:02."
+        admitted_loss: "Томас признаёт, что оставил пропуск M-017 на столе в караульном помещении, когда ушёл с поста из-за плохого самочувствия; обнаружил пропажу около 19:40."
+        fear: "Он не заявил об утере сразу, опасаясь увольнения после ранее вынесенного предупреждения; доступа к магическим артефактам и конфиденциальным материалам не имел."
+    unlock: thomas_pass_report_found
+    reports:
+      alibi: canteen-1902
+      receipt_time: "19:02"
+      admitted_loss: true
+      fear: dismissal
+  lucius_service_file:
+    tool: document
+    presentation:
+      title: Служебное дело Люциуса Малфоя
+      description: "Выписка из служебного дела сотрудника РУБЕЖА Люциуса Малфоя: доступы, сессии служебного терминала, карьерные отметки и заявки на технические перерывы."
+      findings:
+        terminal_session: "На терминале rub-archive-02 (общая учётная запись группы архивных проверок) 4 ноября с 19:42 до 20:45 зафиксирована активная сессия; журнал не атрибутирует её конкретному сотруднику."
+        terminal_match: "С терминала rub-archive-02 в 19:48 оформлено распоряжение на перемещение M-12; в 19:35 с этого же аккаунта оформлена заявка на отключение камеры восточных ворот. Исполнителя сессии нельзя атрибутировать Люциусу лично без дополнительного подтверждения; общая учётная запись имела нескольких пользователей."
+        career_context: "Служба в РУБЕЖЕ: неоднократно получал отказы в повышении; допуск к архивам ограничен; среди сотрудников сохраняется настороженное отношение к его прошлому."
+        camera_request: "Заявка на технологический перерыв камеры восточных ворот 20:15–21:05 оформлена с rub-archive-02 в 19:35; согласование КОНТУРА не запрашивалось. Атрибуция запроса Люциусу не подтверждена — общая учётная запись имела несколько пользователей."
+    unlock: lucius_file_found
+    reports:
+      terminal_session: lucius-1942-2045
+      terminal_match: true
+      career_context: passed-over-restricted
+      camera_request: "19:35-camera-gap"
+  rubezh_memo:
+    tool: document
+    presentation:
+      title: Служебная записка РУБЕЖА о помещении B-17
+      description: Докладная записка Люциуса Малфоя от 1 ноября о переводе наиболее ценных объектов хранения в помещение B-17 «для временной изоляции».
+      findings:
+        preparation: "Записка подготовлена Люциусом Малфоем 1 ноября; он предлагает перевести контейнеры с наиболее ценными объектами в B-17, ссылаясь на «временную изоляцию» и отсутствие постоянного поста."
+        author: "Автор записки — Люциус Малфой; подпись руководителя РУБЕЖА отсутствует, есть только резолюция «ознакомлен»."
+        b17_choice: "В записке B-17 охарактеризовано как «тихое помещение с ограниченным обзором»; отмечено, что журнал посещений там не ведётся."
+    unlock: rubezh_memo_found
+    reports:
+      preparation: b17-transfer-proposal
+      author: lucius
+      b17_choice: limited-observation
+  lucius_draft_letter:
+    tool: document
+    presentation:
+      title: Черновик личного письма Люциуса Малфоя
+      description: Черновик личного письма, обнаруженный в сохранённых файлах служебного терминала Люциуса Малфоя. Дата создания — 3 ноября.
+      findings:
+        motive: "В черновике Люциус пишет, что устал терпеть «чужую снисходительность» и хочет вернуть семье вес и влияние; он упоминает, что «палочка» должна принадлежать тому, кто способен ею распорядиться."
+        mirror_plan: "В письме есть фраза: «Зеркало прикроет меня в читальном зале, а контейнер уйдёт в B-17 без лишних вопросов»."
+        date: "Дата в файле — 3 ноября."
+        recipient: "Обращение личное, без указания полного имени адресата; подпись — «Л.»."
+    unlock: lucius_letter_found
+    reports:
+      motive: restore-standing-and-power
+      mirror_plan: true
+      date: "3 Nov"
+      recipient: personal
+  oscar_radio_log:
+    tool: log
+    presentation:
+      title: Журнал радиосвязи и обхода Оскара Харта
+      description: Выписка из журнала радиосвязи и обхода сотрудника РУБЕЖА Оскара Харта за вечер 5 ноября.
+      findings:
+        noise: "В 23:38 Оскар Харт доложил о шуме и признаках вскрытия в районе помещения B-17."
+        call_unanswered: "В 23:41 он вызвал дежурный стол РУБЕЖА; вызов остался без ответа."
+        final_entry: "В 23:47 Оскар сообщил, что дверь B-17 приоткрыта, и направился туда для проверки. Последняя запись — «ухожу в B-17»."
+        death_time: "Связь оборвалась в 23:55; в это же время зафиксирована смерть Оскара Харта."
+    unlock: oscar_radio_found
+    reports:
+      noise: "23:38"
+      call_unanswered: "23:41"
+      final_entry: "23:47-enters-b17"
+      death_time: "23:55"
+  death_scene_protocol:
+    tool: document
+    presentation:
+      title: Протокол осмотра места гибели Эдварда Кросса и Оскара Харта
+      description: "Протокол осмотра, составленный 6 ноября: обстоятельства обнаружения тел, состояние помещения B-17 и контейнера M-12."
+      findings:
+        edward_scene: "Тело Эдварда Кросса (K-041) обнаружено в его рабочем кабинете K-14; время смерти — 5 ноября, 23:50. Официальная причина — «Авада Кедавра»."
+        oscar_scene: "Тело Оскара Харта обнаружено в коридоре у B-17; время смерти — 5 ноября, 23:55. Официальная причина — «Авада Кедавра»."
+        scene_findings: "Дверь B-17 приоткрыта, пломба M-12 вскрыта служебным кодом РУБЕЖА; контейнер M-12 пуст, BW-01 внутри отсутствует."
+        killer_established: "Лицо, применившее заклинание, и связь гибели сотрудников с похищением BW-01 по материалам осмотра не установлены. Следов взлома двери B-17 нет."
+    unlock: death_scene_found
+    reports:
+      edward_scene: "23:50-ava-da-kedavra"
+      oscar_scene: "23:55-ava-da-kedavra"
+      scene_findings: m12-open-empty
+      killer_established: false
+  edward_work_notes:
+    tool: document
+    presentation:
+      title: Рабочие заметки Эдварда Кросса (K-041)
+      description: "Сохранённые рабочие заметки Эдварда Кросса, опубликованные в его архиве: наблюдения за 4–5 ноября, вопросы к перемещению M-12 и проверке E-07."
+      findings:
+        m12_concern: "4 ноября Эдвард отметил, что контейнер M-12 перемещают в B-17 без согласования КОНТУРА, и решил проверить помещение вечером 5 ноября."
+        double_note: "В заметках описаны странности «Люциуса» в читальном зале: перстень-печатка на другой руке, повтор одной фразы и отсутствие реакции на прямое обращение; Эдвард предположил отражение."
+        lucius_sighting: "Эдвард видел, как Люциус выходил из читального зала ПАЛИМПСЕСТ около 19:08 4 ноября, после чего направился в сторону служебных коридоров."
+        warning: "Запись от 5 ноября: «Если со мной что-то случится — файлы на моей странице. Проверить B-17 и журнал пломбы»."
+    unlock: edward_notes_found
+    reports:
+      m12_concern: true
+      double_note: mirror-defects
+      lucius_sighting: "19:08"
+      warning: published-files
+  nina_analysis:
+    tool: document
+    presentation:
+      title: "Аналитическая справка КОНТУРА: свойства E-07 и ошибки отражения"
+      description: Справка аналитика КОНТУРА Нины Ветровой, сопоставляющая наблюдение за 4 ноября с карточкой настройки E-07.
+      findings:
+        mechanism: "E-07 создаёт отражение рядом с артефактом и личным предметом-якорем; возможен отложенный запуск до 45 минут. Максимальная длительность — 35 минут."
+        defects: "Отражение зеркально переворачивает детали (перстень-печатка на другой руке, борт одежды), не имеет теплового следа, повторяет фразу и оставляет «зеркальную кромку» на записи."
+        window_match: "Интервал 19:50–20:25 полностью укладывается в предел 35 минут и соответствует отложенному запуску после выдачи E-07 в 19:00."
+        conclusion: "Наблюдение 19:50–20:25 фиксирует отражение, а не Люциуса Малфоя; физическое присутствие Люциуса в читальном зале в этот интервал исключено."
+    unlock: nina_analysis_found
+    reports:
+      mechanism: delayed-anchor-reflection
+      defects: mirror-ring-repeat
+      window_match: true
+      conclusion: reflection-not-lucius
+
+deductions:
+  e7_false_alibi:
+    conclude: {actor: lucius, alibi_valid: false}
+    prove:
+      any:
+        - [e7_archive_request.requested_by, e7_archive.returned_at, e7_observation.window_from, e7_observation.window_to, e7_observation.double]
+  thomas_pass_m017:
+    conclude: {pass: "M-017", owner: thomas, user: "unknown masked person"}
+    prove:
+      any:
+        - [access_log.pass, access_log.user, thomas_profile.pass, thomas_profile.access_level]
+  edward_died:
+    conclude: {victim: edward, cause: "ava-da-kedavra"}
+    prove:
+      any:
+        - [edward_killed_protocol.victim, edward_killed_protocol.cause]
+  oscar_died:
+    conclude: {victim: oscar, cause: "ava-da-kedavra"}
+    prove:
+      any:
+        - [oscar_killed_protocol.victim, oscar_killed_protocol.cause]
+  bw1_stolen:
+    conclude: {object: bw1, stolen: true}
+    prove:
+      any:
+        - [bw1_card.status]
+  location_b17:
+    conclude: {object: bw1, container: m12, place: b17, return_confirmed: false}
+    prove:
+      any:
+        - [m12_transport.container, m12_transport.moved_to, m12_transport.cargo, m12_transport.return_confirmed]
+  lucius_backstory:
+    conclude: {actor: lucius, ex_death_eater: true}
+    prove:
+      any:
+        - [azkaban_record.ex_death_eater, azkaban_record.azkaban_term, azkaban_record.provided_allies_info, azkaban_record.later_recruitment]
+  e7_method:
+    require: [e7_false_alibi]
+    conclude: {artifact: e07, method: "delayed-anchor-reflection", limit_minutes: 35, physical_presence: false}
+    prove:
+      any:
+        - [e7_anchor_card.method]
+  thomas_cleared:
+    require: [thomas_pass_m017]
+    conclude: {actor: thomas, absent_checkpoint: true, used_pass: false}
+    prove:
+      any:
+        - [thomas_shift_log.absence, thomas_lost_pass_report.alibi]
+  m12_moved_by_rubezh:
+    require: [location_b17]
+    conclude: {container: m12, ordered_by: rubezh, terminal: "rub-archive-02", personal_operator: "unestablished"}
+    prove:
+      any:
+        - [transport_order.order_source, lucius_service_file.terminal_session]
+  bw1_left_krp:
+    require: [bw1_stolen]
+    conclude: {object: bw1, last_confirmed: "b17-confirmed-4nov-20:31", control_confirmed: false, current_location: "unknown"}
+    prove:
+      any:
+        - [b17_seal_log.found_state]
+  lucius_motive:
+    conclude: {actor: lucius, motive: "restore-standing-and-power"}
+    prove:
+      any:
+        - [lucius_draft_letter.motive, rubezh_memo.preparation]
+        - [lucius_draft_letter.motive, lucius_service_file.career_context]
+        - [lucius_service_file.career_context, rubezh_memo.preparation]
+  deaths_unresolved:
+    require: [edward_died, oscar_died]
+    conclude: {incident: "deaths-k041-hart", killer: "unestablished", link_to_bw1: "unestablished"}
+    prove:
+      any:
+        - [death_scene_protocol.killer_established]
+  orlev_k14_act:
+    require: [edward_died]
+    conclude: {actor: orlov, act: avada-kedavra, place: k14, time: "23:50", weapon: "orlov-wand", theft: "unestablished"}
+    prove:
+      any:
+        - [k14_spell_trace.signature, k14_spell_trace.no_other_spells, orlev_wand_prior.owner, orlev_wand_prior.last_two_spells, orlev_wand_prior.signature_match, orlev_wand_prior.no_loss_transfer]
+  orlev_b17_act:
+    require: [oscar_died]
+    conclude: {actor: orlov, act: avada-kedavra, place: b17-corridor, time: "23:55", weapon: "orlov-wand", theft: "unestablished"}
+    prove:
+      any:
+        - [b17_spell_trace.signature, b17_spell_trace.no_other_spells, orlev_wand_prior.owner, orlev_wand_prior.last_two_spells, orlev_wand_prior.signature_match, orlev_wand_prior.no_loss_transfer, oscar_radio_audio.oscar_until, oscar_radio_audio.orlov_voice, oscar_radio_audio.spell_phrase, oscar_radio_audio.contains_spell]
+  orlev_culprit:
+    require: [orlev_k14_act, orlev_b17_act]
+    conclude: {actor: orlov, responsible_for: [edward, oscar], deaths_linked_to_bw1: "unestablished", theft: "unestablished", knowledge_of_thief: "unestablished"}
+    prove:
+      any:
+        - [orlev_k14_act, orlev_b17_act]
+
+flags: [thomas_accused, edward_accused, vera_accused, mira_accused, orlov_accused, orlov_resolved, nina_accused, lucius_concluded]
+
+affordances:
+  # -----------------------------------------------------------------------
+  # Архивные запросы куратору КОНТУРА (телефон)
+  # -----------------------------------------------------------------------
+  request_e7_archive:
+    label: Запросить карточку E-07 из архива
+    result: Запрос E-07 зарегистрирован; запрос и архивная карточка поступили в материалы дела.
+    surface: phone
+    initial: offered
+    action: {action: request, from: mira, topic: e7-archive}
+  request_access_log:
+    label: Запросить журнал доступа M-017
+    result: Журнал контрольного пункта по пропуску M-017 передан в материалы дела.
+    surface: phone
+    initial: offered
+    action: {action: request, from: mira, topic: access-log}
+  request_e7_issue:
+    label: Запросить протокол выдачи E-07
+    result: Протокол выдачи E-07 из архива ПАЛИМПСЕСТ поступил в материалы дела.
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: mira-e7-issue}
+  request_e7_anchor:
+    label: Запросить карточку настройки E-07
+    result: "Карточка настройки E-07 (якорь, отложенный запуск, предел 35 минут) поступила в материалы дела."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: e7-anchor}
+  request_transport_order:
+    label: Запросить распоряжение на перемещение M-12
+    result: Распоряжение на перемещение контейнера M-12 поступило в материалы дела.
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: mira-transport-order}
+  request_b17_seal:
+    label: Запросить журнал пломбы M-12 и осмотра B-17
+    result: Журнал пломбы контейнера M-12 и протокол осмотра B-17 поступили в материалы дела.
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: mira-b17-seal}
+  request_service_gate:
+    label: Запросить журнал восточных служебных ворот
+    result: Выписка из журнала восточных служебных ворот поступила в материалы дела.
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: mira-service-gate}
+  request_lucius_file:
+    label: Запросить служебное дело Люциуса Малфоя
+    result: Выписка из служебного дела Люциуса Малфоя поступила в материалы дела.
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: mira-lucius-file}
+  request_rubezh_memo:
+    label: Запросить служебную записку о помещении B-17
+    result: Служебная записка РУБЕЖА о помещении B-17 поступила в материалы дела.
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: mira-rubezh-memo}
+  request_oscar_radio:
+    label: Запросить журнал радиосвязи Оскара Харта
+    result: Журнал радиосвязи и обхода Оскара Харта поступил в материалы дела.
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: mira-oscar-radio}
+  request_death_scene:
+    label: Запросить протокол осмотра места гибели
+    result: Протокол осмотра места гибели Эдварда Кросса и Оскара Харта поступил в материалы дела.
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: mira-death-scene}
+  request_edward_notes:
+    label: Запросить рабочие заметки Эдварда Кросса
+    result: Рабочие заметки Эдварда Кросса (K-041) поступили в материалы дела.
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: edward-notes}
+  request_nina_analysis:
+    label: Запросить аналитическую справку по E-07
+    result: Аналитическая справка КОНТУРА о свойствах E-07 и ошибках отражения поступила в материалы дела.
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: mira-e7-analysis}
+  request_forensic_trace:
+    label: "Запросить магико-криминалистическую экспертизу следов в K-14 и коридоре у B-17"
+    result: "Экспертизы остаточного магического следа в K-14 и в коридоре у B-17 поступили в материалы дела."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: forensic-trace}
+  request_orlov_wand_check:
+    label: "Запросить проверку служебной палочки дежурного офицера Орлова"
+    result: "Результат проверки служебной палочки Артёма Орлова по процедуре Приори Инкантатем поступил в материалы дела."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: orlov-wand-check}
+  request_radio_audio:
+    label: "Запросить резервную аудиозапись канала радиосети за 5 ноября 23:47–23:55"
+    result: "Резервная аудиозапись открытого канала рации Оскара Харта поступила в материалы дела."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: radio-audio}
+  request_orlov_access_log:
+    label: "Запросить выписку контроллера проходов по жетону Орлова"
+    result: "Выписка контроллера проходов по жетону Артёма Орлова поступила в материалы дела."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: orlov-access-log}
+  request_orlov_radio_log:
+    label: "Запросить технический журнал радиосети по рации Орлова"
+    result: "Технический журнал радиосети по рации Артёма Орлова поступил в материалы дела."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: orlov-radio-log}
+  request_orlov_token_issue:
+    label: "Запросить выписку о закреплении жетона и рации за Орловым"
+    result: "Выписка о закреплении жетона и рации за Артёмом Орловым поступила в материалы дела."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: orlov-token-issue}
+  request_edward_inspection_notice:
+    label: "Запросить уведомление Эдварда о проверке B-17"
+    result: "Уведомление Эдварда Кросса о проверке B-17 и докладе 6 ноября поступило в материалы дела."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: edward-inspection-notice}
+  request_orlov_journal_audit:
+    label: "Запросить аудит резервной копии журнала дежурного стола Орлова"
+    result: "Аудит резервной копии журнала дежурного стола Артёма Орлова поступил в материалы дела."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: orlov-journal-audit}
+
+  # -----------------------------------------------------------------------
+  # Открытые источники (браузер)
+  # -----------------------------------------------------------------------
+  search_e7_observation:
+    label: Поиск по запросу «E-07 отражение»
+    result: "Найдена проверка наблюдения по E-07. В интервале 19:50–20:25 в ПАЛИМПСЕСТЕ находился временный двойник Люциуса Малфоя, созданный артефактом."
+    surface: web
+    initial: offered
+    action: {action: search, query: "E-07 отражение"}
+  search_deaths:
+    label: Поиск по запросу «Авада Кедавра»
+    result: "Найдены официальные протоколы о гибели Эдварда Кросса и Оскара Харта. Причиной смерти указано применение запрещённого заклинания «Авада Кедавра»."
+    surface: web
+    initial: withdrawn
+    action: {action: search, query: "Авада Кедавра"}
+  search_bw1:
+    label: Поиск по запросу «Бузинная палочка»
+    result: "Найдена учётная карточка артефакта BW-01 «Бузинная палочка». Статус — похищена."
+    surface: web
+    initial: withdrawn
+    action: {action: search, query: "Бузинная палочка"}
+  search_m12:
+    label: Поиск по запросу «транспорт M-12»
+    result: "Найдены транспортные документы контейнера M-12. По описи в нём числится BW-01; контейнер перемещён в помещение B-17 в 20:16, подтверждения обратного перемещения нет."
+    surface: web
+    initial: withdrawn
+    action: {action: search, query: "транспорт M-12"}
+  search_azkaban:
+    label: Поиск по запросу «Азкабан»
+    result: "Найдена архивная справка о Люциусе Малфое: бывший сторонник Волан-де-Морта, непродолжительный срок в Азкабане, сведения о бывших союзниках, позднее привлечён в РУБЕЖ самой организацией."
+    surface: web
+    initial: withdrawn
+    action: {action: search, query: "Азкабан"}
+  search_k041:
+    label: Поиск по запросу «K-041»
+    result: "Найдена личная страница Эдварда Кросса (K-041) и его рабочий архив. В архиве сохранены рабочие заметки о контейнере M-12, двойнике в читальном зале и проверке B-17."
+    surface: web
+    initial: withdrawn
+    action: {action: search, query: "K-041"}
+
+  # -----------------------------------------------------------------------
+  # Первичные и повторные опросы (телефон)
+  # -----------------------------------------------------------------------
+  ask_thomas_alibi:
+    label: "Томас, где вы были вечером 4 ноября?"
+    result: "Томас Рен: «Весь вечер 4 ноября я был на северном посту. Пропуск M-017 не терял и никому не передавал. Про человека в маске на контрольном пункте слышал, но это был не я»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: thomas, topic: alibi}
+  ask_thomas_shift:
+    label: "Томас, журнал поста показывает отлучку с 18:50 до 19:35. Что произошло?"
+    result: "Томас Рен: «Признаю, в 18:50 я ушёл с поста — стало плохо. Пропуск оставил на столе в караульном помещении, думал, вернусь быстро. В 19:10 я был в столовой, это подтвердит чек. Пропажу заметил около 19:40, но побоялся докладывать. Вот моя объяснительная»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: thomas, topic: shift}
+  ask_vera_issue:
+    label: "Вера, кто и как выдавал E-07 вечером 4 ноября?"
+    result: "Вера Лебедева: «E-07 выдавали по запросу РУБЕЖА. Заявитель — Люциус Малфой, выдача в 19:00. Вторую подпись я не оформила — он торопил, а я побоялась возразить. Протокол выдачи передаю в дело»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: vera, topic: e7-issue}
+  ask_vera_anchor:
+    label: "Вера, что показала проверка E-07 при возврате 5 ноября?"
+    result: "Вера Лебедева: «Когда 5 ноября Малфой вернул E-07, в зажиме якоря осталась серебряная запонка с гравировкой «M». Я приложила её к протоколу и описала искажения отражения — перстень на другой руке, повтор фразы. Карточка настройки передана в дело»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: vera, topic: anchor-check}
+  ask_orlov_patrol:
+    label: "Артём, что показала проверка помещений и постов?"
+    result: "Артём Орлов: «Утром 6 ноября при проверке B-17 нашли контейнер M-12 вскрытым и пустым. Пломбу открыли служебным кодом РУБЕЖА ещё 4 ноября в 20:31. Точное местонахождение BW-01 после этого не подтверждено. Журналы передаю по мере запроса»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: orlov, topic: patrol}
+  ask_orlov_guard_shift:
+    label: "Артём, кто был на посту охраны и в караульном помещении 4 ноября?"
+    result: "Артём Орлов: «По журналу поста Томас отсутствовал с 18:50 до 19:35. В 18:57–19:02 караульное помещение посещал Люциус Малфой — якобы сверить график. Журнал дежурств передаю в дело»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: orlov, topic: guard-shift}
+  ask_orlov_transport:
+    label: "Артём, кто санкционировал перемещение M-12 в B-17?"
+    result: "Артём Орлов: «Распоряжение на M-12 оформлено в 19:48 с терминала rub-archive-02 — это общая учётная запись группы архивных проверок РУБЕЖА, ею пользуются несколько сотрудников. В 19:42–20:45 на терминале была активная сессия, но журнал не показывает, кто именно за ним сидел. По моим наблюдениям, в тот вечер в крыле находился Люциус Малфой, однако распоряжение я приобщаю без утверждения, что его оформил именно он»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: orlov, topic: transport-order}
+  ask_orlov_b17:
+    label: "Артём, что зафиксировано в B-17 после вскрытия пломбы?"
+    result: "Артём Орлов: «Пломбу M-12 вскрыли 4 ноября в 20:31 служебным кодом РУБЕЖА. Утром 6 ноября контейнер был пуст. Последнее подтверждённое местонахождение BW-01 — M-12 в B-17 до 20:31; где палочка сейчас, неизвестно. Журнал пломбы и осмотра передаю»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: orlov, topic: b17-seal}
+  ask_orlov_gate:
+    label: "Артём, кто выходил через восточные ворота 4 ноября?"
+    result: "Артём Орлов: «В 20:38 через восточные ворота вышел сотрудник РУБЕЖА с длинным служебным кофром, без досмотра. Камера не работала с 20:15 до 21:05, заявку на перерыв оформили в 19:35 с того же терминала rub-archive-02. Журнал ворот приобщаю»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: orlov, topic: service-gate}
+  ask_orlov_lucius_file:
+    label: "Артём, что известно о служебных сессиях Люциуса Малфоя?"
+    result: "Артём Орлов: «В журнале rub-archive-02 зафиксирована активная сессия с 19:42 до 20:45, но это общая учётная запись, и журнал не атрибутирует её конкретному сотруднику. С этого терминала оформлены и перемещение M-12, и отключение камеры. В служебном деле Люциуса — отказы в повышении и ограничение архивного допуска. Выписку передаю»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: orlov, topic: lucius-file}
+  ask_orlov_memo:
+    label: "Артём, есть ли в РУБЕЖЕ документы о подготовке B-17?"
+    result: "Артём Орлов: «Есть докладная Малфоя от 1 ноября: он предлагал перевести самые ценные объекты в B-17 «для временной изоляции» и отмечал, что там не ведётся журнал посещений. Подписи руководителя нет, только резолюция «ознакомлен». Записку приобщаю»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: orlov, topic: rubezh-memo}
+  ask_orlov_draft:
+    label: "Артём, проверяли ли сохранённые файлы терминала Малфоя?"
+    result: "Артём Орлов: «В сохранённых файлах терминала Малфоя нашли черновик личного письма от 3 ноября. Он пишет о возвращении влияния семье и о том, что «зеркало прикроет» его в читальном зале, а контейнер уйдёт в B-17. Черновик передаю в дело»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: orlov, topic: draft-letter}
+  ask_orlov_oscar:
+    label: "Артём, что известно о последнем обходе Оскара Харта?"
+    result: "Артём Орлов: «В 23:38 Оскар доложил о шуме у B-17, в 23:41 вызвал дежурный стол РУБЕЖА — вызов остался без ответа, в 23:47 ушёл проверять приоткрытую дверь. Связь оборвалась в 23:55. Журнал радиосвязи передаю»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: orlov, topic: oscar-radio}
+  ask_orlov_absence:
+    label: "Артём, почему дежурный стол РУБЕЖА не ответил в 23:41?"
+    result: "Артём Орлов: «Признаю: в 23:35 я ушёл с дежурного стола, не передав смену, а в журнале отметил служебную надобность. Вызов Оскара в 23:41 остался без ответа из-за меня. В помещение B-17 я не заходил и к контейнеру M-12 отношения не имею. Готов понести ответственность»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: orlov, topic: absence}
+  ask_orlov_death_scene:
+    label: "Артём, передайте протокол осмотра места гибели и B-17"
+    result: "Артём Орлов: «Эдвард погиб в кабинете K-14 в 23:50, Оскар — в коридоре у B-17 в 23:55. Официальная причина обеих смертей — «Авада Кедавра». Дверь B-17 была приоткрыта, M-12 пуст. Кто применил заклинание, не установлено. Протокол осмотра передаю»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: orlov, topic: death-scene}
+  ask_nina_edward:
+    label: "Нина, когда вы последний раз видели Эдварда и о чём он говорил?"
+    result: "Нина Ветрова: «Эдвард в последние дни был встревожен. 4 ноября он говорил о странном двойнике в читальном зале и о контейнере M-12. Я отмахнулась — теперь жалею. Его рабочие заметки сохранились, передаю их в дело»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: nina, topic: edward}
+  ask_nina_e7:
+    label: "Нина, что вы можете сказать о механизме E-07?"
+    result: "Нина Ветрова: «E-07 создаёт отражение рядом с якорем — личной вещью — и допускает отложенный запуск до 45 минут. Держится отражение не дольше 35 минут. На записи заметны зеркальные ошибки: печатка на другой руке, повтор фразы. Интервал 19:50–20:25 — это отражение, не сам Малфой. Справку передаю»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: nina, topic: e7-analysis}
+  ask_nina_corridor:
+    label: "Нина, вы видели кого-нибудь у восточного служебного коридора 4 ноября?"
+    result: "Нина Ветрова: «Я не хотела говорить… Около 20:35 4 ноября я видела Люциуса Малфоя в восточном служебном коридоре. Он нёс длинный чёрный кофр. Я побоялась сообщить — он из РУБЕЖА, а я уже отмахнулась от предупреждений Эдварда»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: nina, topic: corridor}
+  ask_lucius_evening:
+    label: "Люциус, где вы были вечером 4 ноября?"
+    result: "Люциус Малфой: «Вечером 4 ноября я работал с E-07 в читальном зале ПАЛИМПСЕСТА примерно с 19:50 до 20:25. Затем вернулся в крыло РУБЕЖА. К помещению B-17 и контейнеру M-12 отношения не имею»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: lucius, topic: evening}
+
+  # -----------------------------------------------------------------------
+  # Предъявление доказательств (телефон; доступно после изучения документа)
+  # -----------------------------------------------------------------------
+  present_e7_request_vera:
+    label: "Предъявить Вере запрос на E-07"
+    result: "Вера Лебедева, изучив запрос: «Да, запрос оформлен в 18:40, а выдала я E-07 в 19:00. Второй подписи нет — Малфой торопил и ссылался на срочную сверку. Я понимаю, что нарушила регламент. Протокол выдачи приобщаю»."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: vera, evidence: e7_archive_request}
+  present_access_log_thomas:
+    label: "Предъявить Томасу журнал доступа M-017"
+    result: "Томас Рен, увидев журнал: «В 19:10 я был в столовой, а пропуск остался в караульном помещении. Я не надевал маску и не проходил контрольный пункт. Вот письменная объяснительная — я не заявил сразу, потому что боялся увольнения»."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: thomas, evidence: access_log}
+  present_e7_observation_nina:
+    label: "Предъявить Нине проверку наблюдения по E-07"
+    result: "Нина Ветрова, изучив проверку наблюдения: «Здесь всё сходится: отложенный запуск после выдачи в 19:00, предел 35 минут, зеркальные ошибки. В 19:50–20:25 в читальном зале был двойник. Я подготовила аналитическую справку и передаю её в дело»."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: nina, evidence: e7_observation}
+  present_e7_observation_lucius:
+    label: "Предъявить Люциусу проверку наблюдения по E-07"
+    result: "Люциус Малфой, увидев проверку: «Хорошо. В читальном зале я действительно оставался не до 20:25 — я ушёл около 19:08, артефакт оставил для сверки. Вероятно, имел место сбой или чужое отражение. В 19:50–20:25 меня там не было; я находился в крыле РУБЕЖА и к B-17 не подходил»."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: lucius, evidence: e7_observation}
+  present_transport_order_lucius:
+    label: "Предъявить Люциусу распоряжение на перемещение M-12"
+    result: "Люциус Малфой, увидев распоряжение: «Учётная запись rub-archive-02 общая. Я не обязан отвечать за каждое действие, совершённое с неё. Кто оформлял перемещение — разбирайтесь. К B-17 я не ходил»."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: lucius, evidence: transport_order}
+  present_draft_letter_lucius:
+    label: "Предъявить Люциусу черновик его письма"
+    result: "Люциус Малфой, увидев черновик: «Это личное письмо, оно не относится к делу. Слова о зеркале и B-17 вырваны из контекста. Я не признаю себя похитителем и больше отвечать не буду»."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: lucius, evidence: lucius_draft_letter}
+
+  # -----------------------------------------------------------------------
+  # Выводы (блокнот дела)
+  # -----------------------------------------------------------------------
+  deduce_e7_false_alibi:
+    label: Проверить алиби Люциуса Малфоя по E-07
+    result: Алиби Люциуса Малфоя ложно — в интервале 19:50–20:25 в ПАЛИМПСЕСТЕ находился временный двойник, созданный E-07.
+    surface: casebook
+    initial: withdrawn
+    deduction: e7_false_alibi
+  deduce_e7_method:
+    label: Установить способ создания ложного присутствия через E-07
+    result: "E-07 с отложенным запуском (до 45 минут) и якорем-запонкой создал отражение Люциуса в читальном зале на 35 минут; физически Люциуса там не было."
+    surface: casebook
+    initial: withdrawn
+    deduction: e7_method
+  deduce_thomas_pass_m017:
+    label: Проверить принадлежность и использование пропуска M-017
+    result: Пропуск M-017 принадлежит сотруднику-маглу Томасу Рену; журнал фиксирует только номер пропуска и не доказывает, что его предъявил сам Томас.
+    surface: casebook
+    initial: withdrawn
+    deduction: thomas_pass_m017
+  deduce_thomas_cleared:
+    label: Проверить, проходил ли Томас Рен контрольный пункт по M-017
+    result: "Томас Рен отсутствовал на посту 4 ноября в 18:50–19:35 и не проходил контрольный пункт в 19:10: в это время он был в столовой (чек 19:02), а пропуск M-017 остался в караульном помещении. Вывод подтверждает только отсутствие Томаса на контрольном пункте и не исключает нарушения регламента с его стороны и не определяет, кем использован пропуск."
+    surface: casebook
+    initial: withdrawn
+    deduction: thomas_cleared
+  deduce_edward_died:
+    label: Проверить гибель Эдварда Кросса
+    result: Гибель Эдварда Кросса (K-041) подтверждена официальным протоколом; причиной указано применение «Авада Кедавра».
+    surface: casebook
+    initial: withdrawn
+    deduction: edward_died
+  deduce_oscar_died:
+    label: Проверить гибель Оскара Харта
+    result: Гибель Оскара Харта подтверждена официальным протоколом; причиной указано применение «Авада Кедавра».
+    surface: casebook
+    initial: withdrawn
+    deduction: oscar_died
+  deduce_bw1_stolen:
+    label: Проверить статус Бузинной палочки
+    result: Бузинная палочка (BW-01) зарегистрирована как похищенная.
+    surface: casebook
+    initial: withdrawn
+    deduction: bw1_stolen
+  deduce_location_b17:
+    label: Проверить перемещение контейнера M-12 в B-17
+    result: "По транспортной описи в контейнере M-12 числится BW-01; контейнер перемещён в помещение B-17 в 20:16, подтверждения обратного перемещения нет. Это последний подтверждённый маршрут контейнера, а не подтверждение текущего местонахождения палочки."
+    surface: casebook
+    initial: withdrawn
+    deduction: location_b17
+  deduce_m12_moved_by_rubezh:
+    label: Установить, откуда оформлено перемещение M-12
+    result: "Распоряжение на перемещение M-12 в 19:48 оформлено с терминала rub-archive-02 — общей учётной записи группы архивных проверок РУБЕЖА; в 19:42–20:45 на ней зафиксирована активная сессия. Установлено, что распоряжение оформлено через общую учётную запись РУБЕЖА, но конкретный оператор терминала по документам не идентифицирован."
+    surface: casebook
+    initial: withdrawn
+    deduction: m12_moved_by_rubezh
+  deduce_bw1_left_krp:
+    label: Установить судьбу BW-01 после вскрытия пломбы M-12
+    result: "Пломба M-12 вскрыта служебным кодом РУБЕЖА в 20:31 4 ноября; при осмотре 6 ноября в 09:20 контейнер обнаружен открытым и пустым, BW-01 внутри отсутствует. Последнее подтверждённое местонахождение BW-01 — контейнер M-12 в B-17 до 20:31; после этого его нахождение под контролем КРП не подтверждено, текущее местонахождение неизвестно. В 20:38 сотрудник РУБЕЖА с длинным кофром вышел через восточные ворота без досмотра; личность и содержимое кофра не зафиксированы."
+    surface: casebook
+    initial: withdrawn
+    deduction: bw1_left_krp
+  deduce_lucius_backstory:
+    label: Проверить прошлое Люциуса Малфоя
+    result: Люциус Малфой — бывший сторонник Волан-де-Морта, отбывал непродолжительный срок в Азкабане, предоставил сведения о бывших союзниках и позднее был привлечён в РУБЕЖ самой организацией.
+    surface: casebook
+    initial: withdrawn
+    deduction: lucius_backstory
+  deduce_lucius_motive:
+    label: Установить мотив Люциуса Малфоя
+    result: "Люциус Малфой действовал из стремления вернуть семье вес и влияние; он заранее предлагал перевести ценности в B-17 и писал о «зеркале» и контейнере."
+    surface: casebook
+    initial: withdrawn
+    deduction: lucius_motive
+  deduce_deaths_unresolved:
+    label: Проверить обстоятельства гибели Эдварда Кросса и Оскара Харта
+    result: "Официальная причина обеих смертей — «Авада Кедавра». Оскар в 23:47 ушёл проверять приоткрытую дверь B-17; в B-17 обнаружен пустой M-12. Лицо, применившее заклинание, и связь гибели с похищением не установлены."
+    surface: casebook
+    initial: withdrawn
+    deduction: deaths_unresolved
+  deduce_orlev_k14_act:
+    label: "Установить применение «Авада Кедавра» в K-14"
+    result: "Артём Орлов применил «Авада Кедавра» в K-14 5 ноября в 23:50; сигнатура служебной палочки Орлова W-1 совпадает с сигнатурой следа в K-14. Связь с похищением BW-01 не установлена."
+    surface: casebook
+    initial: withdrawn
+    deduction: orlev_k14_act
+  deduce_orlev_b17_act:
+    label: "Установить применение «Авада Кедавра» в коридоре у B-17"
+    result: "Артём Орлов применил «Авада Кедавра» в коридоре у B-17 5 ноября в 23:55; совпадают сигнатура W-1, данные служебной палочки и аудиозапись открытого канала. Связь с похищением BW-01 не установлена."
+    surface: casebook
+    initial: withdrawn
+    deduction: orlev_b17_act
+  deduce_orlev_culprit:
+    label: "Установить ответственность Орлова за обе смерти"
+    result: "Артём Орлов несёт ответственность за применение «Авада Кедавра» к Эдварду Кроссу и Оскару Харту. Связь этих смертей с похищением BW-01, участие Орлова в похищении и его осведомлённость о личности похитителя не установлены."
+    surface: casebook
+    initial: withdrawn
+    deduction: orlev_culprit
+
+  # -----------------------------------------------------------------------
+  # Итоговые выводы
+  # -----------------------------------------------------------------------
+  # -----------------------------------------------------------------------
+  # Расширенная система опросов, повторных вопросов и предъявления доказательств
+  # -----------------------------------------------------------------------
+  ask_mira_handover:
+    label: "Мира, что вам известно о событиях 4–5 ноября?"
+    result: "Мира Соколова: «Официально материалы DH-01 поступили 6 ноября. Но 5 ноября около 17:30 мне пришло анонимное сообщение: «В B-17 стоит M-12. Проверьте пломбу до утра». Я посчитала это чужой шуткой и не подняла тревогу. Только утром 6 ноября, после гибели Эдварда и Оскара, поняла, что это было предупреждение. Я не знаю, кто его отправил, и не могу доказать, что оно связано с кражей»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: mira-handover}
+  ask_mira_tip:
+    label: "Мира, покажите исходное сообщение"
+    result: "Мира Соколова: «Сообщение пришло с анонимного терминала внутренней сети в 17:30 5 ноября. В нём только две фразы: «В B-17 стоит M-12. Проверьте пломбу до утра». Я не передала его в РУБЕЖ, потому что не доверяла их дежурной смене. Это моя ошибка»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: mira-tip}
+  request_mira_thomas_shift:
+    label: "Запросить у Миры журнал дежурств поста охраны"
+    result: "Журнал дежурств поста охраны за 4 ноября поступил в материалы дела. В нём зафиксированы отлучка Томаса Рена, оставленный пропуск M-017 и посещение караульного помещения Люциусом Малфоем."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: mira-guard-shift}
+  request_mira_thomas_report:
+    label: "Запросить у Миры объяснительную Томаса Рена"
+    result: "Объяснительная Томаса Рена поступила в материалы дела. Он подтверждает, что оставил M-017 на столе, и ссылается на чек столовой."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: mira-thomas-report}
+  request_mira_draft_letter:
+    label: "Запросить у Миры черновик письма Малфоя"
+    result: "Черновик личного письма Люциуса Малфоя от 3 ноября поступил в материалы дела."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: mira-draft-letter}
+  ask_mira_orlov:
+    label: "Мира, что известно о дежурстве Артёма Орлова?"
+    result: "Мира Соколова: «Орлов признался, что в 23:35 ушёл с дежурного стола, не передав смену, и не ответил на вызов Оскара в 23:41. Он не отрицает вину за оставление поста, но утверждает, что в помещение B-17 не заходил. Проверьте его показания и журнал радиосвязи»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: mira-orlov}
+  ask_mira_vera:
+    label: "Мира, что известно о Вере Лебедевой?"
+    result: "Мира Соколова: «Вера — опытный архивист, но в тот вечер осталась одна. Она не говорила мне о давлении Малфоя. Если E-07 выдан без второй подписи, это серьёзное нарушение, но сама по себе выдача не доказывает кражу. Поговорите с ней о давлении и о запонке»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: mira-vera}
+  ask_mira_nina:
+    label: "Мира, что известно о Нине Ветровой?"
+    result: "Мира Соколова: «Нина работала в КОНТУРЕ в вечернюю смену 4 ноября. Эдвард ей доверял. После его гибели она замкнулась. Я знаю, что она видела что-то у восточного коридора, но боится говорить. Попробуйте вызвать её на разговор о том, что она видела»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: mira-nina}
+  ask_mira_thomas:
+    label: "Мира, вы проверяли Томаса Рена?"
+    result: "Мира Соколова: «Томас — магл, охрана. В октябре ему уже объявляли предупреждение за оставление поста. К артефактам и конфиденциальным материалам он не допущен. Он мог взять деньги, чтобы пропустить кого-то, но сам воспользоваться E-07 или вскрыть пломбу РУБЕЖА не мог. Проверьте его объяснительную и журнал поста»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, from: mira, topic: mira-thomas}
+
+  ask_vera_pressure:
+    label: "Вера, на вас давили при выдаче E-07?"
+    result: "Вера Лебедева: «Да. Малфой пришёл в 18:55, торопил и сказал, что о любой задержке узнает руководство РУБЕЖА. Я была одна на смене и побоялась, что меня уволят. Я выдала E-07 по одному запросу, без второй подписи. Я не знала, что он задумал; думала, ему нужна сверка описания»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: vera, topic: pressure}
+  ask_vera_other_visitors:
+    label: "Вера, кто ещё был в архиве вечером 4 ноября?"
+    result: "Вера Лебедева: «После 18:40 в читальный зал приходил только Малфой. Около 19:05 заходил Эдвард Кросс, спросил, кому выдан E-07, и сразу ушёл в сторону служебных коридоров. Нина Ветрова была в крыле КОНТУРА, в архив не заходила. Больше в читальном зале никого не было»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: vera, topic: visitors}
+  ask_vera_return:
+    label: "Вера, что произошло при возврате E-07 5 ноября?"
+    result: "Вера Лебедева: «Малфой вернул E-07 в 09:15. Он был спокоен и сказал, что «артефакт не подвёл». Когда я открыла зажим, там лежала серебряная запонка с гравировкой «M». Я сразу не поняла, чья она, а он назвал это случайностью. Запонку я опечатала и приложила к протоколу»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: vera, topic: return}
+  ask_vera_anchor_who:
+    label: "Вера, кому принадлежит запонка из зажима?"
+    result: "Вера Лебедева: «Я сверила её со служебной фотографией: это запонка Люциуса Малфоя, он носил такие постоянно. После возврата E-07 я проверила зажим: больше ничего не осталось. Артефакт был заряжен на одно отражение, повторно без перезарядки его не запустить»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: vera, topic: anchor-who}
+  present_anchor_vera:
+    label: "Предъявить Вере карточку настройки E-07"
+    result: "Вера Лебедева подтверждает: отложенный запуск до 45 минут и якорь-запонка позволяют включить отражение заранее и уйти. Если Малфой покинул читальный зал около 19:08, отражение могло проявиться в 19:50 и держаться до 20:25. Она признаёт, что не проверила зажим при выдаче."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: vera, evidence: e7_anchor_card}
+  present_issue_vera:
+    label: "Предъявить Вере протокол выдачи E-07"
+    result: "Вера Лебедева подтверждает свою подпись и отсутствие второй подписи. Она настаивает, что не знала о планах Малфоя и не участвовала в перемещении M-12; просит учесть, что сразу описала запонку при возврате."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: vera, evidence: e7_issue_protocol}
+
+  ask_thomas_prior:
+    label: "Томас, за что вам объявляли предупреждение?"
+    result: "Томас Рен: «В октябре я отошёл с поста на двадцать минут — помогал напарнику с погрузкой. Мне вынесли предупреждение и сказали, что следующее нарушение — увольнение. Поэтому я побоялся сразу доложить о пропаже пропуска. Но в кражу я не лезу: магия не моя, и допуска к артефактам у меня нет»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: thomas, topic: prior}
+  ask_thomas_lucius:
+    label: "Томас, что вы можете сказать о Люциусе Малфое?"
+    result: "Томас Рен: «Он мне сразу не понравился. 4 ноября около 18:45 он проходил мимо северного поста, спросил, кто дежурит и заперто ли караульное помещение. Я ответил, что скоро уйду на обед. Через несколько минут меня замутило, и я ушёл. Ещё раньше я видел, как он без сопровождения КОНТУРА входил в архивное крыло. Я не жаловался: кто поверит маслу против РУБЕЖА?»"
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: thomas, topic: about-lucius}
+  ask_thomas_pass_where:
+    label: "Томас, где именно лежал пропуск M-017?"
+    result: "Томас Рен: «На столе в караульном помещении, у журнала. Дверь я не запер — думал, вернусь через десять минут. Вернулся в 19:35, пропуска на месте не было. Я обыскал помещение, но не нашёл. В журнале посещений была запись, что заходил сотрудник РУБЕЖА для сверки графика»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: thomas, topic: pass-where}
+  ask_thomas_why_silent:
+    label: "Почему вы сразу не заявили об утере?"
+    result: "Томас Рен: «Испугался увольнения. Думал, кто-то взял по ошибке и вернёт. Когда услышал про человека в маске на контрольном пункте в 19:10, понял, что это связано с моим пропуском, и ночью написал объяснительную. Я не говорил сразу, потому что знал: меня первого и сделают виноватым»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: thomas, topic: why-silent}
+  ask_thomas_about_edward:
+    label: "Томас, вы знали Эдварда Кросса?"
+    result: "Томас Рен: «Да, он относился к охране по-человечески. 5 ноября он спрашивал меня, кто мог заходить в B-17 и не терял ли я пропуск. Я тогда соврал, что не терял. Он попросил быть внимательнее и сказал, что проверит B-17 вечером. Если бы я сказал ему правду сразу, может, всё было бы иначе»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: thomas, topic: about-edward}
+  present_thomas_shift:
+    label: "Предъявить Томасу журнал дежурств"
+    result: "Томас Рен подтверждает: он отсутствовал с 18:50 до 19:35, а в 18:57–19:02 в караульном помещении был Люциус Малфой. Томас настаивает, что не передавал пропуск и не был на контрольном пункте в 19:10."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: thomas, evidence: thomas_shift_log}
+  present_thomas_report:
+    label: "Предъявить Томасу его объяснительную"
+    result: "Томас Рен подтверждает написанное и добавляет: он сказал старшему смены о пропаже около 19:40, но Артём Орлов велел ему сначала поискать и не поднимать шум. Только 6 ноября, после вопросов, он написал объяснительную."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: thomas, evidence: thomas_lost_pass_report}
+
+  ask_orlov_camera:
+    label: "Артём, кто мог оформить отключение камеры?"
+    result: "Артём Орлов: «Заявка на технологический перерыв камеры восточных ворот пришла с rub-archive-02 — общей учётной записи группы архивных проверок РУБЕЖА. Я видел уведомление в 19:35, но не проверял, кто именно сидит за терминалом: подумал, плановая сверка. Печать «согласовано» поставил автоматически. КОНТУР об этом не уведомляли»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: orlov, topic: camera}
+  ask_orlov_override:
+    label: "Артём, кто мог вскрыть пломбу кодом РУБЕЖА?"
+    result: "Артём Орлов: «Код вскрытия пломбы — служебный, не персональный. Он есть у сотрудников РУБЕЖА с допуском к контуру хранения, в том числе у Малфоя. Журнал не фиксирует, кто вводил код. Я сам пломбу не вскрывал и в B-17 после 20:16 не заходил. Но и подтвердить, что там был именно Малфой, по журналу нельзя»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: orlov, topic: override}
+  ask_orlov_rubezh_access:
+    label: "Артём, у кого в РУБЕЖЕ был доступ к B-17 и терминалу?"
+    result: "Артём Орлов: «По моим наблюдениям, в вечернюю смену 4 ноября в крыле РУБЕЖА находился Малфой, но ручаться за весь вечер не могу. Доступ к rub-archive-02 имеет группа сотрудников, и часть из них в тот вечер была вне здания — это подтверждают табели и пропуска. У Малфоя был доступ к терминалу и служебным коридорам, его собственный архивный допуск ограничен, поэтому он тоже пользовался общей учётной записью»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: orlov, topic: rubezh-access}
+  ask_orlov_thomas_report:
+    label: "Артём, почему вы не передали доклад Томаса об утере?"
+    result: "Артём Орлов: «Признаю: Томас сказал мне о пропаже пропуска около 19:45. Я велел ему поискать и не поднимать шум до утра — боялся, что мне припомнят оставление поста без внимания. Утром начался пожар с гибелью людей, и я уже не мог это скрыть. Я не приказывал ему молчать о краже, но виноват в том, что доклад не пошёл сразу»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: orlov, topic: thomas-report}
+  ask_orlov_lucius_behavior:
+    label: "Артём, как вёл себя Люциус 4–5 ноября?"
+    result: "Артём Орлов: «4 ноября он задержался допоздна и был необычно спокоен. 5 ноября вернул E-07 и пошутил, что «в архивах пора навести порядок». Ещё он предлагал подменить меня на вечернем обходе 5 ноября, но я отказался. Он знал, что я иногда отлучаюсь с дежурного стола»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: orlov, topic: lucius-behavior}
+  present_service_file_orlov:
+    label: "Предъявить Орлову выписку из служебного дела"
+    result: "Артём Орлов подтверждает, что в журнале rub-archive-02 есть активная сессия 19:42–20:45, но настаивает: учётная запись общая, и кто сидел за терминалом, ему неизвестно. Он добавляет: около 20:25–20:30 видел, как Малфой шёл из крыла РУБЕЖА в сторону восточного служебного коридора с длинным чёрным кофром. Тогда Орлов не придал этому значения."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: orlov, evidence: lucius_service_file}
+  present_seal_orlov:
+    label: "Предъявить Орлову журнал пломбы M-12"
+    result: "Артём Орлов подтверждает: код вскрытия относится к контуру РУБЕЖА, заявки на обслуживание не было. Он не проверял B-17 после 20:31 и не может сказать, кто вскрывал контейнер. Он признаёт, что служебный код знали несколько сотрудников РУБЕЖА, включая Малфоя."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: orlov, evidence: b17_seal_log}
+  present_oscar_radio_orlov:
+    label: "Предъявить Орлову журнал радиосвязи Оскара"
+    result: "Артём Орлов признаёт: в 23:35 он ушёл с дежурного стола, не передав смену, поэтому вызов Оскара в 23:41 остался без ответа. Он вернулся около 23:58 и увидел тело Оскара. Он настаивает, что не заходил в B-17 и не видел нападавшего."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: orlov, evidence: oscar_radio_log}
+  present_gate_orlov:
+    label: "Предъявить Орлову журнал восточных ворот"
+    result: "Артём Орлов подтверждает: в 20:38 через восточные ворота вышел сотрудник РУБЕЖА с длинным кофром без досмотра. Он не может назвать его по журналу и говорит, что видел в крыле РУБЕЖА в тот вечер Малфоя, но не следил за всеми сотрудниками. Заявку на отключение камеры Орлов не согласовывал лично, но система приняла её по его бездействию."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: orlov, evidence: service_gate_log}
+
+  ask_nina_why_silent:
+    label: "Нина, почему вы сразу не сообщили о человеке с кофром?"
+    result: "Нина Ветрова: «Я испугалась. Малфой из РУБЕЖА, а я уже отмахнулась от предупреждений Эдварда. Я не была уверена, что он несёт что-то запрещённое: длинный служебный кофр — обычная вещь в КРП. Но когда утром узнала о смерти Эдварда и Оскара, поняла, что должна была сказать»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: nina, topic: why-silent}
+  ask_nina_description:
+    label: "Нина, опишите точнее, что и когда вы видели"
+    result: "Нина Ветрова: «Около 20:33–20:35 4 ноября в восточном служебном коридоре, недалеко от архивного крыла. Люциус Малфой шёл быстро в сторону восточных ворот, в плаще РУБЕЖА, с длинным чёрным кофром. Он на секунду обернулся — я видела его лицо. Печатка была на правой руке, как он обычно носит. В руках у него не было ничего другого»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: nina, topic: description}
+  ask_nina_edward_warning:
+    label: "Нина, о чём именно предупреждал Эдвард?"
+    result: "Нина Ветрова: «5 ноября он сказал, что 4 ноября около 19:08 видел, как Малфой выходил из читального зала, а потом в зале появился «неправильный Малфой» — с печаткой не на той руке и повторяющий одну фразу. Эдвард просил проверить журнал пломбы M-12 утром. Я сказала, что без доказательств поднимать шум нельзя. Он ответил, что файлы уже сохранил»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: nina, topic: edward-warning}
+  ask_nina_archive_shift:
+    label: "Нина, вы были в архиве вечером 4 ноября?"
+    result: "Нина Ветрова: «Нет, я работала в крыле КОНТУРА до 21:00. Около 19:05 видела, как Эдвард шёл в сторону архива. В читальный зал я не заходила, поэтому сама отражение не видела. Зато около 20:35 видела Малфоя с кофром в восточном коридоре»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: nina, topic: archive-shift}
+  present_nina_anchor:
+    label: "Предъявить Нине карточку настройки E-07"
+    result: "Нина Ветрова сверяет карточку с наблюдением: отложенный запуск до 45 минут, длительность 35 минут, якорь-запонка. Она подтверждает: отражение не могло само открывать двери или брать предметы, а лишь повторяло последнюю фразу и зеркально искажало детали. Значит, в читальном зале был двойник, а реальный Малфой мог быть в другом месте. Она оформляет аналитическую справку."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: nina, evidence: e7_anchor_card}
+  present_nina_notes:
+    label: "Предъявить Нине рабочие заметки Эдварда"
+    result: "Нина Ветрова подтверждает, что записи ведёт Эдвард, и вспоминает его рассказ о двойнике. Она просит проверить карточку настройки E-07 и готова помочь с анализом. Обещает больше не отмахиваться от его слов."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: nina, evidence: edward_work_notes}
+
+  ask_lucius_e7_why:
+    label: "Люциус, зачем вам понадобился E-07?"
+    result: "Люциус Малфой: «Я готовил справку для РУБЕЖА о старых артефактах и хотел сверить описание с архивной карточкой. В 19:00 получил E-07, работал с ним в читальном зале примерно до 20:25, потом вернулся в крыло РУБЕЖА. Ничего противоправного»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: lucius, topic: e7-why}
+  ask_lucius_where_after:
+    label: "Люциус, что вы делали после 20:25?"
+    result: "Люциус Малфой: «Вернулся в крыло РУБЕЖА, разбирал бумаги. Около 20:50 ушёл через главный выход. Свидетелей нет — в крыле уже никого не было. К B-17 и восточным воротам я не подходил»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: lucius, topic: after}
+  ask_lucius_m12:
+    label: "Люциус, что вам известно о перемещении M-12?"
+    result: "Люциус Малфой: «Слышал, что РУБЕЖ решил временно изолировать ценные объекты в B-17. Я не оформлял перемещение и не отвечаю за общую учётную запись rub-archive-02. Мало ли кто мог ей воспользоваться»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: lucius, topic: m12}
+  ask_lucius_cufflink:
+    label: "Люциус, вы теряли запонку с гравировкой «M»?"
+    result: "Люциус Малфой: «Да, одну запонку я потерял ещё 3 ноября, возможно, в архивном крыле. Она могла попасть куда угодно. Я не оставлял её в E-07 намеренно и не понимаю, как она оказалась в зажиме»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: lucius, topic: cufflink}
+  ask_lucius_vera:
+    label: "Люциус, Вера Лебедева говорит, что вы её торопили"
+    result: "Люциус Малфой: «Она преувеличивает. Я попросил выдать артефакт быстрее, потому что готовил срочную справку. Регламент — её работа, а не моя. Если она нарушила правила, это её ответственность»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: lucius, topic: vera}
+  ask_lucius_thomas:
+    label: "Люциус, вы заходили в караульное помещение 4 ноября?"
+    result: "Люциус Малфой: «Да, около 19:00 заходил сверить график постов. В помещении никого не было. Пропуска я не видел и не брал — вероятно, Рен сам его потерял или кому-то передал»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: lucius, topic: thomas}
+  ask_lucius_draft:
+    label: "Люциус, что означает фраза «Зеркало прикроет меня в читальном зале»?"
+    result: "Люциус Малфой: «Это черновик личного письма, литературное упражнение. Оно не имеет отношения к делу. Я не обязан объяснять свои личные тексты и отвечать на домыслы»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: lucius, topic: draft}
+  ask_lucius_deaths:
+    label: "Люциус, где вы были вечером 5 ноября?"
+    result: "Люциус Малфой: «Дома. 4 ноября я ушёл около 20:50, а 5 ноября в КРП не появлялся. О гибели Кросса и Харта узнал утром 6 ноября. Свидетелей у меня нет, но и оснований связывать меня с их смертью тоже»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: lucius, topic: deaths}
+  ask_lucius_nina:
+    label: "Люциус, Нина Ветрова видела вас у восточного коридора с кофром"
+    result: "Люциус Малфой: «Она обозналась. В 20:35 я был в крыле РУБЕЖА. В вечерних коридорах много сотрудников в плащах, а длинный кофр можно принять за что угодно. Я не выходил через восточные ворота»."
+    surface: phone
+    initial: withdrawn
+    action: {action: request, actor: lucius, topic: nina}
+  present_anchor_lucius:
+    label: "Предъявить Люциусу карточку настройки E-07"
+    result: "Люциус Малфой: «Запонка моя, но я потерял её 3 ноября. Карточка не доказывает, что я настраивал отражение. Возможно, кто-то воспользовался артефактом после меня». Он отказывается объяснить, почему его запонка оказалась в зажиме при возврате 5 ноября."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: lucius, evidence: e7_anchor_card}
+  present_issue_lucius:
+    label: "Предъявить Люциусу протокол выдачи E-07"
+    result: "Люциус Малфой подтверждает, что получил E-07 в 19:00 и вернул 5 ноября в 09:15. Он настаивает, что покинул читальный зал около 19:08 и не знает, кто мог создать отражение. Это расходится с его первым рассказом о работе в зале до 20:25."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: lucius, evidence: e7_issue_protocol}
+  present_thomas_shift_lucius:
+    label: "Предъявить Люциусу журнал дежурств поста"
+    result: "Люциус Малфой признаёт визит в караульное помещение в 18:57–19:02, но заявляет, что не знал об отсутствии Томаса и не брал пропуск. Он говорит, что журнал не доказывает кражу, и напоминает, что пропуск мог взять кто угодно."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: lucius, evidence: thomas_shift_log}
+  present_service_file_lucius:
+    label: "Предъявить Люциусу выписку из его служебного дела"
+    result: "Люциус Малфой признаёт, что работал за rub-archive-02 с 19:42 до 20:45, но утверждает, что занимался плановой сверкой и мог отойти, оставив сессию открытой. Он не может объяснить, почему с терминала одновременно оформлены отключение камеры в 19:35 и перемещение M-12 в 19:48."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: lucius, evidence: lucius_service_file}
+  present_service_gate_lucius:
+    label: "Предъявить Люциусу журнал восточных ворот"
+    result: "Люциус Малфой: «В плаще РУБЕЖА мог выйти любой сотрудник. Номер пропуска не указан, личность не установлена. У вас нет доказательств, что это был я». Он становится заметно напряжённее."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: lucius, evidence: service_gate_log}
+  present_seal_lucius:
+    label: "Предъявить Люциусу журнал пломбы M-12"
+    result: "Люциус Малфой: «Служебный код РУБЕЖА знают многие. Журнал не фиксирует, кто вскрывал пломбу. Я не был в B-17». Он отказывается отвечать, где находился в 20:31."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: lucius, evidence: b17_seal_log}
+  present_memo_lucius:
+    label: "Предъявить Люциусу его докладную о B-17"
+    result: "Люциус Малфой подтверждает авторство: «Я предлагал усилить охрану ценностей, а не украсть их. B-17 выбрал потому, что там меньше всего посторонних. Это не преступление». Он не объясняет, почему в записке отдельно отмечено отсутствие журнала посещений."
+    surface: phone
+    initial: withdrawn
+    action: {action: present, target: lucius, evidence: rubezh_memo}
+
+  conclude_orlov:
+    label: Завершить дело с Артёмом Орловым как организатором похищения
+    confirmation: "Завершить дело с Артёмом Орловым? Если вывод противоречит доказательствам, дело останется открытым."
+    risk: consequential
+    surface: casebook
+    initial: withdrawn
+    action: {action: submit-conclusion, target: orlov}
+    result: "Обвинение Артёма Орлова не объясняет всей картины: он оставил дежурный стол, скрыл доклад Томаса и допустил отключение камеры, но распоряжение на M-12 и сессия rub-archive-02 указывают на Люциуса Малфоя, а мотив Орлова не подтверждён. Дело остаётся открытым."
+  conclude_nina:
+    label: Завершить дело с Ниной Ветровой как организатором похищения
+    confirmation: "Завершить дело с Ниной Ветровой? Если вывод противоречит доказательствам, дело останется открытым."
+    risk: consequential
+    surface: casebook
+    initial: withdrawn
+    action: {action: submit-conclusion, target: nina}
+    result: "Обвинение Нины Ветровой противоречит материалам: она скрывала увиденное из страха, но её показания и справка помогают установить истину. Доступа к E-07, терминалу РУБЕЖА и пломбе B-17 у неё не было. Дело остаётся открытым."
+
+  conclude_lucius:
+    label: Рассмотреть версию о Люциусе Малфое как организаторе похищения
+    confirmation: "Зафиксировать версию о Люциусе Малфое? Она не закрывает дело: доказательств его вины недостаточно."
+    risk: consequential
+    surface: casebook
+    initial: withdrawn
+    action: {action: submit-conclusion, target: lucius}
+    result: "Версия о Люциусе Малфое как организаторе похищения зафиксирована как рабочая гипотеза, но не доказана: его запрос и получение E-07, визит в караульное помещение и сессия общей учётной записи rub-archive-02 остаются подозрительными обстоятельствами, однако личность оператора терминала, человека в маске на контрольном пункте и сотрудника у восточных ворот не установлена. Люциус не объявляется ни доказанным похитителем, ни оправданным; дело остаётся открытым."
+  conclude_thomas:
+    label: Завершить дело с Томасом Реном как похитителем
+    confirmation: "Завершить дело с Томасом Реном? Если вывод противоречит доказательствам, дело останется открытым."
+    risk: consequential
+    surface: casebook
+    initial: withdrawn
+    action: {action: submit-conclusion, target: thomas}
+    result: "Обвинение Томаса Рена противоречит журналу дежурств и чеку столовой: в 19:10 он был в столовой, а пропуск M-017 остался в караульном помещении. Томас не имел допуска к артефактам и не проходил контрольный пункт. Дело остаётся открытым: проверьте, кто воспользовался пропуском и кто оформил E-07."
+  conclude_edward:
+    label: Завершить дело с Эдвардом Кроссом как похитителем
+    confirmation: "Завершить дело с Эдвардом Кроссом? Если вывод противоречит доказательствам, дело останется открытым."
+    risk: consequential
+    surface: casebook
+    initial: withdrawn
+    action: {action: submit-conclusion, target: edward}
+    result: "Эдвард Кросс погиб 5 ноября в 23:50 и вёл расследование DH-01; материалы не указывают на его причастность к похищению. Его дневник и рабочие заметки — источник сведений, а не доказательство вины. Дело остаётся открытым."
+  conclude_vera:
+    label: Завершить дело с Верой Лебедевой как похитительницей
+    confirmation: "Завершить дело с Верой Лебедевой? Если вывод противоречит доказательствам, дело останется открытым."
+    risk: consequential
+    surface: casebook
+    initial: withdrawn
+    action: {action: submit-conclusion, target: vera}
+    result: "Вера Лебедева нарушила регламент, выдав E-07 без второй подписи под давлением, но протокол выдачи, возврат 5 ноября и анализ показывают: она не использовала артефакт и не имела отношения к перемещению M-12 и вскрытию B-17. Дело остаётся открытым."
+  conclude_mira:
+    label: Завершить дело с Мирой Соколовой как похитительницей
+    confirmation: "Завершить дело с Мирой Соколовой? Если вывод противоречит доказательствам, дело останется открытым."
+    risk: consequential
+    surface: casebook
+    initial: withdrawn
+    action: {action: submit-conclusion, target: mira}
+    result: "Мира Соколова не передала вовремя уведомление о перемещении M-12 и проявила халатность, но не имела доступа к терминалу РУБЕЖА, выдаче E-07 и пломбе B-17. Её упущения не объясняют исчезновение BW-01. Дело остаётся открытым."
+
+reactions:
+  # -----------------------------------------------------------------------
+  # Первичные предложения после изучения дневника
+  # -----------------------------------------------------------------------
+  - id: offer_research_after_diary
+    on: {observed: edward_diary.day4}
+    once: true
+    do:
+      - {offer: request_e7_archive}
+      - {offer: request_access_log}
+      - {offer: search_e7_observation}
+
+  # -----------------------------------------------------------------------
+  # Запросы, поиск и интервью: выдача доказательств через события
+  # -----------------------------------------------------------------------
+  - id: e7_archive_request_emit
+    on: {action: request, from: mira, topic: e7-archive}
+    once: true
+    do: [{emit: e7_requested}]
+  - id: access_log_request_emit
+    on: {action: request, from: mira, topic: access-log}
+    once: true
+    do: [{emit: access_log_delivered}]
+  - id: e7_issue_request_emit
+    on: {action: request, from: mira, topic: mira-e7-issue}
+    once: true
+    do: [{emit: e7_issue_found}]
+  - id: e7_anchor_request_emit
+    on: {action: request, from: mira, topic: e7-anchor}
+    once: true
+    do: [{emit: e7_anchor_found}]
+  - id: transport_order_request_emit
+    on: {action: request, from: mira, topic: mira-transport-order}
+    once: true
+    do: [{emit: transport_order_found}]
+  - id: b17_seal_request_emit
+    on: {action: request, from: mira, topic: mira-b17-seal}
+    once: true
+    do: [{emit: b17_seal_found}]
+  - id: service_gate_request_emit
+    on: {action: request, from: mira, topic: mira-service-gate}
+    once: true
+    do: [{emit: service_gate_found}]
+  - id: lucius_file_request_emit
+    on: {action: request, from: mira, topic: mira-lucius-file}
+    once: true
+    do: [{emit: lucius_file_found}]
+  - id: rubezh_memo_request_emit
+    on: {action: request, from: mira, topic: mira-rubezh-memo}
+    once: true
+    do: [{emit: rubezh_memo_found}]
+  - id: oscar_radio_request_emit
+    on: {action: request, from: mira, topic: mira-oscar-radio}
+    once: true
+    do: [{emit: oscar_radio_found}]
+  - id: death_scene_request_emit
+    on: {action: request, from: mira, topic: mira-death-scene}
+    once: true
+    do: [{emit: death_scene_found}]
+  - id: edward_notes_request_emit
+    on: {action: request, from: mira, topic: edward-notes}
+    once: true
+    do: [{emit: edward_notes_found}]
+  - id: nina_analysis_request_emit
+    on: {action: request, from: mira, topic: mira-e7-analysis}
+    once: true
+    do: [{emit: nina_analysis_found}]
+  - id: forensic_trace_request_emit
+    on: {action: request, from: mira, topic: forensic-trace}
+    once: true
+    do: [{emit: spell_trace_delivered}]
+  - id: orlov_wand_check_request_emit
+    on: {action: request, from: mira, topic: orlov-wand-check}
+    once: true
+    do: [{emit: wand_prior_delivered}]
+  - id: radio_audio_request_emit
+    on: {action: request, from: mira, topic: radio-audio}
+    once: true
+    do: [{emit: radio_audio_delivered}]
+  - id: orlov_access_log_request_emit
+    on: {action: request, from: mira, topic: orlov-access-log}
+    once: true
+    do: [{emit: orlov_access_log_delivered}]
+  - id: orlov_radio_log_request_emit
+    on: {action: request, from: mira, topic: orlov-radio-log}
+    once: true
+    do: [{emit: orlov_radio_log_delivered}]
+  - id: orlov_token_issue_request_emit
+    on: {action: request, from: mira, topic: orlov-token-issue}
+    once: true
+    do: [{emit: orlov_token_issue_delivered}]
+  - id: edward_inspection_notice_request_emit
+    on: {action: request, from: mira, topic: edward-inspection-notice}
+    once: true
+    do: [{emit: edward_inspection_notice_delivered}]
+  - id: orlov_journal_audit_request_emit
+    on: {action: request, from: mira, topic: orlov-journal-audit}
+    once: true
+    do: [{emit: orlov_journal_audit_delivered}]
+
+  - id: e7_observation_search_emit
+    on: {action: search, query: "E-07 отражение"}
+    once: true
+    do: [{emit: e7_observation_found}]
+  - id: deaths_search_emit
+    on: {action: search, query: "Авада Кедавра"}
+    once: true
+    do: [{emit: edward_deaths_found}, {emit: oscar_deaths_found}]
+  - id: bw1_search_emit
+    on: {action: search, query: "Бузинная палочка"}
+    once: true
+    do: [{emit: bw1_card_found}]
+  - id: m12_search_emit
+    on: {action: search, query: "транспорт M-12"}
+    once: true
+    do: [{emit: m12_transport_found}]
+  - id: azkaban_search_emit
+    on: {action: search, query: "Азкабан"}
+    once: true
+    do: [{emit: azkaban_found}]
+  - id: k041_search_emit
+    on: {action: search, query: "K-041"}
+    once: true
+    do: [{emit: edward_notes_found}]
+
+  - id: ask_vera_issue_emit
+    on: {action: request, actor: vera, topic: e7-issue}
+    once: true
+    do: [{emit: e7_issue_found}]
+  - id: ask_vera_anchor_emit
+    on: {action: request, actor: vera, topic: anchor-check}
+    once: true
+    do: [{emit: e7_anchor_found}]
+  - id: present_e7_request_vera_emit
+    on: {action: present, target: vera, evidence: e7_archive_request}
+    once: true
+    do: [{emit: e7_issue_found}]
+  - id: ask_thomas_shift_emit
+    on: {action: request, actor: thomas, topic: shift}
+    once: true
+    do: [{emit: thomas_pass_report_found}]
+  - id: present_access_log_thomas_emit
+    on: {action: present, target: thomas, evidence: access_log}
+    once: true
+    do: [{emit: thomas_pass_report_found}]
+  - id: ask_orlov_guard_shift_emit
+    on: {action: request, actor: orlov, topic: guard-shift}
+    once: true
+    do: [{emit: thomas_shift_found}]
+  - id: ask_orlov_transport_emit
+    on: {action: request, actor: orlov, topic: transport-order}
+    once: true
+    do: [{emit: transport_order_found}]
+  - id: ask_orlov_b17_emit
+    on: {action: request, actor: orlov, topic: b17-seal}
+    once: true
+    do: [{emit: b17_seal_found}]
+  - id: ask_orlov_gate_emit
+    on: {action: request, actor: orlov, topic: service-gate}
+    once: true
+    do: [{emit: service_gate_found}]
+  - id: ask_orlov_lucius_file_emit
+    on: {action: request, actor: orlov, topic: lucius-file}
+    once: true
+    do: [{emit: lucius_file_found}]
+  - id: ask_orlov_memo_emit
+    on: {action: request, actor: orlov, topic: rubezh-memo}
+    once: true
+    do: [{emit: rubezh_memo_found}]
+  - id: ask_orlov_draft_emit
+    on: {action: request, actor: orlov, topic: draft-letter}
+    once: true
+    do: [{emit: lucius_letter_found}]
+  - id: ask_orlov_oscar_emit
+    on: {action: request, actor: orlov, topic: oscar-radio}
+    once: true
+    do: [{emit: oscar_radio_found}]
+  - id: ask_orlov_death_scene_emit
+    on: {action: request, actor: orlov, topic: death-scene}
+    once: true
+    do: [{emit: death_scene_found}]
+  - id: ask_nina_edward_emit
+    on: {action: request, actor: nina, topic: edward}
+    once: true
+    do: [{emit: edward_notes_found}]
+  - id: ask_nina_e7_emit
+    on: {action: request, actor: nina, topic: e7-analysis}
+    once: true
+    do: [{emit: nina_analysis_found}]
+  - id: present_e7_observation_nina_emit
+    on: {action: present, target: nina, evidence: e7_observation}
+    once: true
+    do: [{emit: nina_analysis_found}]
+
+  # -----------------------------------------------------------------------
+  # Открытие последующих вопросов и запросов по мере изучения материалов
+  # -----------------------------------------------------------------------
+  - id: offer_after_e7_request_observed
+    on: {observed: e7_archive_request.requested_by}
+    once: true
+    do: [{offer: request_e7_issue}, {offer: ask_vera_issue}]
+  - id: offer_web_research_after_e7_request
+    on: {observed: e7_archive_request.requested_by}
+    once: true
+    do:
+      - {offer: search_bw1}
+      - {offer: search_deaths}
+      - {offer: search_m12}
+      - {offer: search_azkaban}
+      - {offer: search_k041}
+  - id: offer_after_e7_archive_observed
+    on: {observed: e7_archive.returned_at}
+    once: true
+    do: [{offer: request_e7_anchor}]
+  - id: offer_after_e7_issue_observed
+    on: {observed: e7_issue_protocol.issued_to}
+    once: true
+    do: [{offer: ask_vera_anchor}]
+  - id: offer_after_e7_observation_observed
+    on: {observed: e7_observation.double}
+    once: true
+    do:
+      - {offer: request_nina_analysis}
+      - {offer: ask_nina_e7}
+      - {offer: present_e7_observation_nina}
+      - {offer: ask_nina_edward}
+      - {offer: request_edward_notes}
+      - {offer: ask_lucius_evening}
+  - id: offer_after_e7_anchor_observed
+    on: {observed: e7_anchor_card.method}
+    once: true
+    do: [{offer: ask_nina_e7}]
+  - id: offer_after_access_log_observed
+    on: {observed: access_log.pass}
+    once: true
+    do: [{offer: ask_orlov_guard_shift}, {offer: ask_orlov_patrol}]
+  - id: offer_after_shift_log_observed
+    on: {observed: thomas_shift_log.absence}
+    once: true
+    do: [{offer: ask_thomas_shift}, {offer: ask_thomas_alibi}]
+  - id: offer_after_m12_transport_observed
+    on: {observed: m12_transport.moved_at}
+    once: true
+    do:
+      - {offer: request_transport_order}
+      - {offer: request_b17_seal}
+      - {offer: ask_orlov_transport}
+      - {offer: ask_orlov_b17}
+  - id: offer_after_transport_order_observed
+    on: {observed: transport_order.order_source}
+    once: true
+    do: [{offer: ask_orlov_lucius_file}]
+  - id: offer_after_b17_seal_observed
+    on: {observed: b17_seal_log.found_state}
+    once: true
+    do:
+      - {offer: request_service_gate}
+      - {offer: ask_orlov_gate}
+      - {offer: ask_orlov_lucius_file}
+  - id: offer_after_service_gate_observed
+    on: {observed: service_gate_log.exit_event}
+    once: true
+    do: [{offer: ask_nina_corridor}]
+  - id: offer_after_azkaban_observed
+    on: {observed: azkaban_record.ex_death_eater}
+    once: true
+    do: [{offer: request_lucius_file}]
+  - id: offer_after_lucius_file_observed
+    on: {observed: lucius_service_file.terminal_session}
+    once: true
+    do: [{offer: request_rubezh_memo}, {offer: ask_orlov_memo}, {offer: request_lucius_file}]
+  - id: offer_after_rubezh_memo_observed
+    on: {observed: rubezh_memo.preparation}
+    once: true
+    do: [{offer: ask_orlov_draft}]
+  - id: offer_after_oscar_protocol_observed
+    on: {observed: oscar_killed_protocol.cause}
+    once: true
+    do: [{offer: request_oscar_radio}, {offer: ask_orlov_oscar}]
+  - id: offer_after_oscar_radio_observed
+    on: {observed: oscar_radio_log.final_entry}
+    once: true
+    do:
+      - {offer: request_death_scene}
+      - {offer: ask_orlov_death_scene}
+      - {offer: ask_orlov_absence}
+  - id: offer_forensic_trace_by_edward_protocol
+    on: {observed: edward_killed_protocol.cause}
+    once: true
+    do: [{offer: request_forensic_trace}]
+  - id: offer_forensic_trace_by_oscar_protocol
+    on: {observed: oscar_killed_protocol.cause}
+    once: true
+    do: [{offer: request_forensic_trace}]
+  - id: offer_radio_audio_by_radio_log
+    on: {observed: oscar_radio_log.death_time}
+    once: true
+    do: [{offer: request_radio_audio}]
+  - id: offer_forensics_after_absence
+    on: {action: request, actor: orlov, topic: absence}
+    once: true
+    do:
+      - {offer: request_forensic_trace}
+      - {offer: request_orlov_wand_check}
+      - {offer: request_orlov_access_log}
+      - {offer: request_orlov_radio_log}
+      - {offer: request_orlov_token_issue}
+      - {offer: request_edward_inspection_notice}
+      - {offer: request_orlov_journal_audit}
+  - id: offer_inspection_notice_by_work_notes
+    on: {observed: edward_work_notes.warning}
+    once: true
+    do: [{offer: request_edward_inspection_notice}]
+  - id: offer_journal_audit_by_camera
+    on: {action: request, actor: orlov, topic: camera}
+    once: true
+    do: [{offer: request_orlov_journal_audit}]
+
+  # -----------------------------------------------------------------------
+  # Выводы: предложение кнопки после полного набора наблюдений
+  # -----------------------------------------------------------------------
+  - id: offer_deduce_e7_false_alibi_by_request
+    on: {observed: e7_archive_request.requested_by}
+    when:
+      all:
+        - {observed: e7_archive.returned_at}
+        - {observed: e7_observation.window_from}
+        - {observed: e7_observation.window_to}
+        - {observed: e7_observation.double}
+    once: true
+    do: [{offer: deduce_e7_false_alibi}]
+  - id: offer_deduce_e7_false_alibi_by_return
+    on: {observed: e7_archive.returned_at}
+    when:
+      all:
+        - {observed: e7_archive_request.requested_by}
+        - {observed: e7_observation.window_from}
+        - {observed: e7_observation.window_to}
+        - {observed: e7_observation.double}
+    once: true
+    do: [{offer: deduce_e7_false_alibi}]
+  - id: offer_deduce_e7_false_alibi_by_window_from
+    on: {observed: e7_observation.window_from}
+    when:
+      all:
+        - {observed: e7_archive_request.requested_by}
+        - {observed: e7_archive.returned_at}
+        - {observed: e7_observation.window_to}
+        - {observed: e7_observation.double}
+    once: true
+    do: [{offer: deduce_e7_false_alibi}]
+  - id: offer_deduce_e7_false_alibi_by_window_to
+    on: {observed: e7_observation.window_to}
+    when:
+      all:
+        - {observed: e7_archive_request.requested_by}
+        - {observed: e7_archive.returned_at}
+        - {observed: e7_observation.window_from}
+        - {observed: e7_observation.double}
+    once: true
+    do: [{offer: deduce_e7_false_alibi}]
+  - id: offer_deduce_e7_false_alibi_by_double
+    on: {observed: e7_observation.double}
+    when:
+      all:
+        - {observed: e7_archive_request.requested_by}
+        - {observed: e7_archive.returned_at}
+        - {observed: e7_observation.window_from}
+        - {observed: e7_observation.window_to}
+    once: true
+    do: [{offer: deduce_e7_false_alibi}]
+
+  - id: offer_deduce_e7_method_by_supported
+    on: {supported: e7_false_alibi}
+    when: {observed: e7_anchor_card.method}
+    once: true
+    do: [{offer: deduce_e7_method}]
+  - id: offer_deduce_e7_method_by_observed
+    on: {observed: e7_anchor_card.method}
+    when: {supported: e7_false_alibi}
+    once: true
+    do: [{offer: deduce_e7_method}]
+
+  - id: offer_deduce_thomas_pass_by_log_pass
+    on: {observed: access_log.pass}
+    when:
+      all:
+        - {observed: access_log.user}
+        - {observed: thomas_profile.pass}
+        - {observed: thomas_profile.access_level}
+    once: true
+    do: [{offer: deduce_thomas_pass_m017}]
+  - id: offer_deduce_thomas_pass_by_log_user
+    on: {observed: access_log.user}
+    when:
+      all:
+        - {observed: access_log.pass}
+        - {observed: thomas_profile.pass}
+        - {observed: thomas_profile.access_level}
+    once: true
+    do: [{offer: deduce_thomas_pass_m017}]
+  - id: offer_deduce_thomas_pass_by_profile_pass
+    on: {observed: thomas_profile.pass}
+    when:
+      all:
+        - {observed: access_log.pass}
+        - {observed: access_log.user}
+        - {observed: thomas_profile.access_level}
+    once: true
+    do: [{offer: deduce_thomas_pass_m017}]
+  - id: offer_deduce_thomas_pass_by_profile_access
+    on: {observed: thomas_profile.access_level}
+    when:
+      all:
+        - {observed: access_log.pass}
+        - {observed: access_log.user}
+        - {observed: thomas_profile.pass}
+    once: true
+    do: [{offer: deduce_thomas_pass_m017}]
+
+  - id: offer_deduce_thomas_cleared_by_supported
+    on: {supported: thomas_pass_m017}
+    when:
+      all:
+        - {observed: thomas_shift_log.absence}
+        - {observed: thomas_lost_pass_report.alibi}
+    once: true
+    do: [{offer: deduce_thomas_cleared}]
+  - id: offer_deduce_thomas_cleared_by_shift
+    on: {observed: thomas_shift_log.absence}
+    when:
+      all:
+        - {supported: thomas_pass_m017}
+        - {observed: thomas_lost_pass_report.alibi}
+    once: true
+    do: [{offer: deduce_thomas_cleared}]
+  - id: offer_deduce_thomas_cleared_by_report
+    on: {observed: thomas_lost_pass_report.alibi}
+    when:
+      all:
+        - {supported: thomas_pass_m017}
+        - {observed: thomas_shift_log.absence}
+    once: true
+    do: [{offer: deduce_thomas_cleared}]
+
+  - id: offer_deduce_edward_died_by_victim
+    on: {observed: edward_killed_protocol.victim}
+    when: {observed: edward_killed_protocol.cause}
+    once: true
+    do: [{offer: deduce_edward_died}]
+  - id: offer_deduce_edward_died_by_cause
+    on: {observed: edward_killed_protocol.cause}
+    when: {observed: edward_killed_protocol.victim}
+    once: true
+    do: [{offer: deduce_edward_died}]
+
+  - id: offer_deduce_oscar_died_by_victim
+    on: {observed: oscar_killed_protocol.victim}
+    when: {observed: oscar_killed_protocol.cause}
+    once: true
+    do: [{offer: deduce_oscar_died}]
+  - id: offer_deduce_oscar_died_by_cause
+    on: {observed: oscar_killed_protocol.cause}
+    when: {observed: oscar_killed_protocol.victim}
+    once: true
+    do: [{offer: deduce_oscar_died}]
+
+  - id: offer_deduce_bw1_stolen
+    on: {observed: bw1_card.status}
+    once: true
+    do: [{offer: deduce_bw1_stolen}]
+
+  - id: offer_deduce_location_b17_by_container
+    on: {observed: m12_transport.container}
+    when:
+      all:
+        - {observed: m12_transport.moved_to}
+        - {observed: m12_transport.cargo}
+        - {observed: m12_transport.return_confirmed}
+    once: true
+    do: [{offer: deduce_location_b17}]
+  - id: offer_deduce_location_b17_by_moved_to
+    on: {observed: m12_transport.moved_to}
+    when:
+      all:
+        - {observed: m12_transport.container}
+        - {observed: m12_transport.cargo}
+        - {observed: m12_transport.return_confirmed}
+    once: true
+    do: [{offer: deduce_location_b17}]
+  - id: offer_deduce_location_b17_by_cargo
+    on: {observed: m12_transport.cargo}
+    when:
+      all:
+        - {observed: m12_transport.container}
+        - {observed: m12_transport.moved_to}
+        - {observed: m12_transport.return_confirmed}
+    once: true
+    do: [{offer: deduce_location_b17}]
+  - id: offer_deduce_location_b17_by_return
+    on: {observed: m12_transport.return_confirmed}
+    when:
+      all:
+        - {observed: m12_transport.container}
+        - {observed: m12_transport.moved_to}
+        - {observed: m12_transport.cargo}
+    once: true
+    do: [{offer: deduce_location_b17}]
+
+  - id: offer_deduce_m12_moved_by_supported
+    on: {supported: location_b17}
+    when:
+      all:
+        - {observed: transport_order.order_source}
+        - {observed: lucius_service_file.terminal_session}
+    once: true
+    do: [{offer: deduce_m12_moved_by_rubezh}]
+  - id: offer_deduce_m12_moved_by_order
+    on: {observed: transport_order.order_source}
+    when:
+      all:
+        - {supported: location_b17}
+        - {observed: lucius_service_file.terminal_session}
+    once: true
+    do: [{offer: deduce_m12_moved_by_rubezh}]
+  - id: offer_deduce_m12_moved_by_session
+    on: {observed: lucius_service_file.terminal_session}
+    when:
+      all:
+        - {supported: location_b17}
+        - {observed: transport_order.order_source}
+    once: true
+    do: [{offer: deduce_m12_moved_by_rubezh}]
+
+  - id: offer_deduce_bw1_left_by_supported
+    on: {supported: bw1_stolen}
+    when:
+      all:
+        - {observed: b17_seal_log.found_state}
+        - {observed: service_gate_log.exit_event}
+    once: true
+    do: [{offer: deduce_bw1_left_krp}]
+  - id: offer_deduce_bw1_left_by_seal
+    on: {observed: b17_seal_log.found_state}
+    when:
+      all:
+        - {supported: bw1_stolen}
+        - {observed: service_gate_log.exit_event}
+    once: true
+    do: [{offer: deduce_bw1_left_krp}]
+  - id: offer_deduce_bw1_left_by_gate
+    on: {observed: service_gate_log.exit_event}
+    when:
+      all:
+        - {supported: bw1_stolen}
+        - {observed: b17_seal_log.found_state}
+    once: true
+    do: [{offer: deduce_bw1_left_krp}]
+
+  - id: offer_deduce_lucius_backstory_by_ex
+    on: {observed: azkaban_record.ex_death_eater}
+    when:
+      all:
+        - {observed: azkaban_record.azkaban_term}
+        - {observed: azkaban_record.provided_allies_info}
+        - {observed: azkaban_record.later_recruitment}
+    once: true
+    do: [{offer: deduce_lucius_backstory}]
+  - id: offer_deduce_lucius_backstory_by_term
+    on: {observed: azkaban_record.azkaban_term}
+    when:
+      all:
+        - {observed: azkaban_record.ex_death_eater}
+        - {observed: azkaban_record.provided_allies_info}
+        - {observed: azkaban_record.later_recruitment}
+    once: true
+    do: [{offer: deduce_lucius_backstory}]
+  - id: offer_deduce_lucius_backstory_by_allies
+    on: {observed: azkaban_record.provided_allies_info}
+    when:
+      all:
+        - {observed: azkaban_record.ex_death_eater}
+        - {observed: azkaban_record.azkaban_term}
+        - {observed: azkaban_record.later_recruitment}
+    once: true
+    do: [{offer: deduce_lucius_backstory}]
+  - id: offer_deduce_lucius_backstory_by_recruitment
+    on: {observed: azkaban_record.later_recruitment}
+    when:
+      all:
+        - {observed: azkaban_record.ex_death_eater}
+        - {observed: azkaban_record.azkaban_term}
+        - {observed: azkaban_record.provided_allies_info}
+    once: true
+    do: [{offer: deduce_lucius_backstory}]
+
+  - id: offer_deduce_lucius_motive_by_letter
+    on: {observed: lucius_draft_letter.motive}
+    when:
+      any:
+        - {observed: rubezh_memo.preparation}
+        - {observed: lucius_service_file.career_context}
+    once: true
+    do: [{offer: deduce_lucius_motive}]
+  - id: offer_deduce_lucius_motive_by_memo
+    on: {observed: rubezh_memo.preparation}
+    when: {observed: lucius_draft_letter.motive}
+    once: true
+    do: [{offer: deduce_lucius_motive}]
+  - id: offer_deduce_lucius_motive_by_career
+    on: {observed: lucius_service_file.career_context}
+    when: {observed: lucius_draft_letter.motive}
+    once: true
+    do: [{offer: deduce_lucius_motive}]
+
+  - id: offer_deduce_deaths_by_edward
+    on: {supported: edward_died}
+    when:
+      all:
+        - {supported: oscar_died}
+        - {observed: death_scene_protocol.killer_established}
+        - {observed: oscar_radio_log.final_entry}
+    once: true
+    do: [{offer: deduce_deaths_unresolved}]
+  - id: offer_deduce_deaths_by_oscar
+    on: {supported: oscar_died}
+    when:
+      all:
+        - {supported: edward_died}
+        - {observed: death_scene_protocol.killer_established}
+        - {observed: oscar_radio_log.final_entry}
+    once: true
+    do: [{offer: deduce_deaths_unresolved}]
+  - id: offer_deduce_deaths_by_scene
+    on: {observed: death_scene_protocol.killer_established}
+    when:
+      all:
+        - {supported: edward_died}
+        - {supported: oscar_died}
+        - {observed: oscar_radio_log.final_entry}
+    once: true
+    do: [{offer: deduce_deaths_unresolved}]
+  - id: offer_deduce_deaths_by_radio
+    on: {observed: oscar_radio_log.final_entry}
+    when:
+      all:
+        - {supported: edward_died}
+        - {supported: oscar_died}
+        - {observed: death_scene_protocol.killer_established}
+    once: true
+    do: [{offer: deduce_deaths_unresolved}]
+
+  # -----------------------------------------------------------------------
+  # Выводы по линии Орлова: кнопка открывается при полном наборе опор
+  # -----------------------------------------------------------------------
+  - id: offer_deduce_orlev_k14_act_by_k14_spell_trace_signature
+    on: {observed: k14_spell_trace.signature}
+    when:
+      all:
+        - {observed: k14_spell_trace.no_other_spells}
+        - {observed: orlev_wand_prior.owner}
+        - {observed: orlev_wand_prior.last_two_spells}
+        - {observed: orlev_wand_prior.signature_match}
+        - {observed: orlev_wand_prior.no_loss_transfer}
+        - {supported: edward_died}
+    once: true
+    do: [{offer: deduce_orlev_k14_act}]
+  - id: offer_deduce_orlev_k14_act_by_k14_spell_trace_no_other_spells
+    on: {observed: k14_spell_trace.no_other_spells}
+    when:
+      all:
+        - {observed: k14_spell_trace.signature}
+        - {observed: orlev_wand_prior.owner}
+        - {observed: orlev_wand_prior.last_two_spells}
+        - {observed: orlev_wand_prior.signature_match}
+        - {observed: orlev_wand_prior.no_loss_transfer}
+        - {supported: edward_died}
+    once: true
+    do: [{offer: deduce_orlev_k14_act}]
+  - id: offer_deduce_orlev_k14_act_by_orlev_wand_prior_owner
+    on: {observed: orlev_wand_prior.owner}
+    when:
+      all:
+        - {observed: k14_spell_trace.signature}
+        - {observed: k14_spell_trace.no_other_spells}
+        - {observed: orlev_wand_prior.last_two_spells}
+        - {observed: orlev_wand_prior.signature_match}
+        - {observed: orlev_wand_prior.no_loss_transfer}
+        - {supported: edward_died}
+    once: true
+    do: [{offer: deduce_orlev_k14_act}]
+  - id: offer_deduce_orlev_k14_act_by_orlev_wand_prior_last_two_spells
+    on: {observed: orlev_wand_prior.last_two_spells}
+    when:
+      all:
+        - {observed: k14_spell_trace.signature}
+        - {observed: k14_spell_trace.no_other_spells}
+        - {observed: orlev_wand_prior.owner}
+        - {observed: orlev_wand_prior.signature_match}
+        - {observed: orlev_wand_prior.no_loss_transfer}
+        - {supported: edward_died}
+    once: true
+    do: [{offer: deduce_orlev_k14_act}]
+  - id: offer_deduce_orlev_k14_act_by_orlev_wand_prior_signature_match
+    on: {observed: orlev_wand_prior.signature_match}
+    when:
+      all:
+        - {observed: k14_spell_trace.signature}
+        - {observed: k14_spell_trace.no_other_spells}
+        - {observed: orlev_wand_prior.owner}
+        - {observed: orlev_wand_prior.last_two_spells}
+        - {observed: orlev_wand_prior.no_loss_transfer}
+        - {supported: edward_died}
+    once: true
+    do: [{offer: deduce_orlev_k14_act}]
+  - id: offer_deduce_orlev_k14_act_by_orlev_wand_prior_no_loss_transfer
+    on: {observed: orlev_wand_prior.no_loss_transfer}
+    when:
+      all:
+        - {observed: k14_spell_trace.signature}
+        - {observed: k14_spell_trace.no_other_spells}
+        - {observed: orlev_wand_prior.owner}
+        - {observed: orlev_wand_prior.last_two_spells}
+        - {observed: orlev_wand_prior.signature_match}
+        - {supported: edward_died}
+    once: true
+    do: [{offer: deduce_orlev_k14_act}]
+  - id: offer_deduce_orlev_k14_act_by_edward_died
+    on: {supported: edward_died}
+    when:
+      all:
+        - {observed: k14_spell_trace.signature}
+        - {observed: k14_spell_trace.no_other_spells}
+        - {observed: orlev_wand_prior.owner}
+        - {observed: orlev_wand_prior.last_two_spells}
+        - {observed: orlev_wand_prior.signature_match}
+        - {observed: orlev_wand_prior.no_loss_transfer}
+    once: true
+    do: [{offer: deduce_orlev_k14_act}]
+  - id: offer_deduce_orlev_b17_act_by_b17_spell_trace_signature
+    on: {observed: b17_spell_trace.signature}
+    when:
+      all:
+        - {observed: b17_spell_trace.no_other_spells}
+        - {observed: orlev_wand_prior.owner}
+        - {observed: orlev_wand_prior.last_two_spells}
+        - {observed: orlev_wand_prior.signature_match}
+        - {observed: orlev_wand_prior.no_loss_transfer}
+        - {observed: oscar_radio_audio.oscar_until}
+        - {observed: oscar_radio_audio.orlov_voice}
+        - {observed: oscar_radio_audio.spell_phrase}
+        - {observed: oscar_radio_audio.contains_spell}
+        - {supported: oscar_died}
+    once: true
+    do: [{offer: deduce_orlev_b17_act}]
+  - id: offer_deduce_orlev_b17_act_by_b17_spell_trace_no_other_spells
+    on: {observed: b17_spell_trace.no_other_spells}
+    when:
+      all:
+        - {observed: b17_spell_trace.signature}
+        - {observed: orlev_wand_prior.owner}
+        - {observed: orlev_wand_prior.last_two_spells}
+        - {observed: orlev_wand_prior.signature_match}
+        - {observed: orlev_wand_prior.no_loss_transfer}
+        - {observed: oscar_radio_audio.oscar_until}
+        - {observed: oscar_radio_audio.orlov_voice}
+        - {observed: oscar_radio_audio.spell_phrase}
+        - {observed: oscar_radio_audio.contains_spell}
+        - {supported: oscar_died}
+    once: true
+    do: [{offer: deduce_orlev_b17_act}]
+  - id: offer_deduce_orlev_b17_act_by_orlev_wand_prior_owner
+    on: {observed: orlev_wand_prior.owner}
+    when:
+      all:
+        - {observed: b17_spell_trace.signature}
+        - {observed: b17_spell_trace.no_other_spells}
+        - {observed: orlev_wand_prior.last_two_spells}
+        - {observed: orlev_wand_prior.signature_match}
+        - {observed: orlev_wand_prior.no_loss_transfer}
+        - {observed: oscar_radio_audio.oscar_until}
+        - {observed: oscar_radio_audio.orlov_voice}
+        - {observed: oscar_radio_audio.spell_phrase}
+        - {observed: oscar_radio_audio.contains_spell}
+        - {supported: oscar_died}
+    once: true
+    do: [{offer: deduce_orlev_b17_act}]
+  - id: offer_deduce_orlev_b17_act_by_orlev_wand_prior_last_two_spells
+    on: {observed: orlev_wand_prior.last_two_spells}
+    when:
+      all:
+        - {observed: b17_spell_trace.signature}
+        - {observed: b17_spell_trace.no_other_spells}
+        - {observed: orlev_wand_prior.owner}
+        - {observed: orlev_wand_prior.signature_match}
+        - {observed: orlev_wand_prior.no_loss_transfer}
+        - {observed: oscar_radio_audio.oscar_until}
+        - {observed: oscar_radio_audio.orlov_voice}
+        - {observed: oscar_radio_audio.spell_phrase}
+        - {observed: oscar_radio_audio.contains_spell}
+        - {supported: oscar_died}
+    once: true
+    do: [{offer: deduce_orlev_b17_act}]
+  - id: offer_deduce_orlev_b17_act_by_orlev_wand_prior_signature_match
+    on: {observed: orlev_wand_prior.signature_match}
+    when:
+      all:
+        - {observed: b17_spell_trace.signature}
+        - {observed: b17_spell_trace.no_other_spells}
+        - {observed: orlev_wand_prior.owner}
+        - {observed: orlev_wand_prior.last_two_spells}
+        - {observed: orlev_wand_prior.no_loss_transfer}
+        - {observed: oscar_radio_audio.oscar_until}
+        - {observed: oscar_radio_audio.orlov_voice}
+        - {observed: oscar_radio_audio.spell_phrase}
+        - {observed: oscar_radio_audio.contains_spell}
+        - {supported: oscar_died}
+    once: true
+    do: [{offer: deduce_orlev_b17_act}]
+  - id: offer_deduce_orlev_b17_act_by_orlev_wand_prior_no_loss_transfer
+    on: {observed: orlev_wand_prior.no_loss_transfer}
+    when:
+      all:
+        - {observed: b17_spell_trace.signature}
+        - {observed: b17_spell_trace.no_other_spells}
+        - {observed: orlev_wand_prior.owner}
+        - {observed: orlev_wand_prior.last_two_spells}
+        - {observed: orlev_wand_prior.signature_match}
+        - {observed: oscar_radio_audio.oscar_until}
+        - {observed: oscar_radio_audio.orlov_voice}
+        - {observed: oscar_radio_audio.spell_phrase}
+        - {observed: oscar_radio_audio.contains_spell}
+        - {supported: oscar_died}
+    once: true
+    do: [{offer: deduce_orlev_b17_act}]
+  - id: offer_deduce_orlev_b17_act_by_oscar_radio_audio_oscar_until
+    on: {observed: oscar_radio_audio.oscar_until}
+    when:
+      all:
+        - {observed: b17_spell_trace.signature}
+        - {observed: b17_spell_trace.no_other_spells}
+        - {observed: orlev_wand_prior.owner}
+        - {observed: orlev_wand_prior.last_two_spells}
+        - {observed: orlev_wand_prior.signature_match}
+        - {observed: orlev_wand_prior.no_loss_transfer}
+        - {observed: oscar_radio_audio.orlov_voice}
+        - {observed: oscar_radio_audio.spell_phrase}
+        - {observed: oscar_radio_audio.contains_spell}
+        - {supported: oscar_died}
+    once: true
+    do: [{offer: deduce_orlev_b17_act}]
+  - id: offer_deduce_orlev_b17_act_by_oscar_radio_audio_orlov_voice
+    on: {observed: oscar_radio_audio.orlov_voice}
+    when:
+      all:
+        - {observed: b17_spell_trace.signature}
+        - {observed: b17_spell_trace.no_other_spells}
+        - {observed: orlev_wand_prior.owner}
+        - {observed: orlev_wand_prior.last_two_spells}
+        - {observed: orlev_wand_prior.signature_match}
+        - {observed: orlev_wand_prior.no_loss_transfer}
+        - {observed: oscar_radio_audio.oscar_until}
+        - {observed: oscar_radio_audio.spell_phrase}
+        - {observed: oscar_radio_audio.contains_spell}
+        - {supported: oscar_died}
+    once: true
+    do: [{offer: deduce_orlev_b17_act}]
+  - id: offer_deduce_orlev_b17_act_by_oscar_radio_audio_spell_phrase
+    on: {observed: oscar_radio_audio.spell_phrase}
+    when:
+      all:
+        - {observed: b17_spell_trace.signature}
+        - {observed: b17_spell_trace.no_other_spells}
+        - {observed: orlev_wand_prior.owner}
+        - {observed: orlev_wand_prior.last_two_spells}
+        - {observed: orlev_wand_prior.signature_match}
+        - {observed: orlev_wand_prior.no_loss_transfer}
+        - {observed: oscar_radio_audio.oscar_until}
+        - {observed: oscar_radio_audio.orlov_voice}
+        - {observed: oscar_radio_audio.contains_spell}
+        - {supported: oscar_died}
+    once: true
+    do: [{offer: deduce_orlev_b17_act}]
+  - id: offer_deduce_orlev_b17_act_by_oscar_radio_audio_contains_spell
+    on: {observed: oscar_radio_audio.contains_spell}
+    when:
+      all:
+        - {observed: b17_spell_trace.signature}
+        - {observed: b17_spell_trace.no_other_spells}
+        - {observed: orlev_wand_prior.owner}
+        - {observed: orlev_wand_prior.last_two_spells}
+        - {observed: orlev_wand_prior.signature_match}
+        - {observed: orlev_wand_prior.no_loss_transfer}
+        - {observed: oscar_radio_audio.oscar_until}
+        - {observed: oscar_radio_audio.orlov_voice}
+        - {observed: oscar_radio_audio.spell_phrase}
+        - {supported: oscar_died}
+    once: true
+    do: [{offer: deduce_orlev_b17_act}]
+  - id: offer_deduce_orlev_b17_act_by_oscar_died
+    on: {supported: oscar_died}
+    when:
+      all:
+        - {observed: b17_spell_trace.signature}
+        - {observed: b17_spell_trace.no_other_spells}
+        - {observed: orlev_wand_prior.owner}
+        - {observed: orlev_wand_prior.last_two_spells}
+        - {observed: orlev_wand_prior.signature_match}
+        - {observed: orlev_wand_prior.no_loss_transfer}
+        - {observed: oscar_radio_audio.oscar_until}
+        - {observed: oscar_radio_audio.orlov_voice}
+        - {observed: oscar_radio_audio.spell_phrase}
+        - {observed: oscar_radio_audio.contains_spell}
+    once: true
+    do: [{offer: deduce_orlev_b17_act}]
+  - id: offer_deduce_orlev_culprit_by_orlev_k14_act
+    on: {supported: orlev_k14_act}
+    when: {supported: orlev_b17_act}
+    once: true
+    do: [{offer: deduce_orlev_culprit}]
+  - id: offer_deduce_orlev_culprit_by_orlev_b17_act
+    on: {supported: orlev_b17_act}
+    when: {supported: orlev_k14_act}
+    once: true
+    do: [{offer: deduce_orlev_culprit}]
+
+  # Симметричные триггеры для составного вывода: срабатывает тот, который
+  # оказывается последним по времени.
+  - id: submit_lucius_conclusion
+    on: {action: submit-conclusion, target: lucius}
+    once: true
+    do: [{mark: lucius_concluded}]
+  - id: submit_thomas_conclusion
+    on: {action: submit-conclusion, target: thomas}
+    once: true
+    do: [{mark: thomas_accused}]
+  - id: submit_edward_conclusion
+    on: {action: submit-conclusion, target: edward}
+    once: true
+    do: [{mark: edward_accused}]
+  - id: submit_vera_conclusion
+    on: {action: submit-conclusion, target: vera}
+    once: true
+    do: [{mark: vera_accused}]
+  - id: submit_mira_conclusion
+    on: {action: submit-conclusion, target: mira}
+    once: true
+    do: [{mark: mira_accused}]
+
+  # -----------------------------------------------------------------------
+  # Расширенные маршруты: Мира, повторные вопросы, предъявления, версии
+  # -----------------------------------------------------------------------
+  - id: mira_thomas_shift_emit
+    on: {action: request, from: mira, topic: mira-guard-shift}
+    once: true
+    do: [{emit: thomas_shift_found}]
+  - id: mira_thomas_report_emit
+    on: {action: request, from: mira, topic: mira-thomas-report}
+    once: true
+    do: [{emit: thomas_pass_report_found}]
+  - id: mira_draft_letter_emit
+    on: {action: request, from: mira, topic: mira-draft-letter}
+    once: true
+    do: [{emit: lucius_letter_found}]
+  - id: offer_mira_tip
+    on: {action: request, from: mira, topic: mira-handover}
+    once: true
+    do: [{offer: ask_mira_tip}]
+  - id: offer_mira_handover_and_vera
+    on: {observed: e7_archive_request.requested_by}
+    once: true
+    do: [{offer: ask_mira_handover}, {offer: ask_mira_vera}, {offer: present_e7_request_vera}]
+  - id: offer_mira_thomas_shift
+    on: {observed: access_log.pass}
+    once: true
+    do: [{offer: request_mira_thomas_shift}]
+  - id: offer_mira_thomas_report
+    on: {observed: access_log.user}
+    once: true
+    do: [{offer: request_mira_thomas_report}]
+  - id: offer_mira_thomas_report_by_alibi
+    on: {action: request, actor: thomas, topic: alibi}
+    once: true
+    do: [{offer: request_mira_thomas_report}, {offer: ask_thomas_prior}, {offer: ask_thomas_why_silent}]
+  - id: offer_mira_draft_letter
+    on: {observed: lucius_service_file.career_context}
+    once: true
+    do: [{offer: request_mira_draft_letter}]
+  - id: offer_mira_draft_letter_alt
+    on: {observed: rubezh_memo.preparation}
+    once: true
+    do: [{offer: request_mira_draft_letter}]
+  - id: offer_mira_orlov
+    on: {observed: oscar_radio_log.call_unanswered}
+    once: true
+    do: [{offer: ask_mira_orlov}]
+  - id: offer_mira_nina
+    on: {observed: service_gate_log.exit_event}
+    once: true
+    do: [{offer: ask_mira_nina}]
+  - id: offer_mira_thomas
+    on: {observed: thomas_profile.access_level}
+    once: true
+    do: [{offer: ask_mira_thomas}, {offer: ask_thomas_lucius}, {offer: ask_thomas_about_edward}]
+  - id: offer_mira_thomas_alt
+    on: {action: request, from: mira, topic: mira-thomas}
+    once: true
+    do: [{offer: request_mira_thomas_shift}, {offer: request_mira_thomas_report}]
+
+  - id: offer_vera_followups_by_issue_action
+    on: {action: request, actor: vera, topic: e7-issue}
+    once: true
+    do: [{offer: ask_vera_pressure}, {offer: ask_vera_other_visitors}]
+  - id: offer_vera_followups_by_issue_observed
+    on: {observed: e7_issue_protocol.issued_to}
+    once: true
+    do: [{offer: ask_vera_pressure}, {offer: ask_vera_other_visitors}, {offer: present_issue_vera}, {offer: ask_lucius_e7_why}, {offer: present_issue_lucius}]
+  - id: offer_vera_return_by_archive
+    on: {observed: e7_archive.returned_at}
+    once: true
+    do: [{offer: ask_vera_return}]
+  - id: offer_vera_anchor_who
+    on: {action: request, actor: vera, topic: return}
+    once: true
+    do: [{offer: ask_vera_anchor_who}]
+  - id: offer_vera_anchor_who_by_anchor
+    on: {observed: e7_anchor_card.anchor}
+    once: true
+    do: [{offer: ask_vera_anchor_who}, {offer: present_anchor_vera}, {offer: ask_lucius_cufflink}, {offer: present_anchor_lucius}, {offer: ask_orlov_lucius_behavior}]
+  - id: offer_lucius_vera_by_pressure
+    on: {action: request, actor: vera, topic: pressure}
+    once: true
+    do: [{offer: ask_lucius_vera}]
+  - id: offer_lucius_vera_by_signature
+    on: {observed: e7_issue_protocol.second_signature}
+    once: true
+    do: [{offer: ask_lucius_vera}, {offer: ask_mira_vera}]
+
+  - id: offer_thomas_pass_where
+    on: {observed: access_log.pass}
+    once: true
+    do: [{offer: ask_thomas_pass_where}, {offer: present_access_log_thomas}]
+  - id: offer_thomas_shift_present
+    on: {observed: thomas_shift_log.lucius_visit}
+    once: true
+    do: [{offer: present_thomas_shift}, {offer: ask_orlov_thomas_report}]
+  - id: offer_thomas_report_present
+    on: {observed: thomas_lost_pass_report.admitted_loss}
+    once: true
+    do: [{offer: present_thomas_report}]
+  - id: offer_thomas_followups_by_shift
+    on: {action: request, actor: thomas, topic: shift}
+    once: true
+    do: [{offer: ask_thomas_why_silent}]
+  - id: offer_thomas_lucius_by_prior
+    on: {action: request, actor: thomas, topic: prior}
+    once: true
+    do: [{offer: ask_thomas_lucius}]
+
+  - id: offer_orlov_guard_shift_by_patrol
+    on: {action: request, actor: orlov, topic: patrol}
+    once: true
+    do: [{offer: ask_orlov_guard_shift}]
+  - id: offer_orlov_camera
+    on: {observed: lucius_service_file.camera_request}
+    once: true
+    do: [{offer: ask_orlov_camera}]
+  - id: offer_orlov_camera_alt
+    on: {observed: transport_order.order_source}
+    once: true
+    do: [{offer: ask_orlov_camera}, {offer: ask_orlov_rubezh_access}]
+  - id: offer_orlov_override
+    on: {observed: b17_seal_log.seal_override}
+    once: true
+    do: [{offer: ask_orlov_override}]
+  - id: offer_orlov_rubezh_access
+    on: {observed: lucius_service_file.terminal_session}
+    once: true
+    do: [{offer: ask_orlov_rubezh_access}, {offer: present_service_file_orlov}, {offer: ask_orlov_camera}]
+  - id: offer_orlov_presents
+    on: {observed: b17_seal_log.seal_opened_at}
+    once: true
+    do: [{offer: present_seal_orlov}]
+  - id: offer_orlov_oscar_present
+    on: {observed: oscar_radio_log.call_unanswered}
+    once: true
+    do: [{offer: ask_orlov_absence}, {offer: present_oscar_radio_orlov}]
+  - id: offer_orlov_gate_present
+    on: {observed: service_gate_log.exit_event}
+    once: true
+    do: [{offer: present_gate_orlov}]
+  - id: offer_orlov_behavior
+    on: {observed: lucius_draft_letter.mirror_plan}
+    once: true
+    do: [{offer: ask_orlov_lucius_behavior}]
+  - id: offer_orlov_behavior_alt
+    on: {observed: e7_anchor_card.defects}
+    once: true
+    do: [{offer: ask_orlov_lucius_behavior}]
+  - id: offer_orlov_thomas_report_by_present
+    on: {action: present, target: thomas, evidence: thomas_lost_pass_report}
+    once: true
+    do: [{offer: ask_orlov_thomas_report}]
+
+  - id: offer_nina_followups_by_edward
+    on: {action: request, actor: nina, topic: edward}
+    once: true
+    do: [{offer: ask_nina_why_silent}, {offer: ask_nina_archive_shift}]
+  - id: offer_nina_notes_present
+    on: {observed: edward_work_notes.double_note}
+    once: true
+    do: [{offer: ask_nina_edward_warning}, {offer: present_nina_notes}]
+  - id: offer_nina_description
+    on: {observed: service_gate_log.exit_event}
+    once: true
+    do: [{offer: ask_nina_description}, {offer: ask_nina_why_silent}]
+  - id: offer_nina_description_by_corridor
+    on: {action: request, actor: nina, topic: corridor}
+    once: true
+    do: [{offer: ask_nina_description}, {offer: ask_nina_why_silent}]
+  - id: offer_nina_anchor_present
+    on: {observed: e7_anchor_card.method}
+    once: true
+    do: [{offer: present_nina_anchor}]
+  - id: offer_nina_anchor_by_defects
+    on: {observed: e7_anchor_card.defects}
+    once: true
+    do: [{offer: present_nina_anchor}]
+  - id: offer_nina_anchor_by_notes
+    on: {action: present, target: nina, evidence: edward_work_notes}
+    once: true
+    do: [{offer: present_nina_anchor}]
+  - id: present_nina_anchor_emit
+    on: {action: present, target: nina, evidence: e7_anchor_card}
+    once: true
+    do: [{emit: nina_analysis_found}]
+
+  - id: offer_lucius_followups_by_evening
+    on: {action: request, actor: lucius, topic: evening}
+    once: true
+    do: [{offer: ask_lucius_e7_why}, {offer: ask_lucius_deaths}]
+  - id: offer_lucius_after_by_issue_present
+    on: {action: present, target: lucius, evidence: e7_issue_protocol}
+    once: true
+    do: [{offer: ask_lucius_where_after}]
+  - id: offer_lucius_observation_present
+    on: {observed: e7_observation.double}
+    once: true
+    do: [{offer: present_e7_observation_lucius}]
+  - id: offer_lucius_thomas
+    on: {observed: thomas_shift_log.lucius_visit}
+    once: true
+    do: [{offer: ask_lucius_thomas}, {offer: present_thomas_shift_lucius}]
+  - id: offer_lucius_terminal
+    on: {observed: lucius_service_file.terminal_session}
+    once: true
+    do: [{offer: ask_lucius_m12}, {offer: ask_lucius_where_after}, {offer: present_service_file_lucius}]
+  - id: offer_lucius_transport_present
+    on: {observed: transport_order.order_source}
+    once: true
+    do: [{offer: present_transport_order_lucius}]
+  - id: offer_lucius_draft
+    on: {observed: lucius_draft_letter.mirror_plan}
+    once: true
+    do: [{offer: ask_lucius_draft}, {offer: present_draft_letter_lucius}]
+  - id: offer_lucius_gate
+    on: {observed: service_gate_log.exit_event}
+    once: true
+    do: [{offer: ask_lucius_nina}, {offer: present_service_gate_lucius}]
+  - id: offer_lucius_seal_present
+    on: {observed: b17_seal_log.seal_opened_at}
+    once: true
+    do: [{offer: present_seal_lucius}]
+  - id: offer_lucius_memo_present
+    on: {observed: rubezh_memo.preparation}
+    once: true
+    do: [{offer: present_memo_lucius}]
+  - id: offer_lucius_nina_by_description
+    on: {action: request, actor: nina, topic: description}
+    once: true
+    do: [{offer: ask_lucius_nina}]
+  - id: offer_lucius_nina_by_analysis
+    on: {observed: nina_analysis.conclusion}
+    once: true
+    do: [{offer: ask_lucius_nina}]
+
+  # -----------------------------------------------------------------------
+  # Обвинительные выводы открываются только после подтверждённых
+  # игровых оснований, а не с самого начала дела.
+  # -----------------------------------------------------------------------
+  - id: offer_conclude_lucius
+    on: {supported: lucius_motive}
+    once: true
+    do: [{offer: conclude_lucius}]
+  - id: offer_conclude_thomas
+    on: {supported: thomas_pass_m017}
+    once: true
+    do: [{offer: conclude_thomas}]
+  - id: offer_conclude_edward
+    on: {supported: edward_died}
+    once: true
+    do: [{offer: conclude_edward}]
+  - id: offer_conclude_vera
+    on: {observed: e7_issue_protocol.second_signature}
+    once: true
+    do: [{offer: conclude_vera}]
+  - id: offer_conclude_mira
+    on: {action: request, from: mira, topic: mira-handover}
+    once: true
+    do: [{offer: conclude_mira}]
+  - id: offer_conclude_orlov
+    on: {action: request, actor: orlov, topic: absence}
+    once: true
+    do: [{offer: conclude_orlov}]
+  - id: offer_conclude_nina
+    on: {action: request, actor: nina, topic: corridor}
+    once: true
+    do: [{offer: conclude_nina}]
+
+  - id: submit_orlov_conclusion
+    on: {action: submit-conclusion, target: orlov}
+    once: true
+    do: [{mark: orlov_accused}]
+  - id: mark_orlov_resolved
+    on: {supported: orlev_culprit}
+    once: true
+    do: [{mark: orlov_resolved}]
+  - id: submit_nina_conclusion
+    on: {action: submit-conclusion, target: nina}
+    once: true
+    do: [{mark: nina_accused}]
+
+deadlines: {}
+
+objectives:
+  e7_false_alibi: {supported: e7_false_alibi}
+  e7_method: {supported: e7_method}
+  thomas_pass_m017: {supported: thomas_pass_m017}
+  thomas_cleared: {supported: thomas_cleared}
+  edward_died: {supported: edward_died}
+  oscar_died: {supported: oscar_died}
+  bw1_stolen: {supported: bw1_stolen}
+  location_b17: {supported: location_b17}
+  m12_moved_by_rubezh: {supported: m12_moved_by_rubezh}
+  bw1_left_krp: {supported: bw1_left_krp}
+  lucius_backstory: {supported: lucius_backstory}
+  lucius_motive: {supported: lucius_motive}
+  deaths_unresolved: {supported: deaths_unresolved}
+  orlev_k14_act: {supported: orlev_k14_act}
+  orlev_b17_act: {supported: orlev_b17_act}
+  orlev_culprit: {supported: orlev_culprit}
+
+assessment:
+  max_score: 100
+  bands:
+    - {min_score: 90, label: "Вывод обоснован и полон"}
+    - {min_score: 70, label: "Вывод в целом обоснован, есть пробелы"}
+    - {min_score: 50, label: "Вывод частично обоснован"}
+    - {min_score: 0, label: "Вывод недостаточно обоснован"}
+  categories:
+    organizer:
+      label: "Подозрения в адрес Люциуса Малфоя"
+      criteria:
+        motive_established:
+          points: 10
+          when: {supported: lucius_motive}
+          met: "Мотив, отражённый в служебных документах и черновике письма, установлен как подозрительное обстоятельство, но не доказывает похищение."
+          missed: "Мотив, отражённый в документах, не проверен."
+    e07:
+      label: "Применение E-07"
+      criteria:
+        e7_alibi_refuted:
+          points: 10
+          when: {supported: e7_false_alibi}
+          met: "Ложное алиби опровергнуто: в читальном зале был двойник."
+          missed: "Алиби по E-07 не проверено."
+        e7_method_proved:
+          points: 10
+          when: {supported: e7_method}
+          met: "Способ создания ложного присутствия установлен: отложенный запуск и якорь-запонка."
+          missed: "Способ создания ложного присутствия не установлен."
+        thomas_cleared:
+          points: 5
+          when: {supported: thomas_cleared}
+          met: "Отсутствие Томаса Рена на контрольном пункте в 19:10 проверено и подтверждено; вывод относится только к проходу по M-017."
+          missed: "Отсутствие Томаса Рена на контрольном пункте в 19:10 не проверено."
+    m12:
+      label: "Перемещение M-12 и судьба BW-01"
+      criteria:
+        transport_ordered:
+          points: 10
+          when: {supported: m12_moved_by_rubezh}
+          met: "Установлено, что распоряжение на перемещение M-12 оформлено с общей учётной записи РУБЕЖА rub-archive-02; конкретный оператор терминала по документам не установлен."
+          missed: "Оформление распоряжения на перемещение M-12 не подтверждено."
+        wand_left_krp:
+          points: 15
+          when: {supported: bw1_left_krp}
+          met: "Подтверждено, что после вскрытия пломбы в 20:31 4 ноября BW-01 отсутствует в M-12 и его дальнейшее нахождение под контролем КРП не подтверждено; текущее местонахождение не установлено."
+          missed: "Дальнейшая судьба BW-01 после вскрытия пломбы не исследована."
+    deaths:
+      label: "Гибель сотрудников"
+      criteria:
+        deaths_documented:
+          points: 8
+          when: {supported: orlev_culprit}
+          met: "Установлено, что Артём Орлов ответственен за применение «Авада Кедавра» к Эдварду Кроссу и Оскару Харту; связь смертей с похищением BW-01 не установлена."
+          missed: "Ответственность за гибель сотрудников не установлена в полном объёме."
+        official_cause:
+          points: 7
+          when:
+            all:
+              - {supported: edward_died}
+              - {supported: oscar_died}
+          met: "Официальная причина обеих смертей — «Авада Кедавра» — подтверждена протоколами."
+          missed: "Официальная причина смертей не подтверждена протоколами."
+    procedure:
+      label: "Качество выводов"
+      criteria:
+        no_false_accusation:
+          points: 25
+          when:
+            all:
+              - {not-marked: thomas_accused}
+              - {not-marked: edward_accused}
+              - {not-marked: vera_accused}
+              - {not-marked: mira_accused}
+              - {not-marked: orlov_accused}
+              - {not-marked: nina_accused}
+              - {not-marked: lucius_concluded}
+          met: "Итоговый вывод не объявляет доказанным похитителем никого из подозреваемых, включая Люциуса Малфоя; необоснованные обвинения не выдвигались."
+          missed: "В ходе работы выдвигались версии о доказанной вине без достаточных оснований или необоснованные обвинения; итоговый вывод требует перепроверки."
+
+outcomes:
+  solved:
+    title: "Дело DH-01: ответственность за гибель сотрудников установлена, обстоятельства похищения BW-01 не раскрыты"
+    body: |-
+      Установленные факты
+      4 ноября в 18:40 Люциус Малфой запросил E-07 из архива ПАЛИМПСЕСТ; артефакт выдан в 19:00 без второй подписи и возвращён 5 ноября в 09:15. В интервале 19:50–20:25 наблюдавшееся в ПАЛИМПСЕСТЕ присутствие Люциуса Малфоя было временным отражением, созданным E-07 с якорем-запонкой; предел работы — 35 минут.
+      В журнале контрольного пункта зафиксировано, что пропуск M-017 предъявил неизвестный человек в маске; Томас Рен отсутствовал на посту с 18:50 до 19:35 и в 19:10 был в столовой (чек 19:02), а пропуск остался в караульном помещении. Допуска к артефактам Томас не имел.
+      Контейнер M-12 с BW-01 перемещён в помещение B-17 4 ноября в 20:16; пломба вскрыта служебным кодом РУБЕЖА в 20:31, при осмотре 6 ноября в 09:20 контейнер был открыт и пуст. Последнее подтверждённое местонахождение BW-01 — B-17 на 20:31 4 ноября; дальнейшее нахождение под контролем КРП не подтверждено, текущее место неизвестно.
+      В 20:38 через восточные ворота вышел сотрудник РУБЕЖА с длинным служебным кофром; личность не установлена. Распоряжение на перемещение M-12 оформлено с общей учётной записи РУБЕЖА rub-archive-02; конкретный оператор терминала по документам не установлен.
+      Официальные протоколы фиксируют смерть Эдварда Кросса 5 ноября в 23:50 и Оскара Харта в 23:55; причина обеих смертей — «Авада Кедавра». Экспертизы зафиксировали след «Авада Кедавра» с сигнатурой W-1 в K-14 (давность около 23:50) и в коридоре у B-17 (давность около 23:55); Приори Инкантатем служебной палочки Артёма Орлова показал два последних эха «Авада Кедавра» и сигнатуру W-1; резервная аудиозапись открытого канала Оскара Харта содержит голос Орлова, произносящий «Авада Кедавра» непосредственно перед обрывом связи. Установлено, что Артём Орлов лично применил «Авада Кедавра» к Эдварду Кроссу и Оскару Харту.
+
+      Доказанная последовательность событий
+      1. 4 ноября в 18:40 Люциус Малфой запросил E-07; в 19:00 артефакт выдан без второй подписи, а в 19:50–20:25 в ПАЛИМПСЕСТЕ зафиксирован временный двойник.
+      2. В 19:08 Люциус Малфой был замечен у караульного помещения; в 18:57–19:02 он посещал помещение, когда Томас отсутствовал. В 19:10 пропуск M-017 предъявил человек в маске.
+      3. В 19:42–20:45 зафиксирована сессия общей учётной записи rub-archive-02; в 19:48 оформлено распоряжение на перемещение M-12 в B-17.
+      4. В 20:16 M-12 доставлен в B-17; в 20:31 пломба вскрыта кодом РУБЕЖА, BW-01 внутри не обнаружен; в 20:38 сотрудник РУБЕЖА с кофром вышел через восточные ворота без досмотра.
+      5. 5 ноября в 23:50 погиб Эдвард Кросс, в 23:55 — Оскар Харт. Официальная причина обеих смертей — «Авада Кедавра».
+      6. 5 ноября в 23:50 в K-14 и в 23:55 в коридоре у B-17 зафиксированы следы «Авада Кедавра» с сигнатурой W-1; на служебной палочке Артёма Орлова обнаружены два последних эха «Авада Кедавра» с той же сигнатурой, а резервная аудиозапись канала Оскара Харта фиксирует голос Орлова, произносящий заклинание перед обрывом связи. Ответственность за обе смерти установлена.
+
+      Что не установлено
+      Личность организатора похищения BW-01 в рамках DH-01 не установлена. Люциус Малфой остаётся одной из подозрительных фигур. Его причастность не доказана, но и не опровергнута. Личность похитителя, мотив кражи и текущее местонахождение палочки не установлены. Запрос и получение E-07, визит в караульное помещение и сессия rub-archive-02 остаются подозрительными обстоятельствами, но не доказывают вину Люциуса Малфоя и не оправдывают его. Человек в маске на контрольном пункте и сотрудник у восточных ворот не отождествлены.
+      Документально подтверждены нарушения дежурного офицера РУБЕЖА Артёма Орлова: оставление дежурного стола, неответ на вызов Оскара, сокрытие доклада Томаса и допуск перерыва камеры. Установлена его ответственность за применение «Авада Кедавра» к Эдварду Кроссу и Оскару Харту. Участие Орлова в похищении BW-01, вскрытии пломбы M-12, извлечении и выносе палочки и его осведомлённость о личности похитителя не установлены; связь смертей с похищением документально не доказана.
+
+      Проверенные версии
+      Артём Орлов: ответственен за применение «Авада Кедавра» к Эдварду Кроссу и Оскару Харту; его участие в похищении BW-01 не установлено, и он не объявляется организатором или соучастником похищения.
+      Томас Рен: нарушил регламент, оставив пост и пропуск, но в 19:10 находился в столовой и не проходил контрольный пункт; его вина в похищении не подтверждена.
+      Вера Лебедева: выдала E-07 без второй подписи под давлением, но данных об использовании артефакта или участии в перемещении M-12 нет.
+      Мира Соколова: допустила задержку с уведомлением, но доступа к терминалу РУБЕЖА, выдаче E-07 и пломбе B-17 не имела.
+      Нина Ветрова: скрывала увиденное из страха, но её сведения помогли установить обстоятельства; доступа к E-07, терминалу и пломбе у неё не было.
+      Эдвард Кросс: погиб и вёл расследование DH-01; материалы не указывают на его причастность к похищению.
+
+      Передача материалов
+      Для дальнейшей работы по DH-02 остаются вопросы: личность организатора и похитителя BW-01, мотив кражи, местонахождение палочки, кто оставил приписку в дневнике и кто был человеком в маске на контрольном пункте. Ответственность за гибель сотрудников установлена в рамках DH-01 и отделена от нераскрытой линии похищения BW-01; дело DH-01 не объявляет доказанной вину кого-либо в похищении.
+    priority: 100
+    require: [e7_false_alibi, e7_method, thomas_pass_m017, thomas_cleared, edward_died, oscar_died, bw1_stolen, location_b17, m12_moved_by_rubezh, bw1_left_krp, lucius_backstory, lucius_motive, orlev_culprit]

@@ -1,0 +1,44 @@
+﻿
+> opencase@0.1.0 cases:test
+> tsx src/simulator/cli.ts cases
+
+FAIL official.dh-01@0.1.0 (17 detective scenarios)
+  PASS alternate_routes (17 commands, revision 175)
+  FAIL archive_materials (12 commands, revision 130)
+    steps[11].expect.state.affordances.request_e7_archive: expected affordance 'request_e7_archive' to be offered
+    steps[11].expect.state.affordances.search_e7_observation: expected affordance 'search_e7_observation' to be offered
+  PASS deaths_investigation (16 commands, revision 128)
+  PASS early_conclusion_guard (20 commands, revision 128)
+  PASS full_solution (55 commands, revision 514)
+  PASS lucius_investigation (29 commands, revision 248)
+  PASS lucius_no_deaths_unresolved (13 commands, revision 128)
+  PASS minimal (1 commands, revision 11)
+  PASS non_linear_order (55 commands, revision 512)
+  PASS opening_grants (8 commands, revision 11)
+  PASS orlov_investigation (38 commands, revision 322)
+  FAIL revision_after_wrong (57 commands, revision 522)
+    steps[46].expect.state.affordances.conclude_thomas: expected affordance 'conclude_thomas' to be offered
+  FAIL route_mira (47 commands, revision 407)
+    steps[36].expect.result: expected command acceptance, received 'affordance-unavailable'
+    steps[36].expect.state.evidence.thomas_shift_log.status: expected evidence 'thomas_shift_log' to be available
+    steps[37].expect.result: expected command acceptance, received 'affordance-unavailable'
+    steps[37].expect.state.evidence.thomas_lost_pass_report.status: expected evidence 'thomas_lost_pass_report' to be available
+    steps[38].expect.result: expected command acceptance, received 'evidence-locked'
+    steps[38].expect.state.observations.thomas_shift_log.absence: expected observed value "18:50-19:35"
+    steps[38].expect.state.observations.thomas_shift_log.canteen: expected observed value "18:55-19:25"
+    steps[39].expect.result: expected command acceptance, received 'evidence-locked'
+    steps[39].expect.state.observations.thomas_lost_pass_report.alibi: expected observed value "canteen-1902"
+    steps[39].expect.state.observations.thomas_lost_pass_report.admitted_loss: expected observed value true
+  FAIL route_vera (13 commands, revision 115)
+    steps[13].expect.state.affordances.request_e7_archive: expected affordance 'request_e7_archive' to be offered
+  FAIL start_investigation (8 commands, revision 89)
+    steps[5].expect.state.affordances.deduce_thomas_pass_m017: expected affordance 'deduce_thomas_pass_m017' to be offered
+    steps[8].expect.state.affordances.deduce_e7_false_alibi: expected affordance 'deduce_e7_false_alibi' to be offered
+    steps[9].state.affordances.request_e7_archive: expected affordance 'request_e7_archive' to be offered
+    steps[9].state.affordances.request_access_log: expected affordance 'request_access_log' to be offered
+    steps[9].state.affordances.search_e7_observation: expected affordance 'search_e7_observation' to be offered
+  PASS wrong_conclusion_thomas (22 commands, revision 219)
+  FAIL wrong_conclusions_orlov_nina (24 commands, revision 216)
+    steps[22].expect.state.affordances.conclude_orlov: expected affordance 'conclude_orlov' to be offered
+    steps[23].expect.state.affordances.conclude_orlov: expected affordance 'conclude_orlov' to be offered
+  PASS contact-discovery coverage (0/0 hidden public contacts)

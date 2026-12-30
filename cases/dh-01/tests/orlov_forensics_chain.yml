@@ -1,0 +1,312 @@
+schema: case-test/v0.1
+case:
+  id: official.dh-01
+  version: 0.1.0
+scenario:
+  id: orlov_forensics_chain
+  perspective: detective
+  description: "Orlov forensics chain: new evidence is hidden at start and obtainable only through the offered Mira requests; incomplete combinations do not offer or accept the act deductions; full trace + wand + protocol proof establishes the K-14 act, full trace + wand + audio + protocol proof establishes the B-17 act, and both acts establish responsibility for both deaths without solving the BW-01 theft."
+  steps:
+    - expect:
+        state:
+          status: active
+          evidence:
+            k14_spell_trace: hidden
+            b17_spell_trace: hidden
+            orlev_wand_prior: hidden
+            oscar_radio_audio: hidden
+            orlev_access_log: hidden
+            orlev_radio_log: hidden
+            orlev_token_radio_issue_log: hidden
+            edward_inspection_notice: hidden
+            orlev_duty_journal_audit: hidden
+          affordances:
+            request_forensic_trace: hidden
+            request_orlov_wand_check: hidden
+            request_radio_audio: hidden
+            request_orlov_access_log: hidden
+            request_orlov_radio_log: hidden
+            request_orlov_token_issue: hidden
+            request_edward_inspection_notice: hidden
+            request_orlov_journal_audit: hidden
+            deduce_orlev_k14_act: hidden
+            deduce_orlev_b17_act: hidden
+            deduce_orlev_culprit: hidden
+          deductions:
+            orlev_k14_act: unknown
+            orlev_b17_act: unknown
+            orlev_culprit: unknown
+          outcome: null
+          assessment: null
+    - detective.act:
+        action: request
+        from: mira
+        topic: e7-archive
+      expect:
+        result:
+          status: accepted
+    - detective.observe: e7_archive_request
+      expect:
+        result:
+          status: accepted
+    - detective.act:
+        action: search
+        query: Авада Кедавра
+      expect:
+        result:
+          status: accepted
+    - detective.observe: edward_killed_protocol
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            edward_killed_protocol: observed
+          affordances:
+            request_forensic_trace: offered
+            request_orlov_wand_check: hidden
+            request_radio_audio: hidden
+    - detective.observe: oscar_killed_protocol
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            oscar_killed_protocol: observed
+          affordances:
+            request_forensic_trace: offered
+            request_radio_audio: hidden
+    - detective.deduce: edward_died
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            edward_died: supported
+    - detective.deduce: oscar_died
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            oscar_died: supported
+    - detective.act:
+        action: request
+        from: mira
+        topic: mira-oscar-radio
+      expect:
+        result:
+          status: accepted
+    - detective.observe: oscar_radio_log
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            oscar_radio_log: observed
+          affordances:
+            request_radio_audio: offered
+            ask_orlov_absence: offered
+            request_orlov_wand_check: hidden
+    - detective.act:
+        action: request
+        from: mira
+        topic: radio-audio
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            oscar_radio_audio: available
+    - detective.observe: oscar_radio_audio
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            oscar_radio_audio: observed
+          observations:
+            oscar_radio_audio.oscar_voice: oscar
+            oscar_radio_audio.orlov_voice: orlov
+            oscar_radio_audio.spell_phrase: ava-da-kedavra
+            oscar_radio_audio.contains_spell: true
+            oscar_radio_audio.oscar_until: "23:54"
+            oscar_radio_audio.orlov_at: immediate-before-23:55
+            oscar_radio_audio.time_window: 23:47-23:55
+          affordances:
+            deduce_orlev_k14_act: hidden
+            deduce_orlev_b17_act: hidden
+            deduce_orlev_culprit: hidden
+    - detective.deduce: orlev_k14_act
+      expect:
+        result: {status: denied, code: affordance-unavailable}
+        state:
+          deductions:
+            orlev_k14_act: unknown
+          outcome: null
+    - detective.act:
+        action: request
+        actor: orlov
+        topic: absence
+      expect:
+        result:
+          status: accepted
+        state:
+          affordances:
+            request_forensic_trace: offered
+            request_orlov_wand_check: offered
+            request_orlov_access_log: offered
+            request_orlov_radio_log: offered
+            request_orlov_token_issue: offered
+            request_edward_inspection_notice: offered
+            request_orlov_journal_audit: offered
+            conclude_orlov: offered
+            deduce_orlev_k14_act: hidden
+            deduce_orlev_b17_act: hidden
+    - detective.act:
+        action: request
+        from: mira
+        topic: forensic-trace
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            k14_spell_trace: available
+            b17_spell_trace: available
+    - detective.observe: k14_spell_trace
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            k14_spell_trace: observed
+          observations:
+            k14_spell_trace.signature: W-1
+            k14_spell_trace.duration: "23:50"
+            k14_spell_trace.no_other_spells: true
+            k14_spell_trace.place: k14
+            k14_spell_trace.time: "23:50"
+          affordances:
+            deduce_orlev_k14_act: hidden
+            deduce_orlev_b17_act: hidden
+    - detective.observe: b17_spell_trace
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            b17_spell_trace: observed
+          observations:
+            b17_spell_trace.signature: W-1
+            b17_spell_trace.duration: "23:55"
+            b17_spell_trace.no_other_spells: true
+            b17_spell_trace.general_zone: true
+            b17_spell_trace.place: b17-corridor
+            b17_spell_trace.time: "23:55"
+          affordances:
+            deduce_orlev_k14_act: hidden
+            deduce_orlev_b17_act: hidden
+            deduce_orlev_culprit: hidden
+    - detective.deduce: orlev_k14_act
+      expect:
+        result: {status: denied, code: affordance-unavailable}
+        state:
+          deductions:
+            orlev_k14_act: unknown
+    - detective.deduce: orlev_b17_act
+      expect:
+        result: {status: denied, code: affordance-unavailable}
+        state:
+          deductions:
+            orlev_b17_act: unknown
+    - detective.deduce: orlev_culprit
+      expect:
+        result: {status: denied, code: affordance-unavailable}
+        state:
+          deductions:
+            orlev_culprit: unknown
+    - detective.act:
+        action: request
+        from: mira
+        topic: orlov-wand-check
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            orlev_wand_prior: available
+    - detective.observe: orlev_wand_prior
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            orlev_wand_prior: observed
+          observations:
+            orlev_wand_prior.owner: orlov
+            orlev_wand_prior.registered: orlov
+            orlev_wand_prior.excised: 6 Nov
+            orlev_wand_prior.last_two_spells: two-avada-kedavra
+            orlev_wand_prior.signature: W-1
+            orlev_wand_prior.signature_match: true
+            orlev_wand_prior.no_loss_transfer: true
+          affordances:
+            deduce_orlev_k14_act: offered
+            deduce_orlev_b17_act: offered
+            deduce_orlev_culprit: hidden
+    - detective.deduce: orlev_k14_act
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            orlev_k14_act: supported
+            orlev_b17_act: unknown
+            orlev_culprit: unknown
+          affordances:
+            deduce_orlev_b17_act: offered
+            deduce_orlev_culprit: hidden
+          status: active
+          outcome: null
+    - detective.deduce: orlev_culprit
+      expect:
+        result: {status: denied, code: affordance-unavailable}
+        state:
+          deductions:
+            orlev_culprit: unknown
+    - detective.deduce: orlev_b17_act
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            orlev_k14_act: supported
+            orlev_b17_act: supported
+            orlev_culprit: unknown
+          affordances:
+            deduce_orlev_culprit: offered
+          status: active
+          outcome: null
+    - detective.deduce: orlev_culprit
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            orlev_k14_act: supported
+            orlev_b17_act: supported
+            orlev_culprit: supported
+            bw1_stolen: unknown
+            location_b17: unknown
+            deaths_unresolved: unknown
+          evidence:
+            bw1_card: hidden
+            orlev_access_log: hidden
+            orlev_radio_log: hidden
+            orlev_token_radio_issue_log: hidden
+            edward_inspection_notice: hidden
+            orlev_duty_journal_audit: hidden
+          status: active
+          outcome: null
+          assessment: null

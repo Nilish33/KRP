@@ -1,0 +1,28 @@
+# Dependencies
+node_modules
+
+# Production build
+dist
+*.log
+
+# IDE
+.vscode
+.idea
+
+# Temp files
+*.tmp
+*.temp
+
+# Environment
+.env
+
+# KRP specific
+*.source.ir.json
+*.kernel.ir.json
+*.public.json
+*.ru.public.json
+.tr.public.json
+
+# Runtime outputs
+.build
+.cache

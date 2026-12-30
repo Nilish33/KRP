@@ -1,0 +1,678 @@
+schema: case-test/v0.1
+case:
+  id: official.dh-01
+  version: 0.1.0
+scenario:
+  id: non_linear_order
+  perspective: detective
+  description: "Non-linear playthrough: start with the access-log and Thomas branches, request both archive and shift materials together, investigate deaths before the wand chain, and still reach the same final solved state with score 100."
+  steps:
+    - expect:
+        state:
+          status: active
+          evidence:
+            edward_diary: available
+            e7_archive_request: hidden
+            access_log: hidden
+            death_scene_protocol: hidden
+          affordances:
+            request_e7_archive: offered
+            request_access_log: offered
+            search_e7_observation: offered
+            conclude_lucius: hidden
+            conclude_thomas: hidden
+            conclude_edward: hidden
+            conclude_vera: hidden
+            conclude_mira: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+          deductions:
+            e7_false_alibi: unknown
+            thomas_pass_m017: unknown
+            edward_died: unknown
+            oscar_died: unknown
+            bw1_stolen: unknown
+            location_b17: unknown
+            lucius_backstory: unknown
+            lucius_motive: unknown
+            deaths_unresolved: unknown
+          final_conclusion: null
+          outcome: null
+          assessment: null
+    - detective.observe: edward_diary
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            edward_diary: observed
+          observations:
+            edward_diary.owner: edward
+            edward_diary.postscript: ВЫ МЕНЯ НЕ НАЙДЁТЕ.
+    - detective.act:
+        action: request
+        from: mira
+        topic: access-log
+      expect:
+        result:
+          status: accepted
+    - detective.observe: access_log
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            access_log: observed
+          observations:
+            access_log.pass: M-017
+            access_log.user: unknown masked person
+            access_log.at: 19:10
+    - detective.observe: thomas_profile
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            thomas_profile: observed
+          observations:
+            thomas_profile.pass: M-017
+            thomas_profile.access_level: support
+    - detective.deduce: thomas_pass_m017
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            thomas_pass_m017: supported
+          affordances:
+            conclude_thomas: offered
+            conclude_lucius: hidden
+            conclude_edward: hidden
+            conclude_vera: hidden
+            conclude_mira: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+    - detective.act:
+        action: request
+        from: mira
+        topic: mira-guard-shift
+      expect:
+        result:
+          status: accepted
+    - detective.act:
+        action: request
+        from: mira
+        topic: mira-thomas-report
+      expect:
+        result:
+          status: accepted
+    - detective.act:
+        action: request
+        from: mira
+        topic: e7-archive
+      expect:
+        result:
+          status: accepted
+    - detective.observe: e7_archive_request
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            e7_archive_request: observed
+          observations:
+            e7_archive_request.requested_by: lucius
+            e7_archive_request.requested_at: 18:40
+            e7_archive_request.archive: palimpsest
+    - detective.observe: thomas_shift_log
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            thomas_shift_log: observed
+          observations:
+            thomas_shift_log.absence: 18:50-19:35
+            thomas_shift_log.pass_left: true
+            thomas_shift_log.lucius_visit: 18:57-19:02
+            thomas_shift_log.canteen: 18:55-19:25
+    - detective.observe: thomas_lost_pass_report
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            thomas_lost_pass_report: observed
+          observations:
+            thomas_lost_pass_report.alibi: canteen-1902
+            thomas_lost_pass_report.receipt_time: 19:02
+            thomas_lost_pass_report.admitted_loss: true
+            thomas_lost_pass_report.fear: dismissal
+    - detective.deduce: thomas_cleared
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            thomas_cleared: supported
+          final_conclusion: null
+          status: active
+          outcome: null
+    - detective.act:
+        action: request
+        from: mira
+        topic: mira-e7-issue
+      expect:
+        result:
+          status: accepted
+    - detective.observe: e7_issue_protocol
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            e7_issue_protocol: observed
+          observations:
+            e7_issue_protocol.issued_to: lucius
+            e7_issue_protocol.issued_at: 19:00
+            e7_issue_protocol.issued_by: vera
+            e7_issue_protocol.second_signature: false
+            e7_issue_protocol.returned_at: 09:15
+    - detective.observe: e7_archive
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            e7_archive: observed
+          observations:
+            e7_archive.returned_at: 09:15
+            e7_archive.function: reflection
+    - detective.act:
+        action: request
+        from: mira
+        topic: e7-anchor
+      expect:
+        result:
+          status: accepted
+    - detective.act:
+        action: search
+        query: E-07 отражение
+      expect:
+        result:
+          status: accepted
+    - detective.observe: e7_anchor_card
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            e7_anchor_card: observed
+          observations:
+            e7_anchor_card.method: delayed-anchor-reflection
+            e7_anchor_card.window_limit: 35
+            e7_anchor_card.anchor: cufflink-m-lucius
+            e7_anchor_card.defects: mirror-ring-repeat
+    - detective.observe: e7_observation
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            e7_observation: observed
+          observations:
+            e7_observation.window_from: 19:50
+            e7_observation.window_to: 20:25
+            e7_observation.apparent_place: palimpsest
+            e7_observation.double: true
+    - detective.deduce: e7_false_alibi
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            e7_false_alibi: supported
+    - detective.deduce: e7_method
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            e7_method: supported
+    - detective.act:
+        action: search
+        query: Авада Кедавра
+      expect:
+        result:
+          status: accepted
+    - detective.observe: edward_killed_protocol
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            edward_killed_protocol: observed
+          observations:
+            edward_killed_protocol.victim: edward
+            edward_killed_protocol.cause: ava-da-kedavra
+    - detective.observe: oscar_killed_protocol
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            oscar_killed_protocol: observed
+          observations:
+            oscar_killed_protocol.victim: oscar
+            oscar_killed_protocol.cause: ava-da-kedavra
+    - detective.deduce: edward_died
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            edward_died: supported
+    - detective.deduce: oscar_died
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            oscar_died: supported
+    - detective.act:
+        action: request
+        from: mira
+        topic: mira-oscar-radio
+      expect:
+        result:
+          status: accepted
+    - detective.observe: oscar_radio_log
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            oscar_radio_log: observed
+          observations:
+            oscar_radio_log.noise: 23:38
+            oscar_radio_log.call_unanswered: 23:41
+            oscar_radio_log.final_entry: 23:47-enters-b17
+            oscar_radio_log.death_time: 23:55
+    - detective.act:
+        action: request
+        from: mira
+        topic: mira-death-scene
+      expect:
+        result:
+          status: accepted
+    - detective.observe: death_scene_protocol
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            death_scene_protocol: observed
+          observations:
+            death_scene_protocol.edward_scene: 23:50-ava-da-kedavra
+            death_scene_protocol.oscar_scene: 23:55-ava-da-kedavra
+            death_scene_protocol.scene_findings: m12-open-empty
+            death_scene_protocol.killer_established: false
+    - detective.deduce: deaths_unresolved
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            deaths_unresolved: supported
+            edward_died: supported
+            oscar_died: supported
+          affordances:
+            conclude_edward: offered
+            conclude_orlov: hidden
+          status: active
+    - detective.act:
+        action: search
+        query: Бузинная палочка
+      expect:
+        result:
+          status: accepted
+    - detective.observe: bw1_card
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            bw1_card: observed
+          observations:
+            bw1_card.name: Бузинная палочка
+            bw1_card.origin: returned to the tomb of Albus Dumbledore
+            bw1_card.status: stolen
+    - detective.deduce: bw1_stolen
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            bw1_stolen: supported
+    - detective.act:
+        action: search
+        query: транспорт M-12
+      expect:
+        result:
+          status: accepted
+    - detective.observe: m12_transport
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            m12_transport: observed
+          observations:
+            m12_transport.container: m12
+            m12_transport.moved_to: b17
+            m12_transport.moved_at: 20:16
+            m12_transport.cargo: bw1
+            m12_transport.return_confirmed: false
+    - detective.deduce: location_b17
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            location_b17: supported
+    - detective.act:
+        action: request
+        from: mira
+        topic: mira-transport-order
+      expect:
+        result:
+          status: accepted
+    - detective.observe: transport_order
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            transport_order: observed
+          observations:
+            transport_order.order_source: rub-archive-02
+            transport_order.order_time: 19:48
+            transport_order.destination: b17
+            transport_order.other_users: not-established
+            transport_order.initiator: rubezh
+    - detective.act:
+        action: request
+        from: mira
+        topic: mira-b17-seal
+      expect:
+        result:
+          status: accepted
+    - detective.observe: b17_seal_log
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            b17_seal_log: observed
+          observations:
+            b17_seal_log.seal_applied: 20:16
+            b17_seal_log.seal_opened_at: 20:31
+            b17_seal_log.found_state: m12-open-empty
+            b17_seal_log.seal_override: rubezh
+    - detective.act:
+        action: request
+        from: mira
+        topic: mira-service-gate
+      expect:
+        result:
+          status: accepted
+    - detective.observe: service_gate_log
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            service_gate_log: observed
+          observations:
+            service_gate_log.exit_event: 20:38-rubezh-case
+            service_gate_log.badge: rubezh-service-no-id
+            service_gate_log.camera_gap: 20:15-21:05
+            service_gate_log.no_inspection: true
+    - detective.deduce: bw1_left_krp
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            bw1_left_krp: supported
+            bw1_stolen: supported
+            location_b17: supported
+          affordances:
+            conclude_lucius: hidden
+          final_conclusion: null
+    - detective.act:
+        action: search
+        query: Азкабан
+      expect:
+        result:
+          status: accepted
+    - detective.observe: azkaban_record
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            azkaban_record: observed
+          observations:
+            azkaban_record.ex_death_eater: true
+            azkaban_record.azkaban_term: short
+            azkaban_record.provided_allies_info: true
+            azkaban_record.later_recruitment: krp
+    - detective.deduce: lucius_backstory
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            lucius_backstory: supported
+    - detective.act:
+        action: request
+        from: mira
+        topic: mira-lucius-file
+      expect:
+        result:
+          status: accepted
+    - detective.observe: lucius_service_file
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            lucius_service_file: observed
+          observations:
+            lucius_service_file.terminal_session: lucius-1942-2045
+            lucius_service_file.terminal_match: true
+            lucius_service_file.career_context: passed-over-restricted
+            lucius_service_file.camera_request: 19:35-camera-gap
+    - detective.deduce: m12_moved_by_rubezh
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            m12_moved_by_rubezh: supported
+    - detective.act:
+        action: request
+        from: mira
+        topic: mira-rubezh-memo
+      expect:
+        result:
+          status: accepted
+    - detective.observe: rubezh_memo
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            rubezh_memo: observed
+          observations:
+            rubezh_memo.preparation: b17-transfer-proposal
+            rubezh_memo.author: lucius
+            rubezh_memo.b17_choice: limited-observation
+    - detective.act:
+        action: request
+        from: mira
+        topic: mira-draft-letter
+      expect:
+        result:
+          status: accepted
+    - detective.observe: lucius_draft_letter
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            lucius_draft_letter: observed
+          observations:
+            lucius_draft_letter.motive: restore-standing-and-power
+            lucius_draft_letter.mirror_plan: true
+            lucius_draft_letter.date: 3 Nov
+            lucius_draft_letter.recipient: personal
+    - detective.deduce: lucius_motive
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            lucius_motive: supported
+    - detective.act:
+        action: request
+        actor: orlov
+        topic: absence
+      expect:
+        result:
+          status: accepted
+    - detective.act:
+        action: request
+        from: mira
+        topic: forensic-trace
+      expect:
+        result:
+          status: accepted
+    - detective.act:
+        action: request
+        from: mira
+        topic: orlov-wand-check
+      expect:
+        result:
+          status: accepted
+    - detective.act:
+        action: request
+        from: mira
+        topic: radio-audio
+      expect:
+        result:
+          status: accepted
+    - detective.observe: k14_spell_trace
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            k14_spell_trace: observed
+    - detective.observe: b17_spell_trace
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            b17_spell_trace: observed
+    - detective.observe: orlev_wand_prior
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            orlev_wand_prior: observed
+    - detective.observe: oscar_radio_audio
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            oscar_radio_audio: observed
+    - detective.deduce: orlev_k14_act
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            orlev_k14_act: supported
+    - detective.deduce: orlev_b17_act
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            orlev_b17_act: supported
+    - detective.deduce: orlev_culprit
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            orlev_culprit: supported
+    - expect:
+        state:
+          status: ended
+          final_conclusion: null
+          outcome: solved
+          assessment:
+            score: 100
+            max_score: 100
+            band_label: Вывод обоснован и полон
+          deductions:
+            e7_false_alibi: supported
+            thomas_pass_m017: supported
+            edward_died: supported
+            oscar_died: supported
+            bw1_stolen: supported
+            location_b17: supported
+            lucius_backstory: supported
+            e7_method: supported
+            thomas_cleared: supported
+            m12_moved_by_rubezh: supported
+            bw1_left_krp: supported
+            lucius_motive: supported
+            deaths_unresolved: supported
+            orlev_k14_act: supported
+            orlev_b17_act: supported
+            orlev_culprit: supported
+          evidence:
+            edward_diary: observed
+            e7_archive_request: observed
+            access_log: observed
+            thomas_profile: observed
+            e7_observation: observed
+            death_scene_protocol: observed
+            oscar_radio_log: observed
+            lucius_draft_letter: observed
+            rubezh_memo: observed
+            bw1_card: observed
+            m12_transport: observed
+            b17_seal_log: observed
+            service_gate_log: observed
+            k14_spell_trace: observed
+            b17_spell_trace: observed
+            orlev_wand_prior: observed
+            oscar_radio_audio: observed
+          observations:
+            bw1_card.status: stolen
+            m12_transport.return_confirmed: false
+            m12_transport.moved_to: b17
+            b17_seal_log.found_state: m12-open-empty
+            service_gate_log.camera_gap: 20:15-21:05
+            oscar_radio_log.final_entry: 23:47-enters-b17
+            death_scene_protocol.killer_established: false
+            lucius_draft_letter.motive: restore-standing-and-power
+            rubezh_memo.preparation: b17-transfer-proposal

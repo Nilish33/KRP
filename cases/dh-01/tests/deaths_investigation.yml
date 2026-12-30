@@ -1,0 +1,231 @@
+schema: case-test/v0.1
+case:
+  id: official.dh-01
+  version: 0.1.0
+scenario:
+  id: deaths_investigation
+  perspective: detective
+  description: "Deaths investigation: establish both death protocols, the radio log and the scene protocol, deduce that the killer and link to the theft are unestablished, submit the Edward and Orlov versions only after their grounds, and verify the case remains open."
+  steps:
+    - expect:
+        state:
+          status: active
+          evidence:
+            edward_diary: available
+            e7_archive_request: hidden
+            access_log: hidden
+            death_scene_protocol: hidden
+          affordances:
+            request_e7_archive: offered
+            request_access_log: offered
+            search_e7_observation: offered
+            conclude_lucius: hidden
+            conclude_thomas: hidden
+            conclude_edward: hidden
+            conclude_vera: hidden
+            conclude_mira: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+          deductions:
+            e7_false_alibi: unknown
+            thomas_pass_m017: unknown
+            edward_died: unknown
+            oscar_died: unknown
+            bw1_stolen: unknown
+            location_b17: unknown
+            lucius_backstory: unknown
+            lucius_motive: unknown
+            deaths_unresolved: unknown
+          final_conclusion: null
+          outcome: null
+          assessment: null
+    - detective.observe: edward_diary
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            edward_diary: observed
+          observations:
+            edward_diary.owner: edward
+            edward_diary.postscript: ВЫ МЕНЯ НЕ НАЙДЁТЕ.
+    - detective.act:
+        action: request
+        from: mira
+        topic: e7-archive
+      expect:
+        result:
+          status: accepted
+    - detective.observe: e7_archive_request
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            e7_archive_request: observed
+          observations:
+            e7_archive_request.requested_by: lucius
+            e7_archive_request.requested_at: 18:40
+            e7_archive_request.archive: palimpsest
+    - detective.act:
+        action: search
+        query: Авада Кедавра
+      expect:
+        result:
+          status: accepted
+    - detective.observe: edward_killed_protocol
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            edward_killed_protocol: observed
+          observations:
+            edward_killed_protocol.victim: edward
+            edward_killed_protocol.cause: ava-da-kedavra
+          affordances:
+            deduce_edward_died: offered
+            deduce_oscar_died: hidden
+            conclude_edward: hidden
+    - detective.observe: oscar_killed_protocol
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            oscar_killed_protocol: observed
+          observations:
+            oscar_killed_protocol.victim: oscar
+            oscar_killed_protocol.cause: ava-da-kedavra
+          affordances:
+            request_oscar_radio: offered
+            deduce_oscar_died: offered
+            conclude_edward: hidden
+            conclude_orlov: hidden
+    - detective.deduce: edward_died
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            edward_died: supported
+            oscar_died: unknown
+            deaths_unresolved: unknown
+          affordances:
+            conclude_edward: offered
+            conclude_orlov: hidden
+            deduce_deaths_unresolved: hidden
+    - detective.deduce: oscar_died
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            oscar_died: supported
+            edward_died: supported
+            deaths_unresolved: unknown
+          affordances:
+            conclude_edward: offered
+            conclude_orlov: hidden
+            deduce_deaths_unresolved: hidden
+    - detective.act:
+        action: request
+        from: mira
+        topic: mira-oscar-radio
+      expect:
+        result:
+          status: accepted
+    - detective.observe: oscar_radio_log
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            oscar_radio_log: observed
+          observations:
+            oscar_radio_log.noise: 23:38
+            oscar_radio_log.call_unanswered: 23:41
+            oscar_radio_log.final_entry: 23:47-enters-b17
+            oscar_radio_log.death_time: 23:55
+          affordances:
+            request_death_scene: offered
+            ask_orlov_absence: offered
+            ask_orlov_death_scene: offered
+            conclude_orlov: hidden
+          final_conclusion: null
+          status: active
+    - detective.act:
+        action: request
+        from: mira
+        topic: mira-death-scene
+      expect:
+        result:
+          status: accepted
+    - detective.observe: death_scene_protocol
+      expect:
+        result:
+          status: accepted
+        state:
+          evidence:
+            death_scene_protocol: observed
+          observations:
+            death_scene_protocol.edward_scene: 23:50-ava-da-kedavra
+            death_scene_protocol.oscar_scene: 23:55-ava-da-kedavra
+            death_scene_protocol.scene_findings: m12-open-empty
+            death_scene_protocol.killer_established: false
+          affordances:
+            deduce_deaths_unresolved: offered
+            conclude_edward: offered
+            conclude_orlov: hidden
+    - detective.deduce: deaths_unresolved
+      expect:
+        result:
+          status: accepted
+        state:
+          deductions:
+            deaths_unresolved: supported
+            edward_died: supported
+            oscar_died: supported
+          affordances:
+            conclude_edward: offered
+            conclude_orlov: hidden
+          final_conclusion: null
+          status: active
+          outcome: null
+    - detective.conclude: edward
+      expect:
+        result:
+          status: accepted
+        state:
+          final_conclusion: edward
+          status: active
+          outcome: null
+          assessment: null
+          affordances:
+            conclude_orlov: hidden
+    - detective.act:
+        action: request
+        actor: orlov
+        topic: absence
+      expect:
+        result:
+          status: accepted
+        state:
+          affordances:
+            conclude_orlov: offered
+          final_conclusion: edward
+          status: active
+          outcome: null
+    - detective.conclude: orlov
+      expect:
+        result:
+          status: accepted
+        state:
+          final_conclusion: orlov
+          status: active
+          outcome: null
+          assessment: null
+          deductions:
+            edward_died: supported
+            oscar_died: supported
+            deaths_unresolved: supported

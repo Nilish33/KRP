@@ -1,0 +1,151 @@
+schema: case-test/v0.1
+
+case:
+  id: official.dh-01
+  version: 0.1.0
+
+scenario:
+  id: start_investigation
+  perspective: detective
+  description: Start from the diary, request the first archive and access-log materials, run the first web search, and verify that this opens only initial research offers and never a premature conclusion.
+  steps:
+    - expect:
+        state:
+          status: active
+          evidence: {edward_diary: available, e7_archive_request: hidden, access_log: hidden}
+          affordances:
+            request_e7_archive: offered
+            request_access_log: offered
+            search_e7_observation: offered
+            conclude_lucius: hidden
+            conclude_thomas: hidden
+            conclude_edward: hidden
+            conclude_vera: hidden
+            conclude_mira: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+          outcome: null
+
+    - detective.observe: edward_diary
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {edward_diary: observed}
+          observations:
+            edward_diary.owner: edward
+            edward_diary.postscript: "ВЫ МЕНЯ НЕ НАЙДЁТЕ."
+          deductions: {e7_false_alibi: unknown, lucius_motive: unknown}
+          affordances: {conclude_lucius: hidden, conclude_thomas: hidden, conclude_edward: hidden}
+    - detective.act: {action: request, from: mira, topic: e7-archive}
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {e7_archive_request: available, access_log: hidden}
+          outcome: null
+    - detective.observe: e7_archive_request
+      expect:
+        result: {status: accepted}
+        state:
+          evidence:
+            e7_archive_request: observed
+            e7_archive: available
+          observations:
+            e7_archive_request.requested_by: lucius
+            e7_archive_request.requested_at: "18:40"
+            e7_archive_request.archive: palimpsest
+          affordances:
+            request_e7_issue: offered
+            ask_vera_issue: offered
+            search_deaths: offered
+            search_bw1: offered
+            search_m12: offered
+            search_azkaban: offered
+            search_k041: offered
+            ask_mira_handover: offered
+            conclude_lucius: hidden
+            conclude_thomas: hidden
+            conclude_edward: hidden
+            conclude_vera: hidden
+            conclude_mira: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+    - detective.act: {action: request, from: mira, topic: access-log}
+      expect:
+        result: {status: accepted}
+        state: {evidence: {access_log: available}}
+    - detective.observe: access_log
+      expect:
+        result: {status: accepted}
+        state:
+          evidence:
+            access_log: observed
+            thomas_profile: available
+          observations:
+            access_log.pass: M-017
+            access_log.user: "unknown masked person"
+            access_log.at: "19:10"
+          affordances:
+            deduce_thomas_pass_m017: hidden
+            ask_orlov_guard_shift: offered
+            ask_orlov_patrol: offered
+            conclude_thomas: hidden
+    - detective.observe: thomas_profile
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {thomas_profile: observed}
+          observations:
+            thomas_profile.pass: M-017
+            thomas_profile.access_level: support
+          affordances:
+            deduce_thomas_pass_m017: offered
+            conclude_thomas: hidden
+    - detective.act: {action: search, query: "E-07 отражение"}
+      expect:
+        result: {status: accepted}
+        state: {evidence: {e7_observation: available}}
+    - detective.observe: e7_observation
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {e7_observation: observed}
+          observations:
+            e7_observation.window_from: "19:50"
+            e7_observation.window_to: "20:25"
+            e7_observation.apparent_place: palimpsest
+            e7_observation.double: true
+          affordances:
+            deduce_e7_false_alibi: hidden
+            request_nina_analysis: offered
+            request_edward_notes: offered
+            ask_lucius_evening: offered
+            conclude_lucius: hidden
+            conclude_vera: hidden
+    - expect:
+        state:
+          status: active
+          evidence:
+            edward_diary: observed
+            e7_archive_request: observed
+            access_log: observed
+            thomas_profile: observed
+            e7_observation: observed
+          affordances:
+            request_e7_archive: hidden
+            request_access_log: hidden
+            search_e7_observation: hidden
+            conclude_lucius: hidden
+            conclude_thomas: hidden
+            conclude_edward: hidden
+            conclude_vera: hidden
+            conclude_mira: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+          deductions:
+            e7_false_alibi: unknown
+            thomas_pass_m017: unknown
+            lucius_motive: unknown
+            deaths_unresolved: unknown
+          final_conclusion: null
+          outcome: null
+          assessment: null

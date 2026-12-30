@@ -1,0 +1,98 @@
+schema: case-test/v0.1
+
+case:
+  id: official.dh-01
+  version: 0.1.0
+
+scenario:
+  id: opening_grants
+  perspective: detective
+  description: At start only the diary is available and exactly the three core affordances are offered; all seven conclusions stay hidden and cannot be submitted.
+  steps:
+    - expect:
+        state:
+          status: active
+          evidence:
+            edward_diary: available
+            e7_archive_request: hidden
+            access_log: hidden
+            e7_issue_protocol: hidden
+            death_scene_protocol: hidden
+          affordances:
+            request_e7_archive: offered
+            request_access_log: offered
+            search_e7_observation: offered
+            request_e7_issue: hidden
+            search_deaths: hidden
+            ask_thomas_alibi: hidden
+            conclude_lucius: hidden
+            conclude_thomas: hidden
+            conclude_edward: hidden
+            conclude_vera: hidden
+            conclude_mira: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+          deductions:
+            e7_false_alibi: unknown
+            thomas_pass_m017: unknown
+            edward_died: unknown
+            oscar_died: unknown
+            bw1_stolen: unknown
+            location_b17: unknown
+            lucius_motive: unknown
+            deaths_unresolved: unknown
+          final_conclusion: null
+          outcome: null
+          assessment: null
+
+    - detective.conclude: lucius
+      expect:
+        result: {status: denied, code: affordance-unavailable}
+        state: {status: active, final_conclusion: null, outcome: null}
+    - detective.conclude: thomas
+      expect:
+        result: {status: denied, code: affordance-unavailable}
+        state: {final_conclusion: null, outcome: null}
+    - detective.conclude: edward
+      expect:
+        result: {status: denied, code: affordance-unavailable}
+        state: {final_conclusion: null, outcome: null}
+    - detective.conclude: vera
+      expect:
+        result: {status: denied, code: affordance-unavailable}
+        state: {final_conclusion: null, outcome: null}
+    - detective.conclude: mira
+      expect:
+        result: {status: denied, code: affordance-unavailable}
+        state: {final_conclusion: null, outcome: null}
+    - detective.conclude: orlov
+      expect:
+        result: {status: denied, code: affordance-unavailable}
+        state: {final_conclusion: null, outcome: null}
+    - detective.conclude: nina
+      expect:
+        result: {status: denied, code: affordance-unavailable}
+        state: {final_conclusion: null, outcome: null}
+
+    - detective.observe: edward_diary
+      expect:
+        result: {status: accepted}
+        state:
+          evidence: {edward_diary: observed}
+          observations:
+            edward_diary.owner: edward
+            edward_diary.postscript: "ВЫ МЕНЯ НЕ НАЙДЁТЕ."
+          affordances:
+            request_e7_archive: offered
+            request_access_log: offered
+            search_e7_observation: offered
+            conclude_lucius: hidden
+            conclude_thomas: hidden
+            conclude_edward: hidden
+            conclude_vera: hidden
+            conclude_mira: hidden
+            conclude_orlov: hidden
+            conclude_nina: hidden
+          status: active
+          final_conclusion: null
+          outcome: null

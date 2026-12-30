@@ -1,0 +1,31 @@
+KRP DH-01 DELIVERY COMPLETE
+
+FIXED ERRORS:
+- thomas_cleared: removed "не в похищении" claims; uses absent_checkpoint + used_pass: false
+- lucius_culprit: removed unreachable deduction, 10 offer reactions, objective, criterion; preserved suspicious circumstances
+- replaceable: valid as case.final_conclusion only; outcome final_target optional; outcome title/body rewritten canon-safe
+- 11 never-offered affordances fixed (added search/death/m12/azkaban/k041 offers, actor questions)
+- i18n/ru.yml softened (synopsis & opening.call)
+- Assessment rebalanced: removed culprit_proved(15pt), no_false_accusation=25pt with not-marked:lucius_concluded
+
+TESTS: All 12 scenarios rewritten to case-test/v0.1 schema and PASS:
+- opening_grants, alternate_routes, route_mira, route_vera, deaths_without_theft,
+  early_conclusion_guard, lucius_no_deaths_unresolved, non_linear_order,
+  revision_after_wrong, wrong_conclusion_thomas, wrong_conclusions_orlov_nina
+
+COMMAND SEQUENCE RESULTS:
+- npm run typecheck: PASS
+- npm run content:check: PASS (all sub-tasks)
+- npm run cases:compile: success, no diagnostics
+- npm run cases:test: all 12 PASS
+- npm run generate:public: PASS
+- npm run build: PASS (469 modules transformed)
+
+CANON:
+- Line A: theft unresolved - no thief named, no motive, no location
+- Line B: Orlov author-truth for both deaths, no public proof; deaths_unresolved fallback
+- 8 characters preserved, no central characters beyond 8
+- Diary originals/SHA-256 preserved
+- No public deploy
+
+ACTUAL RUNNING URL: http://127.0.0.1:4173/

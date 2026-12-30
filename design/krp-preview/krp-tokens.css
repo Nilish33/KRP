@@ -1,0 +1,189 @@
+/*
+ * KRP Design System — «Архивный бланк» / Archive Form
+ * Stage 3 standalone tokens for design/krp-preview only.
+ *
+ * This file is NOT connected to OpenCase and must not be imported from src/**.
+ * In the future integration the --krp-* tokens have to be scoped to the roots
+ * of the allowed applications instead of the global :root (see KRP_DESIGN_SYSTEM.md).
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------
+   * 1. Утверждённая базовая палитра
+   * ------------------------------------------------------------------ */
+  --krp-paper: #F4EFE3;
+  --krp-paper-raised: #FBF8F0;
+  --krp-surface-secondary: #E6DFCE;
+  --krp-ink: #1E2724;
+  --krp-ink-secondary: #46524C;
+  --krp-ink-muted: #5F6962;
+  --krp-brand: #1F3D36;
+  --krp-brand-deep: #142B26;
+  --krp-brass: #B08A4A;
+  --krp-brass-light: #E3C98F;
+  --krp-signal: #8E2F2A;
+  --krp-confirm: #2F7A63;
+  --krp-warning: #8A6420;
+
+  /* ------------------------------------------------------------------
+   * 2. Производные поверхности и цвета для тёмных носителей
+   * ------------------------------------------------------------------ */
+  --krp-paper-deep: #D3C8B0;
+  --krp-brand-hover: #2A4C44;
+  --krp-on-brand: #F4EFE3;
+  --krp-on-brand-muted: #D9D4C7;
+  --krp-board: #18201D;
+  --krp-board-deep: #111815;
+  --krp-on-board: #F4EFE3;
+  --krp-on-board-muted: #C9C7BA;
+  --krp-signal-on-dark: #E09A90;
+  --krp-brass-on-dark: #E3C98F;
+  --krp-thread-on-dark: #C05A4D;
+
+  /* Текстовые варианты статусов для светлых тонированных подложек (WCAG AA) */
+  --krp-confirm-ink: #256353;
+  --krp-warning-ink: #6F5216;
+
+  /* ------------------------------------------------------------------
+   * 3. Полупрозрачные заливки и состояния
+   * ------------------------------------------------------------------ */
+  --krp-brand-tint: rgba(31, 61, 54, 0.10);
+  --krp-brand-tint-strong: rgba(31, 61, 54, 0.16);
+  --krp-brass-tint: rgba(176, 138, 74, 0.16);
+  --krp-brass-on-dark-tint: rgba(227, 201, 143, 0.14);
+  --krp-signal-tint: rgba(142, 47, 42, 0.09);
+  --krp-signal-border: rgba(142, 47, 42, 0.40);
+  --krp-confirm-tint: rgba(47, 122, 99, 0.11);
+  --krp-confirm-border: rgba(47, 122, 99, 0.36);
+  --krp-warning-tint: rgba(138, 100, 32, 0.12);
+  --krp-warning-border: rgba(138, 100, 32, 0.42);
+
+  /* ------------------------------------------------------------------
+   * 4. Линии, границы, тени
+   * ------------------------------------------------------------------ */
+  --krp-line: rgba(30, 39, 36, 0.16);
+  --krp-line-strong: rgba(30, 39, 36, 0.34);
+  --krp-line-on-dark: rgba(244, 239, 227, 0.18);
+  --krp-line-on-dark-strong: rgba(244, 239, 227, 0.38);
+  --krp-line-brand: rgba(244, 239, 227, 0.22);
+  --krp-overlay: rgba(16, 24, 21, 0.52);
+
+  --krp-border-width: 1px;
+  --krp-border-width-strong: 2px;
+  --krp-border-accent: 3px;
+
+  --krp-shadow-xs: 0 1px 2px rgba(20, 30, 27, 0.07);
+  --krp-shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 1px 3px rgba(20, 30, 27, 0.08);
+  --krp-shadow-md: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 4px 14px rgba(20, 30, 27, 0.10);
+  --krp-shadow-lg: 0 18px 48px rgba(20, 30, 27, 0.18), 0 2px 8px rgba(20, 30, 27, 0.08);
+  --krp-shadow-focus: 0 0 0 3px rgba(31, 61, 54, 0.22);
+
+  /* ------------------------------------------------------------------
+   * 5. Фокус
+   * ------------------------------------------------------------------ */
+  --krp-focus-color: #1F3D36;
+  --krp-focus-color-on-dark: #E3C98F;
+  --krp-focus-width: 2px;
+  --krp-focus-offset: 2px;
+
+  /* ------------------------------------------------------------------
+   * 6. Типографика
+   * ------------------------------------------------------------------ */
+  --krp-font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --krp-font-ui: "Instrument Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --krp-font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --krp-font-weight-regular: 400;
+  --krp-font-weight-medium: 500;
+  --krp-font-weight-semibold: 600;
+  --krp-font-weight-bold: 700;
+
+  --krp-font-size-2xs: 10px;
+  --krp-font-size-xs: 11px;
+  --krp-font-size-sm: 12px;
+  --krp-font-size-md: 14px;
+  --krp-font-size-lg: 16px;
+  --krp-font-size-xl: 20px;
+  --krp-font-size-2xl: 24px;
+  --krp-font-size-3xl: 32px;
+  --krp-font-size-4xl: 40px;
+
+  --krp-leading-tight: 1.15;
+  --krp-leading-snug: 1.3;
+  --krp-leading-normal: 1.5;
+  --krp-leading-relaxed: 1.6;
+
+  --krp-tracking-tight: -0.01em;
+  --krp-tracking-normal: 0;
+  --krp-tracking-wide: 0.06em;
+  --krp-tracking-wider: 0.11em;
+
+  --krp-measure-document: 68ch;
+  --krp-measure-column: 46ch;
+
+  /* ------------------------------------------------------------------
+   * 7. Отступы (шаг 4 px)
+   * ------------------------------------------------------------------ */
+  --krp-space-0: 0;
+  --krp-space-1: 4px;
+  --krp-space-2: 8px;
+  --krp-space-3: 12px;
+  --krp-space-4: 16px;
+  --krp-space-5: 20px;
+  --krp-space-6: 24px;
+  --krp-space-7: 32px;
+  --krp-space-8: 40px;
+  --krp-space-9: 48px;
+  --krp-space-10: 64px;
+
+  /* ------------------------------------------------------------------
+   * 8. Радиусы
+   * ------------------------------------------------------------------ */
+  --krp-radius-xs: 2px;
+  --krp-radius-card: 3px;
+  --krp-radius-sm: 4px;
+  --krp-radius-md: 6px;
+  --krp-radius-pill: 999px;
+
+  /* ------------------------------------------------------------------
+   * 9. Размеры элементов и сетки
+   * ------------------------------------------------------------------ */
+  --krp-control-height-sm: 32px;
+  --krp-control-height-md: 38px;
+  --krp-control-height-lg: 44px;
+  --krp-touch-target: 44px;
+
+  --krp-icon-size-sm: 16px;
+  --krp-icon-size-md: 20px;
+  --krp-icon-size-lg: 24px;
+
+  --krp-sidebar-width: 224px;
+  --krp-inspector-width: 292px;
+  --krp-header-min-height: 64px;
+
+  /* ------------------------------------------------------------------
+   * 10. Движение
+   * ------------------------------------------------------------------ */
+  --krp-duration-fast: 120ms;
+  --krp-duration-normal: 160ms;
+  --krp-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ------------------------------------------------------------------
+   * 11. Водяной знак и слои
+   * ------------------------------------------------------------------ */
+  --krp-watermark-opacity: 0.06;
+  --krp-watermark-width: clamp(132px, 24vw, 240px);
+  --krp-z-watermark: 0;
+  --krp-z-content: 1;
+  --krp-z-sticky: 10;
+  --krp-z-overlay: 100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --krp-duration-fast: 0ms;
+    --krp-duration-normal: 0ms;
+  }
+}

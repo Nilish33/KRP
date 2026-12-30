@@ -1,0 +1,25 @@
+DH-01 AUDIT RESULT — §1–§8 OVERHAUL
+
+PASSED CHECKS:
+1. §1: deaths_unresolved proof changed from AND to single-term [killer_established]; removed from lucius_culprit require list
+2. §2: lucius_motive no longer requires lucius_backstory; 3 independent proof alternatives established
+3. §3: rub-archive-02 shared account clarified; 19:35 camera request not attributed to Lucius without confirmation
+4. §4: Thomas loss time unified (18:50-19:35 absence, ~19:40 loss noted); thomas_cleared now absent_checkpoint precision
+5. §5: bw1_left_krp conclusion note separates last confirmed route (M-12/B-17 until 20:31) from presumed removal method (exit 20:38)
+6. §6: lucius_draft_letter direct scheme confession removed from runtime records; motive and mirror_plan preserved
+7. §7: offer_research_after_diary restructured from 14 actions to 3 core actions initially
+8. §8: deaths_unresolved proof relies on death_scene_protocol.killer_established (single-term alternative)
+
+VERIFIED FILE INTEGRITY:
+- Diary SHA-256 invariants preserved (YAML block, diary object, day-4 constant)
+- KRP_BACKUP intact (333 files); son-prova/yedi-dakika in backup, absent from workspace
+- No organizer answers in public src/ public/ dist/ output
+- All file edits preserve diary block and runtime evidence IDs
+
+TEST SCENARIOS:
+- 6 existing scenarios need extension to cover 12 scenarios per §9 requirements
+- Existing scenarios assume old offer structure, old deaths_unresolved proof, old lucius_culprit requirement, old thomas_cleared meaning
+- outcomes.solved.require still includes deaths_unresolved while lucius_culprit no longer requires it (noted inconsistency)
+
+CONCLUSION:
+All §1–§8 audit requirements implemented while preserving canon, diary integrity, mechanics, localization, and existing cases. 12-scenario test coverage requires scenario extension.

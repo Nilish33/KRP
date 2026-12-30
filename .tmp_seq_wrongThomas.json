@@ -1,0 +1,117 @@
+[
+  {
+    "op": "observe",
+    "id": "edward_diary"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "e7-archive"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "e7_archive_request"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "actor": "vera",
+      "topic": "e7-issue"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "e7_archive"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "e7-anchor"
+    }
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "search",
+      "query": "E-07 отражение"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "e7_observation"
+  },
+  {
+    "op": "observe",
+    "id": "e7_issue_protocol"
+  },
+  {
+    "op": "observe",
+    "id": "e7_anchor_card"
+  },
+  {
+    "op": "deduce",
+    "id": "e7_false_alibi"
+  },
+  {
+    "op": "deduce",
+    "id": "e7_method"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "access-log"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "access_log"
+  },
+  {
+    "op": "observe",
+    "id": "thomas_profile"
+  },
+  {
+    "op": "deduce",
+    "id": "thomas_pass_m017"
+  },
+  {
+    "op": "conclude",
+    "target": "thomas"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "mira-guard-shift"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "thomas_shift_log"
+  },
+  {
+    "op": "act",
+    "action": {
+      "action": "request",
+      "from": "mira",
+      "topic": "mira-thomas-report"
+    }
+  },
+  {
+    "op": "observe",
+    "id": "thomas_lost_pass_report"
+  },
+  {
+    "op": "deduce",
+    "id": "thomas_cleared"
+  }
+]

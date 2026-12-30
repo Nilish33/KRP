@@ -1,0 +1,12 @@
+{
+  "assets": [],
+  "caseDigest": "c50f611f1d5ee22452dd9277768db3dfa88e885337c87073c3cc7a7c392e76c0",
+  "caseId": "official.dh-01",
+  "caseVersion": "0.1.0",
+  "integrity": {
+    "algorithm": "sha256",
+    "manifest": "25ab5848e396b0b4a17daa634050a5cb718a28231bd5ace149b205db6aafc3c5"
+  },
+  "publicManifestDigest": "21ce4921c87ee3de59b7aceef59f20c36eb063ba3b5171d393f475c37153fd75",
+  "schema": "case-asset-delivery/v0.1"
+}

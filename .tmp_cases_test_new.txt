@@ -1,0 +1,4 @@
+﻿
+> opencase@0.1.0 cases:test
+> tsx src/simulator/cli.ts cases
+
